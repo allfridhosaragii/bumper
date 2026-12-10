@@ -25,7 +25,15 @@ const S = [];
 S.push({ n: 1, type: "cover" });
 S.push(sec(2, ["PROSESI"], "lantern"));
 S.push(sec(3, ["LITURGI PROSESI"], "candles"));
-S.push(sec(4, ["JOU-JOU", "PARSOMBAON"], "church"));
+S.push(sec(4, ["PANGGILAN", "BERIBADAH"], "church"));
+// isi Panggilan Beribadah (ditambahkan koor) – nomor 4.1-4.4 = slide sisipan setelah slide 4
+const LIT = [
+  [["P", "Jemaat Tuhan yang dikasihi Kristus! Firman itu telah menjadi manusia dan diam di antara kita. Di dalam Kristus, Sang Firman yang kekal, Allah menyatakan terang dan keselamatan-Nya bagi dunia. Terang itu bercahaya dalam kegelapan dan kegelapan tidak menguasainya!"], ["J", "Kristus adalah Terang sejati! Di dalam Dia ada hidup dan keselamatan!"]],
+  [["P", "Di dalam Kristus, janji keselamatan Allah digenapi. Kuasa dosa dan maut tidak lagi berkuasa atas umat-Nya. Karena itu, marilah kita hidup sebagai anak-anak terang, berjalan dalam kebenaran dan melakukan kehendak-Nya."], ["J", "Terangilah hidup kami, ya Kristus! Teguhkan kami dalam iman dan kebenaran-Mu!"]],
+  [["P", "Sebab Sang Terang telah datang ke dunia, marilah kita menghadap Allah dengan hati penuh syukur, menaikkan pujian dan memuliakan nama-Nya!"], ["J", "Bagi Kristus, Sang Terang dunia, segala hormat, pujian, dan kemuliaan!"]],
+  [["P", "Marilah kita memulai Ibadah Perayaan Natal Naposobulung HKBP Manyar. Kita bernyanyi!"]],
+];
+LIT.forEach((rows, i) => S.push({ n: 4 + (i + 1) / 10, type: "liturgy", rows, step: i }));
 S.push(song(5, "BERNYANYI BE 56: 1-2", ["SAI RO MA", "HAMUNA"], "A"));
 S.push(lyric(6, "A"));
 S.push(lyric(7, "A"));
@@ -92,7 +100,7 @@ S.push(ev(105, ["Doorprize +", "Santa Letter"], "envelope"));
 S.push(ev(106, ["Closing MC"], "mic"));
 S.push(ev(107, ["Tukar kado"], "gift"));
 
-if (S.length !== 107 || S.some((s, i) => s.n !== i + 1)) throw new Error("urutan slide tidak cocok");
+if (S.filter((s) => Number.isInteger(s.n)).some((s, i) => s.n !== i + 1)) throw new Error("urutan slide tidak cocok");
 
 // semua judul yang dirender jadi huruf gambar
 const titles = [];

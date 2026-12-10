@@ -241,25 +241,26 @@ function wrapLine(line, max) {
   if (cur2) out.push(cur2);
   return out;
 }
-// gaya animasi lirik – bergiliran, dua slide berurutan tidak pernah sama
+// gaya animasi lirik – tiap baris = kotak teks sendiri, dianimasikan utuh (paling andal di PowerPoint).
+// bergiliran, dua slide berurutan tidak pernah sama
 const LYRIC_FX = [
-  (n) => ({ text: { mode: "para", k: "rise", d: 150, t: 750, stagger: 230, dy: 0.03, n } }),
-  (n) => ({ text: { mode: "word", k: "fade", d: 150, t: 450, pct: 22000 } }),
-  (n) => ({ text: { mode: "para", k: "softwipe", dir: "left", d: 150, t: 1000, stagger: 420, n } }),
-  (n) => ({ text: { mode: "para", k: "alt", d: 150, t: 800, stagger: 210, dy: 0.03, n } }),
-  (n) => ({ in: { k: "zoom", s0: 0.9, d: 150, t: 900 } }),
-  (n) => ({ text: { mode: "letter", k: "fade", d: 150, t: 350, pct: 2600 } }),
-  (n) => ({ text: { mode: "para", k: "sink", d: 150, t: 750, stagger: 230, dy: 0.025, n } }),
-  (n) => ({ text: { mode: "para", k: "fade", order: "center", d: 150, t: 900, stagger: 260, n } }),
-  (n) => ({ in: { k: "settle", d: 150, t: 900 } }),
+  (i, n) => ({ k: "rise", d: 150 + i * 230, t: 750, dy: 0.03 }),
+  (i, n) => ({ k: "fade", d: 150 + i * 330, t: 800 }),
+  (i, n) => ({ k: "softwipe", dir: "left", d: 150 + i * 420, t: 1000 }),
+  (i, n) => ({ k: i % 2 ? "slideR" : "slideL", d: 150 + i * 210, t: 800, dy: 0.03 }),
+  (i, n) => ({ k: "zoom", s0: 0.9, d: 150 + i * 120, t: 900 }),
+  (i, n) => ({ k: "wipe", dir: "up", d: 150 + i * 300, t: 700 }),
+  (i, n) => ({ k: "sink", d: 150 + i * 230, t: 750, dy: 0.025 }),
+  (i, n) => ({ k: "fade", d: 150 + Math.round(Math.abs(i - (n - 1) / 2) * 2) * 160, t: 900 }),
+  (i, n) => ({ k: "settle", d: 150 + i * 160, t: 900 }),
 ];
 const CALM_FX = [ // khusus Malam Kudus: lebih pelan & lembut
-  (n) => ({ text: { mode: "para", k: "fade", d: 250, t: 1400, stagger: 650, n } }),
-  (n) => ({ text: { mode: "word", k: "fade", d: 250, t: 900, pct: 28000 } }),
-  (n) => ({ text: { mode: "para", k: "softwipe", dir: "left", d: 250, t: 1500, stagger: 700, n } }),
-  (n) => ({ text: { mode: "para", k: "sink", d: 250, t: 1300, stagger: 600, dy: 0.02, n } }),
-  (n) => ({ text: { mode: "letter", k: "fade", d: 250, t: 600, pct: 3200 } }),
-  (n) => ({ in: { k: "zoom", s0: 0.95, d: 250, t: 1600 } }),
+  (i) => ({ k: "fade", d: 250 + i * 650, t: 1400 }),
+  (i) => ({ k: "softwipe", dir: "left", d: 250 + i * 700, t: 1500 }),
+  (i) => ({ k: "sink", d: 250 + i * 600, t: 1300, dy: 0.02 }),
+  (i) => ({ k: "zoom", s0: 0.95, d: 250 + i * 450, t: 1600 }),
+  (i) => ({ k: "rise", d: 250 + i * 600, t: 1300, dy: 0.02 }),
+  (i) => ({ k: "fade", d: 250 + i * 900, t: 1800 }),
 ];
 let lyricNo = 0;
 function lyricText(sp, o = {}) {
@@ -269,22 +270,55 @@ function lyricText(sp, o = {}) {
   const BW = o.bw || 9.6, BH = 4.3, BY = 1.25;
   let size = Math.min(48, (BH * 72) / (n * 1.22), (BW * 72) / (maxc * 0.74));
   size = Math.max(30, Math.floor(size));
-  const runs = [];
-  if (sp.reff) runs.push({ text: "REFF:", options: { fontSize: Math.round(size * 0.62), color: COL.gold, charSpacing: 4, breakLine: true } });
-  disp.forEach((l, i) => runs.push({ text: l, options: { breakLine: i < disp.length - 1 } }));
   pic("lyricGlow.png", (W - 12.5) / 2, BY + BH / 2 - 2.08, 12.5, 4.17, { name: "!!lyricGlow" });
-  // latar ramai (gunung bersalju, awan, deretan rumah) -> gelapkan sedikit lagi supaya lirik tetap terbaca
   if (o.dense) pic("lyricGlow.png", (W - 11.5) / 2, BY + BH / 2 - 1.9, 11.5, 3.8, { name: "!!lyricGlow2" });
   const pool = o.calm ? CALM_FX : LYRIC_FX;
-  const idx = o.calm ? (o.step * 1) % pool.length : (lyricNo * 4) % pool.length;
+  const idx = o.calm ? o.step % pool.length : (lyricNo * 4) % pool.length;
   lyricNo++;
-  const fx = pool[idx](runs.length);
-  text(runs, {
-    x: (W - BW) / 2, y: BY, w: BW, h: BH, fontSize: size, lineSpacingMultiple: 1.05, bold: true,
-    color: o.color || COL.white,
-    shadow: { type: "outer", color: "081520", blur: 6, offset: 2, angle: 90, opacity: 0.6 },
-    glow: o.glow,
-  }, fx);
+  const lh = (size * 1.22) / 72, rh = (size * 0.62 * 1.3) / 72;
+  const rows = (sp.reff ? [{ t: "REFF:", h: rh, fs: Math.round(size * 0.62), c: COL.gold, cs: 4 }] : []).concat(disp.map((t) => ({ t, h: lh, fs: size })));
+  const total = rows.reduce((a, r) => a + r.h, 0);
+  let y = BY + (BH - total) / 2;
+  rows.forEach((r, i) => {
+    text(r.t, {
+      x: (W - BW) / 2, y, w: BW, h: r.h, fontSize: r.fs, bold: true, charSpacing: r.cs,
+      color: r.c || o.color || COL.white,
+      shadow: { type: "outer", color: "081520", blur: 6, offset: 2, angle: 90, opacity: 0.6 },
+      glow: r.c ? undefined : o.glow,
+    }, { in: pool[idx](i, rows.length) });
+    y += r.h;
+  });
+}
+
+// ------------------------------------------------------------------ Panggilan Beribadah (P / J)
+function liturgySlide(sp) {
+  const step = sp.step, cam = CAM[step], sh = (f) => -cam * f;
+  bgImg("bgA.jpg", sh(0.3));
+  twinkles("AB");
+  fgImg("fgSnow.png", H - 1.55, sh(0.6));
+  rig("dog", { cx: 12.2 + sh(0.6), bottom: 7.28, h: 0.8, id: "ldog", flip: true });
+  rig("kidCandle", { cx: 1.1 + sh(0.6), bottom: 7.3, h: 1.4, id: "lk1", P: 1 });
+  rig("kidBook", { cx: 2.0 + sh(0.6), bottom: 7.3, h: 1.4, id: "lk2", P: 2 });
+  logos();
+  const cx = 0.77, cy = 1.2, cw = 11.8, ch = 4.72;
+  pic("cardPaper.png", cx, cy, cw, ch, { name: "!!card" });
+  const lw = 4.2;
+  shape("roundRect", { x: W / 2 - lw / 2, y: cy - 0.3, w: lw, h: 0.6, rectRadius: 0.3, fill: { color: COL.teal }, line: { color: COL.ink, width: 2 } }, { name: "!!refPill" });
+  text("PANGGILAN BERIBADAH", { x: W / 2 - lw / 2, y: cy - 0.3, w: lw, h: 0.6, fontSize: 20, color: COL.cream, charSpacing: 2 }, { name: "!!refText" });
+  const TX = cx + 1.45, TW = cw - 1.95, top = cy + 0.5, avail = ch - 0.85, gap = 0.3;
+  let size = 34, hs;
+  for (; size > 20; size--) {
+    hs = sp.rows.map(([r, t]) => Math.ceil(t.length / ((TW * 72) / (size * 0.57))) * ((size * 1.2) / 72));
+    if (hs.reduce((a, b) => a + b, 0) + gap * (hs.length - 1) <= avail) break;
+  }
+  let y = top + (avail - hs.reduce((a, b) => a + b, 0) - gap * (hs.length - 1)) / 2;
+  sp.rows.forEach(([r, t], i) => {
+    const J = r === "J", d = 300 + i * 1200;
+    shape("ellipse", { x: cx + 0.45, y: y + 0.02, w: 0.72, h: 0.72, fill: { color: J ? COL.gold : COL.teal }, line: { color: COL.ink, width: 2 } }, { in: { k: "zoom", s0: 0.5, d, t: 500 } });
+    text(r, { x: cx + 0.45, y: y + 0.02, w: 0.72, h: 0.72, fontSize: 28, color: J ? COL.navy : COL.cream }, { in: { k: "zoom", s0: 0.5, d, t: 500 } });
+    text(t, { x: TX, y, w: TW, h: hs[i], fontSize: size, bold: J, color: J ? COL.gold : COL.white, align: "left", valign: "top", lineSpacingMultiple: 1.0 }, { in: J ? { k: "rise", d: d + 200, t: 800, dy: 0.02 } : { k: "softwipe", dir: "left", d: d + 200, t: 1200 } });
+    y += hs[i] + gap;
+  });
 }
 
 // ------------------------------------------------------------------ adegan per lagu
@@ -581,7 +615,7 @@ function verseSlide(sp, step) {
     const lines = Math.ceil(sp.text.length / perLine) + 1;
     if (lines * size * 1.3 <= BH * 72) break;
   }
-  const vfx = [{ in: { k: "rise", d: 300, t: 900, dy: 0.025 } }, { text: { mode: "word", k: "fade", d: 300, t: 400, pct: 9000 } }, { in: { k: "softwipe", dir: "left", d: 300, t: 1300 } }][step % 3];
+  const vfx = [{ in: { k: "rise", d: 300, t: 900, dy: 0.025 } }, { in: { k: "fade", d: 300, t: 1000 } }, { in: { k: "softwipe", dir: "left", d: 300, t: 1300 } }][step % 3];
   text(sp.text, { x: cx + 1.0, y: cy + 0.35, w: BW, h: BH, fontSize: size, align: "left", lineSpacingMultiple: 1.12 }, vfx);
 }
 
@@ -603,7 +637,7 @@ function coverSlide() {
   shape("rect", { x: (W + bw) / 2 - 0.25, y: by + 0.14, w: 0.8, h: 0.62, fill: { color: COL.teal2 }, line: { color: COL.ink, width: 2.5 } }, { in: { k: "fade", d: 1300, t: 600 } });
   shape("roundRect", { x: (W - bw) / 2, y: by, w: bw, h: 0.72, rectRadius: 0.12, fill: { color: COL.teal }, line: { color: COL.ink, width: 2.5 } }, { in: { k: "unfold", d: 1100, t: 800 } });
   text("REMAJA & NAPOSOBULUNG HKBP MANYAR", { x: (W - bw) / 2, y: by, w: bw, h: 0.72, fontSize: 25, color: COL.cream, charSpacing: 1 }, { in: { k: "fade", d: 1600, t: 600 } });
-  text("“IGNITED BY HIS LIGHT”", { x: 2.5, y: by + 0.85, w: W - 5, h: 0.7, fontSize: 36, color: COL.gold, italic: true }, { text: { mode: "word", k: "rise", d: 2000, t: 600, pct: 30000, dy: 0.02 } });
+  text("“IGNITED BY HIS LIGHT”", { x: 2.5, y: by + 0.85, w: W - 5, h: 0.7, fontSize: 36, color: COL.gold, italic: true }, { in: { k: "rise", d: 2000, t: 900, dy: 0.02 } });
   text("YOHANES 1: 5", { x: 2.5, y: by + 1.5, w: W - 5, h: 0.45, fontSize: 22, color: COL.cream, charSpacing: 3 }, { in: { k: "fade", d: 2800, t: 800 } });
   const up = (d) => ({ k: "rise", d, t: 800, dy: 0.04 });
   rig("kidBook", { cx: 1.0, bottom: 7.3, h: 1.5, enter: up(700), P: 1 });
@@ -713,6 +747,7 @@ function eventSlide(sp) {
     } else if (sp.type === "cover") { key = "cover"; coverSlide(); }
     else if (sp.type === "xmas") { key = "xmas"; xmasSlide(); }
     else if (sp.type === "event") { key = "event"; eventSlide(sp); }
+    else if (sp.type === "liturgy") { key = "liturgy"; liturgySlide(sp); }
     keys.push(key);
     // transisi: morph dalam satu adegan, fade lewat hitam ke panggung drama, fade halus selain itu
     const prev = keys[keys.length - 2];
@@ -721,10 +756,10 @@ function eventSlide(sp) {
     else if (prev === key) { tr = "morph"; dur = sp.song === "E" ? 1800 : 1400; }
     else if (key === "stage") { tr = "black"; dur = 1600; }
     else if (sp.type === "song") dur = 1500;
-    ANIM[sp.n] = { tr, dur, objs: cur.objs };
+    ANIM[keys.length] = { tr, dur, objs: cur.objs };
   });
   fs.writeFileSync(path.join(__dirname, "out", "anim.json"), JSON.stringify(ANIM));
-  fs.writeFileSync(path.join(__dirname, "out", "slides.json"), JSON.stringify(slides.map((x, i) => ({ n: x.n, type: x.type, key: keys[i], tr: ANIM[x.n].tr }))));
+  fs.writeFileSync(path.join(__dirname, "out", "slides.json"), JSON.stringify(slides.map((x, i) => ({ n: x.n, type: x.type, key: keys[i], tr: ANIM[i + 1].tr }))));
   await pres.writeFile({ fileName: path.join(__dirname, "out", "raw.pptx") });
   console.log("ok", Object.values(ANIM).reduce((a, m) => a + Object.keys(m.objs).length, 0), "objek");
 })();
