@@ -100,27 +100,36 @@ function buildDoodles() {
   g.setAttribute("stroke-width", 3);
   g.setAttribute("stroke-linecap", "round");
   g.setAttribute("stroke-linejoin", "round");
+  const items = [];
   let n = 0;
   while (n < 70) {
     const x = rnd() * 1920, y = 150 + rnd() * 700;
     const dx = (x - 960) / 620, dy = (y - 480) / 230;
     if (dx * dx + dy * dy < 1) continue;
-    const k = rnd(), r = 6 + rnd() * 8;
-    const tr = `translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(rnd() * 60 - 30).toFixed(0)})`;
-    if (k < 0.35) el("path", { d: star5(r), transform: tr }, g);
-    else if (k < 0.6) el("circle", { cx: x, cy: y, r: 2.5, fill: C.doodle, stroke: "none" }, g);
-    else if (k < 0.8) el("path", { d: `M${-r} 0 H${r} M0 ${-r} V${r}`, transform: tr }, g);
-    else el("path", { d: `M0 0 c4 -6 10 -2 8 4 c-2 7 -12 6 -13 -2 c-1 -9 10 -14 17 -9`, transform: tr }, g);
+    const k = rnd(), r = 6 + rnd() * 8, rot = rnd() * 60 - 30;
+    let e;
+    if (k < 0.35) e = el("path", { d: star5(r) }, g);
+    else if (k < 0.6) e = el("circle", { r: 2.5, fill: C.doodle, stroke: "none" }, g);
+    else if (k < 0.8) e = el("path", { d: `M${-r} 0 H${r} M0 ${-r} V${r}` }, g);
+    else e = el("path", { d: `M0 0 c4 -6 10 -2 8 4 c-2 7 -12 6 -13 -2 c-1 -9 10 -14 17 -9` }, g);
+    items.push({ e, x, y, rot, ph: rnd(), spin: k < 0.35 || (k >= 0.6 && k < 0.8) });
     n++;
   }
+  anim.push((t, u) => items.forEach((d) => {
+    const v = S(2, d.ph, u);
+    const rr = d.rot + (d.spin ? 25 * S(1, d.ph, u) : 0);
+    d.e.setAttribute("transform", `translate(${d.x.toFixed(0)} ${d.y.toFixed(0)}) rotate(${rr.toFixed(1)}) scale(${(0.85 + 0.25 * v).toFixed(2)})`);
+    d.e.setAttribute("opacity", (0.65 + 0.35 * v).toFixed(2));
+  }));
 }
 
 /* ================= LAMPU & HIASAN GANTUNG ================= */
 const ANCH = [-40, 620, 1300, 1960], TOPY = 18, SAG = 92;
+let SAGNOW = SAG;
 function cordY(x) {
   for (let i = 0; i < 3; i++) if (x >= ANCH[i] && x <= ANCH[i + 1]) {
     const s = (x - ANCH[i]) / (ANCH[i + 1] - ANCH[i]);
-    return TOPY + SAG * Math.sin(Math.PI * s);
+    return TOPY + SAGNOW * Math.sin(Math.PI * s);
   }
   return TOPY;
 }
@@ -168,11 +177,14 @@ function candy(g, len) {
 
 function buildGarland() {
   const g = $("garland");
-  // kabel
-  let d = "";
-  for (let x = ANCH[0]; x <= ANCH[3]; x += 8) d += (d ? "L" : "M") + x + " " + cordY(x).toFixed(1);
-  el("path", { d, fill: "none", stroke: C.green2, "stroke-width": 5, "stroke-linecap": "round" }, g);
-  el("path", { d, fill: "none", stroke: C.ink, "stroke-width": 2, "stroke-dasharray": "14 10", opacity: 0.6 }, g);
+  const cordPath = () => { let d = ""; for (let x = ANCH[0]; x <= ANCH[3]; x += 8) d += (d ? "L" : "M") + x + " " + cordY(x).toFixed(1); return d; };
+  const c1 = el("path", { fill: "none", stroke: C.green2, "stroke-width": 5, "stroke-linecap": "round" }, g);
+  const c2 = el("path", { fill: "none", stroke: C.ink, "stroke-width": 2, "stroke-dasharray": "14 10", opacity: 0.6 }, g);
+  anim.push((t, u) => {
+    SAGNOW = SAG + 10 * S(2, 0, u);
+    const d = cordPath();
+    c1.setAttribute("d", d); c2.setAttribute("d", d);
+  });
 
   // hiasan gantung (di belakang lampu)
   const hangs = [
@@ -180,14 +192,19 @@ function buildGarland() {
     [1300, 128, "bauble", C.pink], [1455, 54, "bell"], [1620, 112, "bauble", C.blue], [1800, 64, "star", C.cream],
   ];
   hangs.forEach(([x, len, type, color], i) => {
-    const y = cordY(x);
     const h = el("g", {}, g);
     if (type === "bauble") bauble(h, len, color);
     else if (type === "bell") bell(h, len);
     else if (type === "star") hangStar(h, len, color);
     else candy(h, len);
-    const amp = 5 + (i % 3) * 2.5, n = 1 + (i % 2), ph = rnd();
-    anim.push((t, u) => h.setAttribute("transform", `translate(${x} ${y}) rotate(${(amp * S(n, ph, u)).toFixed(2)})`));
+    const amp = 7 + (i % 3) * 3, n = 1 + (i % 2), ph = rnd();
+    anim.push((t, u) => {
+      let rot = amp * S(n, ph, u);
+      // sesekali disenggol: ayunan ekstra
+      const kick = clamp((t - (1.5 + i * 1.2)) / 1.6);
+      if (kick > 0 && kick < 1) rot += 14 * Math.sin(kick * TAU * 2) * (1 - kick);
+      h.setAttribute("transform", `translate(${x} ${cordY(x).toFixed(1)}) rotate(${rot.toFixed(2)})`);
+    });
   });
 
   // lampu natal
@@ -197,19 +214,24 @@ function buildGarland() {
     const N = 10;
     for (let k = 1; k < N; k++) {
       const x = ANCH[s] + ((ANCH[s + 1] - ANCH[s]) * k) / N + (k % 2 ? 6 : -6);
-      const y = cordY(x), ang = (Math.atan(cordSlope(x)) * 180) / Math.PI;
       const col = cols[i % cols.length];
-      const b = el("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(ang + (k % 2 ? 8 : -8)).toFixed(1)})` }, g);
+      const b = el("g", {}, g);
       const glow = el("circle", { cx: 0, cy: 26, r: 22, fill: col, filter: "url(#bulbGlow)" }, b);
       el("rect", { x: -6, y: 0, width: 12, height: 11, rx: 2, fill: C.green2, ...OUT, "stroke-width": 2.5 }, b);
       const body = el("path", { d: "M0 10 C12 14 13 28 0 40 C-13 28 -12 14 0 10 Z", fill: col, ...OUT, "stroke-width": 3 }, b);
       el("path", { d: "M-4 18 q-3 5 -2 11", stroke: "#fff", "stroke-width": 3, "stroke-linecap": "round", fill: "none", opacity: 0.85 }, b);
-      const idx = i;
-      anim.push((t) => {
-        const step = Math.floor(t * 2);
-        const on = (idx + step) % 3 !== 0;
-        glow.setAttribute("opacity", on ? 0.55 : 0);
-        body.setAttribute("opacity", on ? 1 : 0.55);
+      const idx = i, tilt = k % 2 ? 8 : -8;
+      anim.push((t, u) => {
+        const y = cordY(x), ang = (Math.atan(cordSlope(x)) * 180) / Math.PI;
+        b.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(ang + tilt + 7 * S(2, idx * 0.07, u)).toFixed(1)})`);
+        // gelombang nyala berjalan + kedip acak
+        const wave = 0.5 + 0.5 * Math.sin(TAU * (4 * u - idx / 9));
+        const step = Math.floor(t * 4);
+        const flick = (idx * 7 + step) % 11 === 0 ? 0 : 1;
+        const v = Math.min(wave, flick);
+        glow.setAttribute("opacity", (0.75 * v).toFixed(2));
+        glow.setAttribute("r", (16 + 10 * v).toFixed(1));
+        body.setAttribute("opacity", (0.5 + 0.5 * v).toFixed(2));
       });
       i++;
     }
@@ -262,8 +284,8 @@ function angel(parent, x, y, sc, holding, ph) {
   el("circle", { cx: 8, cy: 18, r: 6, fill: C.skin, ...OUT, "stroke-width": 3 }, g);
 
   anim.push((t, u) => {
-    const by = 14 * S(1, ph, u), rot = 4 * S(1, ph + 0.25, u);
-    root.setAttribute("transform", `translate(${x} ${(y + by).toFixed(1)}) scale(${sc}) rotate(${rot.toFixed(2)})`);
+    const by = 16 * S(2, ph, u), bx = 26 * S(1, ph, u), rot = 5 * S(1, ph + 0.25, u);
+    root.setAttribute("transform", `translate(${(x + bx).toFixed(1)} ${(y + by).toFixed(1)}) scale(${sc}) rotate(${rot.toFixed(2)})`);
     const f = 16 * S(8, ph, u);
     wl.setAttribute("transform", `translate(-10 -6) rotate(${f.toFixed(1)})`);
     wr.setAttribute("transform", `translate(10 -6) rotate(${(-f).toFixed(1)})`);
@@ -276,9 +298,9 @@ function angel(parent, x, y, sc, holding, ph) {
   });
 }
 
-function sheep(parent, x, y, sc, flip, ph) {
+function sheep(parent, x, y, sc, flip, ph, opt = {}) {
   const root = el("g", {}, parent), g = el("g", {}, root);
-  [-24, -10, 8, 22].forEach((lx) => el("rect", { x: lx - 4, y: -20, width: 9, height: 22, rx: 4, fill: "#3a1c1c" }, g));
+  const legs = [-24, -10, 8, 22].map((lx) => { const lg = el("g", { transform: `translate(${lx} -18)` }, g); el("rect", { x: -4, y: -2, width: 9, height: 22, rx: 4, fill: "#3a1c1c" }, lg); return { lg, lx }; });
   const wool = [[-30, -42, 20], [-12, -55, 22], [12, -57, 22], [30, -44, 20], [0, -38, 26], [-26, -28, 18], [24, -28, 18], [-38, -32, 14], [36, -30, 14]];
   wool.forEach(([cx, cy, r]) => el("circle", { cx, cy, r: r + 2, fill: C.ink }, g));
   wool.forEach(([cx, cy, r]) => el("circle", { cx, cy, r: r - 2, fill: C.snow }, g));
@@ -294,9 +316,30 @@ function sheep(parent, x, y, sc, flip, ph) {
   el("circle", { cx: 7, cy: 0, r: 4.5, fill: "#fff" }, eyes); el("circle", { cx: 8, cy: 1, r: 2.4, fill: C.ink }, eyes);
   el("circle", { cx: -9, cy: 10, r: 3.4, fill: C.pink, opacity: 0.9 }, head);
   el("circle", { cx: 10, cy: 10, r: 3.4, fill: C.pink, opacity: 0.9 }, head);
+  let bubble = null;
+  if (opt.say) {
+    bubble = el("g", {}, parent);
+    el("path", { d: "M-70 -44 Q-70 -70 -40 -70 H40 Q70 -70 70 -44 Q70 -18 40 -18 H-4 L-22 2 L-18 -18 H-40 Q-70 -18 -70 -44 Z", fill: C.snow, ...OUT }, bubble);
+    const tx = el("text", { x: 0, y: -33, "text-anchor": "middle", "font-family": "Playpen Sans", "font-weight": 700, "font-size": 30, fill: C.ink }, bubble);
+    tx.textContent = opt.say;
+  }
   anim.push((t, u) => {
-    const hop = Math.abs(S(2, ph, u)) * 7;
-    root.setAttribute("transform", `translate(${x} ${(y - hop).toFixed(1)}) scale(${flip ? -sc : sc} ${sc})`);
+    let px = x, dir = flip, hop = Math.abs(S(2, ph, u)) * 7, walking = false;
+    if (opt.walk) {
+      px = x + opt.walk * Math.sin(TAU * u);
+      dir = Math.cos(TAU * u) < 0;
+      walking = Math.abs(Math.cos(TAU * u)) > 0.12;
+      hop = walking ? Math.abs(Math.sin(TAU * 10 * u)) * 5 : hop;
+    }
+    root.setAttribute("transform", `translate(${px.toFixed(1)} ${(y - hop).toFixed(1)}) scale(${dir ? -sc : sc} ${sc})`);
+    const legSwing = walking ? 22 : 6;
+    legs.forEach(({ lg, lx }, k) => lg.setAttribute("transform", `translate(${lx} -18) rotate(${(legSwing * Math.sin(TAU * 10 * u + (k % 2 ? Math.PI : 0))).toFixed(1)})`));
+    if (bubble) {
+      const p = clamp((t - opt.sayAt) / 1.8);
+      const sc2 = p > 0 && p < 1 ? Math.min(1, Math.sin(p * Math.PI) * 2.2) : 0;
+      bubble.setAttribute("transform", `translate(${x + (flip ? -30 : 30)} ${y - 70 * sc}) scale(${(sc2 * 1.35).toFixed(3)}) rotate(${(4 * Math.sin(p * TAU * 3)).toFixed(1)})`);
+      bubble.setAttribute("opacity", sc2 > 0 ? 1 : 0);
+    }
     head.setAttribute("transform", `translate(40 -48) rotate(${(8 * S(1, ph + 0.3, u)).toFixed(1)})`);
     const bl = ((u + ph) * 4) % 1;
     eyes.setAttribute("transform", bl < 0.04 ? "translate(0 1) scale(1 0.12)" : "");
@@ -312,15 +355,26 @@ function church(parent, x, y, sc) {
   el("rect", { x: -20, y: -190, width: 40, height: 80, fill: C.cream, ...OUT }, g);
   el("path", { d: "M-28 -188 L0 -238 L28 -188 Z", fill: "#7d1820", ...OUT }, g);
   el("path", { d: "M0 -240 V-276 M-12 -264 H12", stroke: C.gold, "stroke-width": 6, "stroke-linecap": "round" }, g);
-  const w1 = el("path", { d: "M-8 -148 a8 8 0 0 1 16 0 v18 h-16 Z", fill: C.gold, ...OUT, "stroke-width": 3 }, g);
+  el("path", { d: "M-12 -152 a12 12 0 0 1 24 0 v28 h-24 Z", fill: "#5a1a12", ...OUT, "stroke-width": 3 }, g);
+  const cbell = el("g", {}, g);
+  el("path", { d: "M0 0 C-8 0 -8 12 -11 18 H11 C8 12 8 0 0 0 Z", fill: C.gold, ...OUT, "stroke-width": 2.5 }, cbell);
+  el("circle", { cx: 0, cy: 20, r: 3, fill: C.gold2 }, cbell);
+  const dings = el("path", { d: "M-30 -150 q-8 8 0 16 M-40 -154 q-12 12 0 24 M30 -150 q8 8 0 16 M40 -154 q12 12 0 24", stroke: C.cream, "stroke-width": 3.5, fill: "none", "stroke-linecap": "round" }, g);
+  const w1 = null;
   el("path", { d: "M-12 0 v-28 a12 12 0 0 1 24 0 v28", fill: C.brown, ...OUT, "stroke-width": 3 }, g);
   const w2 = el("rect", { x: -46, y: -60, width: 18, height: 24, rx: 8, fill: C.gold, ...OUT, "stroke-width": 3 }, g);
   const w3 = el("rect", { x: 28, y: -60, width: 18, height: 24, rx: 8, fill: C.gold, ...OUT, "stroke-width": 3 }, g);
-  anim.push((t, u) => { [w1, w2, w3].forEach((w, i) => w.setAttribute("fill", S(3, i * 0.33, u) > 0.6 ? "#ffe39a" : C.gold)); });
+  anim.push((t, u) => {
+    [w2, w3].forEach((w, i) => w.setAttribute("fill", S(3, i * 0.33, u) > 0.6 ? "#ffe39a" : C.gold));
+    const sw = Math.sin(TAU * 6 * u);
+    cbell.setAttribute("transform", `translate(0 -150) rotate(${(28 * sw).toFixed(1)})`);
+    dings.setAttribute("opacity", Math.abs(sw) > 0.85 ? 1 : 0);
+  });
 }
 
 function tree(parent, x, y) {
   const g = el("g", { transform: `translate(${x} ${y})` }, parent);
+  anim.push((t, u) => g.setAttribute("transform", `translate(${x} ${y}) rotate(${(1.8 * S(1, 0.2, u)).toFixed(2)}) skewX(${(2 * S(2, 0, u)).toFixed(2)})`));
   el("rect", { x: -18, y: -50, width: 36, height: 52, rx: 5, fill: C.brown, ...OUT }, g);
   const tier = (w, yt, yb) => {
     let d = `M0 ${yt} Q${w * 0.2} ${(yt + yb) / 2} ${w / 2} ${yb}`;
@@ -370,6 +424,24 @@ function gifts(parent, x, y) {
   const pops = el("g", {}, g);
   for (let k = 0; k < 4; k++) el("path", { d: sparkle(9), transform: `translate(${50 + (k - 1.5) * 22} ${-158 - (k % 2) * 16})`, fill: C.gold }, pops);
   box(18, -126, 58, 42, C.mint, C.cream, lid);
+  const conf = [];
+  const ccol = [C.gold, C.mint, C.pink, C.blue, C.cream, C.berry];
+  for (let k = 0; k < 18; k++) {
+    const e = k % 3 ? el("rect", { x: -5, y: -3, width: 10, height: 6, rx: 1.5, fill: ccol[k % 6] }, g) : el("circle", { r: 4.5, fill: ccol[k % 6] }, g);
+    conf.push({ e, vx: (rnd() - 0.5) * 2.4, vy: 0.8 + rnd() * 0.9, spin: (rnd() - 0.5) * 900 });
+  }
+  anim.push((t) => {
+    const cw = [2.4, 8.4].map((s) => clamp((t - s) / 1.5)).find((p) => p > 0 && p < 1);
+    conf.forEach((c) => {
+      if (cw === undefined) { c.e.setAttribute("opacity", 0); return; }
+      const px = 47 + c.vx * cw * 130, py = -150 - c.vy * cw * 230 + 300 * cw * cw;
+      c.e.setAttribute("transform", `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(c.spin * cw).toFixed(0)})`);
+      c.e.setAttribute("opacity", (1 - cw * cw).toFixed(2));
+    });
+    const jig = [2.2, 8.2].map((s) => clamp((t - s) / 0.5)).find((p) => p > 0 && p < 1);
+    const j = jig === undefined ? 0 : Math.sin(jig * TAU * 2) * (1 - jig);
+    g.setAttribute("transform", `translate(${x} ${y}) rotate(${(3 * j).toFixed(2)} 80 0)`);
+  });
   anim.push((t) => {
     const w = [2.4, 8.4].map((s) => clamp((t - s) / 0.7)).find((p) => p > 0 && p < 1);
     const p = w === undefined ? 0 : Math.sin(w * Math.PI);
@@ -398,6 +470,13 @@ function stable(parent, x, y) {
   el("path", { d: "M17 -66 q2 -2 4 0 M24 -66 q2 -2 4 0", stroke: C.ink, "stroke-width": 2, fill: "none", "stroke-linecap": "round" }, g);
   el("circle", { cx: 19, cy: -61, r: 2.6, fill: C.pink }, g);
   const ring = el("ellipse", { cx: 22, cy: -82, rx: 12, ry: 3.5, fill: "none", stroke: C.gold, "stroke-width": 3.5 }, g);
+  const motes = [];
+  for (let k = 0; k < 7; k++) motes.push({ e: el("path", { d: sparkle(7 + (k % 3) * 3), fill: k % 2 ? C.gold : "#fff3c6" }, g), k, dx: (rnd() - 0.5) * 70 });
+  anim.push((t, u) => motes.forEach(({ e, k, dx }) => {
+    const p = (u * 3 + k / 7) % 1;
+    e.setAttribute("transform", `translate(${(10 + dx + 12 * Math.sin(p * 8 + k)).toFixed(1)} ${(-70 - p * 120).toFixed(1)}) scale(${(0.4 + 0.8 * Math.sin(p * Math.PI)).toFixed(2)})`);
+    e.setAttribute("opacity", Math.sin(p * Math.PI).toFixed(2));
+  }));
   anim.push((t, u) => {
     const p = 0.5 + 0.5 * S(2, 0, u);
     halo.setAttribute("r", (20 + 8 * p).toFixed(1));
@@ -429,18 +508,25 @@ function buildScene() {
   // bukit belakang
   el("path", { d: "M-20 905 C250 850 560 935 900 895 C1200 860 1560 850 1940 905 L1940 1100 L-20 1100 Z", fill: C.snowShade, ...OUT }, scene);
   church(scene, 830, 902, 0.82);
-  sheep(scene, 1790, 935, 0.7, true, 0.6);
+  sheep(scene, 1790, 935, 0.7, true, 0.6, { say: "Mbe!", sayAt: 9.4 });
   // bukit depan
   el("path", { d: "M-20 985 C330 935 700 1020 1060 980 C1400 945 1660 950 1940 990 L1940 1100 L-20 1100 Z", fill: C.snow, ...OUT }, scene);
   for (let k = 0; k < 26; k++) {
     const sx = 40 + rnd() * 1840, sy = 1010 + rnd() * 55;
     el("path", { d: `M${sx} ${sy} q8 -5 16 0`, stroke: C.snowShade, "stroke-width": 3.5, fill: "none", "stroke-linecap": "round" }, scene);
   }
+  const gsp = [];
+  [[90, 1040], [560, 1050], [980, 1030], [1150, 1060], [1700, 1040], [1860, 1020], [640, 925], [1080, 905], [1690, 905], [420, 1060]].forEach(([sx, sy], k) =>
+    gsp.push({ e: el("path", { d: sparkle(10), fill: "#fff" }, scene), sx, sy, k }));
+  anim.push((t, u) => gsp.forEach(({ e, sx, sy, k }) => {
+    const v = Math.max(0, S(3, k * 0.17, u));
+    e.setAttribute("transform", `translate(${sx} ${sy}) scale(${v.toFixed(2)}) rotate(${(v * 45).toFixed(0)})`);
+  }));
   tree(scene, 250, 985);
   gifts(scene, 380, 990);
   stable(scene, 1490, 990);
-  sheep(scene, 700, 1000, 1, false, 0);
-  sheep(scene, 1235, 992, 0.95, true, 0.35);
+  sheep(scene, 770, 1000, 1, false, 0, { walk: 150 });
+  sheep(scene, 1235, 992, 0.95, true, 0.35, { say: "Mbeee~", sayAt: 3.6 });
 }
 
 /* ================= TEKS ================= */
@@ -486,26 +572,41 @@ async function buildText() {
   const ch = el("text", { x: 960, y: 650, "text-anchor": "middle", "font-family": "Playpen Sans", "font-weight": 500, "font-size": 46, "letter-spacing": 4, fill: C.cream }, g);
   ch.textContent = CONFIG.church;
   const chW = ch.getComputedTextLength();
-  [-1, 1].forEach((s) => {
-    el("path", { d: `M${960 + s * (chW / 2 + 22)} 634 q${s * 14} -8 ${s * 28} 0 t${s * 28} 0`, stroke: C.pink, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
-  });
+  const squig = [-1, 1].map((s) => ({ s, e: el("path", { stroke: C.pink, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g) }));
+  const hopOf = (i, t) => {
+    for (const w0 of [0.8, 6.8]) {
+      const p = clamp((t - w0 - i * 0.15) / 0.5);
+      if (p > 0 && p < 1) return p;
+    }
+    return 0;
+  };
 
   anim.push((t, u) => {
+    const ys = [];
     letters.forEach(({ lg, cx, i }) => {
-      const y = 468 + 9 * S(2, -i * 0.11, u);
-      const r = 3.2 * S(2, -i * 0.11 + 0.2, u);
-      lg.setAttribute("transform", `translate(${cx.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(2)})`);
+      const hp = hopOf(i, t), h = Math.sin(hp * Math.PI);
+      const y = 468 + 9 * S(2, -i * 0.11, u) - 46 * h;
+      const r = 3.2 * S(2, -i * 0.11 + 0.2, u) + (hp > 0 ? 8 * Math.sin(hp * TAU) : 0);
+      // squash saat mendarat, stretch saat melayang
+      const land = hp > 0.8 ? Math.sin(((hp - 0.8) / 0.2) * Math.PI) : 0;
+      const sx = 1 - 0.07 * h + 0.12 * land, sy = 1 + 0.1 * h - 0.14 * land;
+      ys.push(y);
+      lg.setAttribute("transform", `translate(${cx.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`);
     });
-    const fy = 468 + 9 * S(2, 0, u);
+    const fy = ys[0];
     holly.setAttribute("transform", `translate(${(first.cx - first.w * 0.32).toFixed(1)} ${(fy - 178).toFixed(1)}) rotate(${(-18 + 6 * S(2, 0.3, u)).toFixed(1)})`);
-    const ly = 468 + 9 * S(2, -(n - 1) * 0.11, u);
+    const ly = ys[n - 1];
     lstar.setAttribute("transform", `translate(${(last.cx + last.w * 0.18).toFixed(1)} ${(ly - 222).toFixed(1)}) rotate(${(u * 72 * 2).toFixed(1)})`);
     sparks.forEach(({ e, sx, sy, i }) => {
       const v = Math.max(0, S(2, i * 0.23, u));
       e.setAttribute("transform", `translate(${sx} ${sy}) scale(${(0.2 + v).toFixed(2)})`);
       e.setAttribute("opacity", v.toFixed(2));
     });
-    sub.setAttribute("transform", `rotate(${(-1.5 + 0.8 * S(1, 0.1, u)).toFixed(2)} 960 560)`);
+    const bw = [1.9, 7.9].map((s) => clamp((t - s) / 0.6)).find((p) => p > 0 && p < 1);
+    const bs = bw === undefined ? 0 : Math.sin(bw * Math.PI) * (1 - bw * 0.5);
+    sub.setAttribute("transform", `translate(960 555) rotate(${(-1.5 + 0.8 * S(1, 0.1, u) + 3 * bs * Math.sin(bw * TAU * 2 || 0)).toFixed(2)}) scale(${(1 + 0.1 * bs).toFixed(3)}) translate(-960 -555)`);
+    const wv = 8 * Math.cos(TAU * 4 * u);
+    squig.forEach(({ s, e }) => e.setAttribute("d", `M${960 + s * (chW / 2 + 22)} 634 q${s * 14} ${(-wv).toFixed(1)} ${s * 28} 0 t${s * 28} 0 t${s * 28} 0`));
   });
 }
 
@@ -519,22 +620,45 @@ function buildSnow() {
       : el("circle", { r, fill: C.snow, opacity: 0.55 + rnd() * 0.4 }, g);
     flakes.push({ e, x: rnd() * 1920, y: rnd() * 1180, k: big ? 1 : 2, amp: 10 + rnd() * 25, ph: rnd(), big });
   }
-  const shoot = el("g", {}, g);
-  const trail = el("path", { d: "M0 0 L-260 -70", stroke: C.cream, "stroke-width": 5, "stroke-linecap": "round", "stroke-dasharray": "2 16", fill: "none" }, shoot);
-  el("path", { d: star5(16, 7), fill: C.gold, ...OUT, "stroke-width": 3 }, shoot);
+  const shoots = [{ t0: 5.2, x0: 1150, y0: 175, dx: 640, dy: 150 }, { t0: 0.4, x0: 60, y0: 215, dx: 520, dy: 90 }, { t0: 9.6, x0: 700, y0: 165, dx: 520, dy: 40 }].map((o) => {
+    const sh = el("g", {}, g);
+    const tr = el("path", { d: "M0 0 L-260 -70", stroke: C.cream, "stroke-width": 5, "stroke-linecap": "round", "stroke-dasharray": "2 16", fill: "none" }, sh);
+    el("path", { d: star5(16, 7), fill: C.gold, ...OUT, "stroke-width": 3 }, sh);
+    return { ...o, sh, tr };
+  });
+  // burung kecil yang terbang melintas
+  const bird = el("g", {}, g), wingB = el("g", {}, bird);
+  el("path", { d: "M-26 2 L-44 -8 L-40 8 Z", fill: C.blue, ...OUT, "stroke-width": 3 }, bird);
+  el("ellipse", { cx: 0, cy: 0, rx: 28, ry: 20, fill: C.blue, ...OUT, "stroke-width": 3.5 }, bird);
+  el("path", { d: "M-4 12 Q8 20 20 8 Q10 4 -4 12 Z", fill: C.snow }, bird);
+  el("path", { d: "M26 -4 L40 0 L26 5 Z", fill: C.gold, ...OUT, "stroke-width": 2.5 }, bird);
+  el("circle", { cx: 14, cy: -6, r: 3.4, fill: C.ink }, bird);
+  el("circle", { cx: 12, cy: 4, r: 3.4, fill: C.pink }, bird);
+  el("path", { d: "M-8 -16 l4 -10 4 9", stroke: C.ink, "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, bird);
+  el("path", { d: "M0 0 C-6 -26 -30 -34 -36 -20 C-30 -12 -14 -6 0 0 Z", fill: "#bfe2f5", ...OUT, "stroke-width": 3 }, wingB);
+  const scarf = el("path", { d: "M-6 -10 Q4 -4 14 -12 L10 -2 Q2 4 -6 -2 Z M-4 -6 L-24 -14 L-20 -4 Z", fill: C.berry, ...OUT, "stroke-width": 2.5 }, bird);
   anim.push((t, u) => {
     flakes.forEach((f) => {
       const y = ((f.y + u * 1180 * f.k) % 1180) - 50;
       const x = f.x + f.amp * Math.sin(TAU * (2 * u + f.ph));
       f.e.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})` + (f.big ? ` rotate(${(u * 120 + f.ph * 60).toFixed(1)})` : ""));
     });
-    const p = clamp((t - 5.2) / 1.3);
-    if (p > 0 && p < 1) {
-      const x = 1150 + p * 640, y = 175 + p * 150 + -40 * Math.sin(p * Math.PI);
-      shoot.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(p * 200).toFixed(0)} 0 0)`);
-      trail.setAttribute("transform", `rotate(${(-p * 200).toFixed(0)})`);
-      shoot.setAttribute("opacity", Math.sin(p * Math.PI).toFixed(2));
-    } else shoot.setAttribute("opacity", 0);
+    shoots.forEach(({ t0, x0, y0, dx, dy, sh, tr }) => {
+      const p = clamp((t - t0) / 1.3);
+      if (p > 0 && p < 1) {
+        const x = x0 + p * dx, y = y0 + p * dy - 40 * Math.sin(p * Math.PI);
+        sh.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(p * 200).toFixed(0)})`);
+        tr.setAttribute("transform", `rotate(${(-p * 200).toFixed(0)})`);
+        sh.setAttribute("opacity", Math.sin(p * Math.PI).toFixed(2));
+      } else sh.setAttribute("opacity", 0);
+    });
+    const bp = clamp((t - 0.6) / 10.6);
+    if (bp > 0 && bp < 1) {
+      const bx = 2020 - bp * 2140, by = 182 + 22 * Math.sin(bp * TAU * 3) + 10 * Math.sin(bp * TAU * 7);
+      bird.setAttribute("transform", `translate(${bx.toFixed(1)} ${by.toFixed(1)}) scale(-1.15 1.15) rotate(${(8 * Math.cos(bp * TAU * 3)).toFixed(1)})`);
+      wingB.setAttribute("transform", `translate(-4 -4) scale(1 ${(Math.sin(t * TAU * 5)).toFixed(2)})`);
+      bird.setAttribute("opacity", 1);
+    } else bird.setAttribute("opacity", 0);
   });
 }
 

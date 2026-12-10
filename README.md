@@ -4,18 +4,25 @@ Bumper **Natal Naposo & Remaja HKBP Manyar**, untuk ditayangkan di layar gereja.
 
 Gayanya *whimsical*: lucu, seperti ilustrasi buku cerita, dengan garis yang sedikit "bergetar" seperti animasi gambar tangan. Warna dasarnya merah.
 
-## Elemen
-- **Lampu natal warna-warni** yang berkedip bergantian.
-- **Hiasan gantung yang berayun**: bola natal, lonceng, permen tongkat, dan bintang berwajah senyum.
-- **Dua malaikat kecil** yang terbang naik-turun sambil mengepakkan sayap:
+## Elemen & animasi
+- **Kabel lampu natal** berayun. Lampunya menyala bergelombang dan sesekali berkedip.
+- **Hiasan gantung** berayun, dan sesekali "tersenggol" sehingga berayun lebih kencang. Isinya bola natal, lonceng, permen tongkat, dan bintang berwajah senyum.
+- **Dua malaikat kecil** terbang melayang membentuk angka 8 sambil mengepakkan sayap:
   - satu memegang bintang,
   - satu meniup terompet sampai keluar not lagu.
-- **Kandang Betlehem** dengan bayi Yesus di palungan yang bercahaya, plus bintang Betlehem di atasnya.
-- **Domba-domba lucu** yang melompat kecil dan berkedip.
-- **Gereja kecil** di atas bukit salju, jendelanya berkelip.
-- **Pohon natal** dengan bintang berwajah. Di sebelahnya ada tumpukan kado yang tutupnya terbuka sendiri.
-- **Salju turun** dan **bintang jatuh** yang lewat sekali per loop.
-- **Teks**: "Natal" (tiap huruf bergoyang, dengan daun holly), "Naposo & Remaja", dan "HKBP Manyar".
+- **Tulisan "Natal"**: tiap huruf bergoyang, lalu melompat bergantian (squash & stretch). Sesudahnya "Naposo & Remaja" memantul, dan garis di samping "HKBP Manyar" berombak.
+- **Kandang Betlehem**: bayi Yesus bercahaya, kilauan naik dari palungan, dan bintang Betlehem berdenyut.
+- **Domba-domba**:
+  - satu berjalan bolak-balik dengan kaki melangkah,
+  - yang lain melompat kecil, berkedip, dan bilang "Mbeee~" / "Mbe!".
+- **Gereja kecil** dengan lonceng berayun ("ding!") dan jendela berkelip.
+- **Pohon natal**: bergoyang, bola hiasnya berkedip, dan bintangnya berwajah.
+- **Kado**: tumpukannya bergoyang, lalu tutupnya terbuka dan meletuskan confetti.
+- **Langit dan latar**:
+  - burung kecil berselendang terbang melintas,
+  - tiga bintang jatuh lewat per loop,
+  - salju turun, salju di tanah berkilau,
+  - doodle di latar ikut berkelip.
 
 ## File
 | File | Fungsi |
