@@ -1,5 +1,11 @@
 # PPT Natal Naposo & Remaja HKBP Manyar — Redesign v1 (warna asli)
 
+> **Versi aktif: MERAH** (`out/PPT_NATAL_26_redesign_v2_merah.pptx`). Revisi berikutnya hanya untuk versi merah;
+> versi biru (`..._v1.pptx`) dibekukan dan tidak diubah lagi.
+> Build versi merah: `THEME=red node export.js` (bila aset berubah), lalu
+> `THEME=red node build.js && python3 post.py out/raw_red.pptx out/PPT_NATAL_26_redesign_v2_merah.pptx`
+
+
 File jadi: **`out/PPT_NATAL_26_redesign_v1.pptx`** (107 slide, ±19 MB)
 
 ## Isi (revisi 2)
