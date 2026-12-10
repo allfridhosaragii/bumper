@@ -2,3 +2,4 @@ node_modules/
 frames/
 out/raw.pptx
 out/*.pdf
+out/anim.json
