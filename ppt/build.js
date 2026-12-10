@@ -180,11 +180,25 @@ function rigFit(name, bx, by, bw, bh, o = {}) {
 function bgImg(file, shiftX = 0, id = "bg") {
   const big = /^bg[A-H]|bgVerse/.test(file);
   const w = big ? W * 1.1 : W, h = big ? H * 1.1 : H;
-  pic(file, (W - w) / 2 + shiftX, (H - h) / 2, w, h, { name: "!!" + id });
+  // kamera "bernapas": zoom sangat pelan (Ken Burns)
+  pic(file, (W - w) / 2 + shiftX, (H - h) / 2, w, h, { name: "!!" + id, loops: [breathe(1.025, 16000)] });
+  const air = cur.air || {};
+  if (air.clouds) pic("cloudsFar.png", 0, 0.35, 2 * W, 520 * U, { name: "!!clouds", loops: [drift("x", -1.0, 140000)] });
+}
+// lapisan udara depan: debu cahaya naik, bokeh, sinar lembut (dipanggil sebelum logo)
+function airFront() {
+  const air = cur.air || {};
+  if (cur.airDone) return;
+  cur.airDone = true;
+  if (air.rays) { const S = 2800 * U; pic("raysSoft.png", W / 2 - S / 2, -0.5 - S / 2, S, S, { name: "!!rays", loops: [swing(3, 18000), pulse(8000)] }); }
+  if (air.dust) pic("dustUp.png", 0, 0, W, 2 * H, { name: "!!dust", loops: [drift("y", -1.0, air.dustP || 34000)] });
+  if (air.bokeh) pic("bokeh.png", 0, 0, W, H, { name: "!!bokeh", loops: [pulse(7000), kf("x", [[0, 0], [0.5, 0.012], [1, 0]], 20000)] });
 }
 function fgImg(file, top, shiftX = 0, id = "fg") {
   const [pw, ph] = dims(file);
   const w = pw * U, h = ph * U;
+  const air = cur.air || {};
+  if (air.mist && !cur.mistDone && id === "fg") { cur.mistDone = true; pic("mist.png", 0, top - 0.55, 2 * W, 300 * U, { name: "!!mist", loops: [drift("x", -1.0, 80000)] }); }
   pic(file, (W - w) / 2 + shiftX, top, w, h, { name: "!!" + id });
 }
 function twinkles(set = "ABC", slow = 1) {
@@ -198,11 +212,13 @@ function snow(kind, p, sway = 0) {
   pic(kind + ".png", 0, -H, W, 2 * H, { name: "!!" + kind, loops });
 }
 function logos() {
+  airFront();
   shape("roundRect", { x: W / 2 - 0.82, y: 0.1, w: 1.64, h: 0.5, rectRadius: 0.25, fill: { color: COL.cream }, line: { color: COL.ink, width: 1.5 } }, { name: "!!logoPill" });
   cur.s.addImage({ path: path.join(__dirname, "logos.png"), x: W / 2 - 0.72, y: 0.14, w: 1.44, h: 1.44 * (84 / 284), altText: "Logo HKBP, Naposobulung HKBP Manyar, Transformasi HKBP", objectName: reg({ name: "!!logo" }) });
 }
 function topLights(kind, enter) {
   rig(kind, { x0: 0, y0: 0, k: U, id: kind, enter });
+  if (cur.hangs) cur.hangs.forEach(([n, x], i) => hang(n, x, 0.5, null, 6 + i, "hang" + i));
 }
 function hang(name, x, scale, d, rot, id) {
   const [pw, ph] = dims(name + ".png");
@@ -712,6 +728,20 @@ function eventSlide(sp) {
   pic("gifts.png", (left ? W - 3.1 : 3.1) - gw / 2, 7.28 - 0.85, gw, 0.85, { in: { k: "drop", d: 1000, t: 700 } });
 }
 
+// suasana per bagian (lapisan tipis, gerak lambat – hidup tapi tidak ramai)
+function airFor(sp) {
+  if (sp.song) return ({
+    A: { clouds: 1, mist: 1, bokeh: 1 }, B: { clouds: 1, mist: 1, bokeh: 1 }, C: { clouds: 1, mist: 1, bokeh: 1 },
+    D: { clouds: 1, dust: 1, bokeh: 1 }, E: { mist: 1, dust: 1, dustP: 52000 }, F: { rays: 1, dust: 1, bokeh: 1 },
+    G: { dust: 1, bokeh: 1 }, H: { clouds: 1, mist: 1, bokeh: 1 },
+  })[sp.song];
+  if (sp.type === "section") return THEATER.has(sp.n) ? { dust: 1, dustP: 40000, bokeh: 1 } : SEC_BG[sp.n] === "bgF.jpg" ? { rays: 1, dust: 1 } : { clouds: 1, mist: 1, bokeh: 1 };
+  if (sp.type === "verse") return { clouds: 1, dust: 1, dustP: 46000 };
+  if (sp.type === "liturgy") return { clouds: 1, mist: 1, bokeh: 1 };
+  if (sp.type === "event") return { bokeh: 1, dust: 1, dustP: 38000 };
+  return { clouds: 1, mist: 1, bokeh: 1, dust: 1 };
+}
+
 // ------------------------------------------------------------------ susun
 (async () => {
   const pres = new pptxgen();
@@ -731,6 +761,8 @@ function eventSlide(sp) {
     const s = pres.addSlide({ sectionTitle: st });
     s.background = { color: RED ? "3A0509" : "13263A" };
     cur = { s, n: sp.n, k: 0, objs: {} };
+    cur.air = airFor(sp);
+    cur.hangs = sp.song && "ACGH".includes(sp.song) ? [["hBaubleGold", 0.6], ["hStar", W - 0.6]] : null;
     let key;
     if (sp.song) {
       key = "song" + sp.song;

@@ -287,4 +287,55 @@ A("cardPaper", [0, 0, 1700, 680], (g) => {
   el("rect", { x: 34, y: 34, width: 1632, height: 612, rx: 34, fill: "none", stroke: "#f4c14f", "stroke-width": 2, opacity: 0.35 }, g);
 }, { scale: 0.5 });
 
+
+// ---------- atmosfer tambahan (peningkatan "hidup") ----------
+// bokeh: titik cahaya lembut tak fokus
+A("bokeh", [0, 0, 1920, 1080], (g) => {
+  for (let i = 0; i < 7; i++) rnd();
+  const gg = grad("bokG", "r", [[0, "#fff0b8", 0.34], [0.55, "#f6b73c", 0.12], [1, "#f6b73c", 0]]);
+  const gw = grad("bokW", "r", [[0, "#ffffff", 0.22], [0.6, "#ffffff", 0.07], [1, "#ffffff", 0]]);
+  for (let k = 0; k < 22; k++) {
+    const r = 26 + rnd() * 64, x = rnd() * 1920, y = 60 + rnd() * 900;
+    el("circle", { cx: f1(x), cy: f1(y), r: f1(r), fill: k % 3 ? gg : gw }, g);
+  }
+}, { scale: 0.5 });
+// debu cahaya naik (ubin periodik vertikal 2x)
+A("dustUp", [0, 0, 1920, 2160], (g) => {
+  for (let i = 0; i < 13; i++) rnd();
+  const gd = grad("dustG", "r", [[0, "#fff3c6", 0.95], [0.4, "#ffd77a", 0.5], [1, "#ffd77a", 0]]);
+  const pts = [];
+  for (let k = 0; k < 46; k++) pts.push([rnd() * 1920, rnd() * 1080, 5 + rnd() * 9]);
+  [0, 1080].forEach((dy) => pts.forEach(([x, y, r]) => el("circle", { cx: f1(x), cy: f1(y + dy), r: f1(r), fill: gd }, g)));
+}, { scale: 0.5 });
+// awan tipis jauh (ubin periodik horizontal 2x)
+A("cloudsFar", [0, 0, 3840, 520], (g) => {
+  for (let i = 0; i < 5; i++) rnd();
+  const cg = grad("cfG", "r", [[0, "#ffffff", 0.16], [0.7, "#ffffff", 0.06], [1, "#ffffff", 0]]);
+  const pts = [];
+  for (let k = 0; k < 9; k++) pts.push([rnd() * 1920, 80 + rnd() * 340, 160 + rnd() * 220, 40 + rnd() * 50]);
+  [0, 1920].forEach((dx) => pts.forEach(([x, y, rx, ry]) => {
+    [-1, 0, 1].forEach((w) => el("ellipse", { cx: f1(x + dx + w * 1920 * 0), cy: f1(y), rx: f1(rx), ry: f1(ry), fill: cg }, g));
+    if (x + rx > 1920 && dx === 1920) el("ellipse", { cx: f1(x - 1920), cy: f1(y), rx: f1(rx), ry: f1(ry), fill: cg }, g);
+  }));
+}, { scale: 0.5 });
+// kabut tipis di atas tanah (ubin periodik horizontal 2x)
+A("mist", [0, 0, 3840, 300], (g) => {
+  for (let i = 0; i < 9; i++) rnd();
+  const mg = grad("mistG", "r", [[0, "#ffffff", 0.2], [0.7, "#ffffff", 0.07], [1, "#ffffff", 0]]);
+  const pts = [];
+  for (let k = 0; k < 10; k++) pts.push([rnd() * 1920, 120 + rnd() * 100, 220 + rnd() * 240, 50 + rnd() * 40]);
+  [0, 1920].forEach((dx) => pts.forEach(([x, y, rx, ry]) => el("ellipse", { cx: f1(x + dx), cy: f1(y), rx: f1(rx), ry: f1(ry), fill: mg }, g)));
+  pts.forEach(([x, y, rx, ry]) => { if (x + rx > 1920) el("ellipse", { cx: f1(x - 1920), cy: f1(y), rx: f1(rx), ry: f1(ry), fill: mg }, g); });
+}, { scale: 0.5 });
+// sinar lembut dari atas (titik asal di tengah gambar)
+A("raysSoft", [-1400, -1400, 2800, 2800], (g) => {
+  const rg = grad("rsG", "l", [[0, "#fff0b8", 0.2], [1, "#fff0b8", 0]], { x1: 0, y1: 0, x2: 0, y2: 1 });
+  for (let k = 0; k < 9; k++) {
+    const a = (-52 + k * 13 + (k % 2) * 3) * Math.PI / 180, w = 0.035 + (k % 3) * 0.015, L = 1400;
+    const p = (t) => `${f1(Math.sin(t) * L)} ${f1(Math.cos(t) * L)}`;
+    const grp = el("g", { opacity: 0.55 + (k % 2) * 0.35 }, g);
+    el("path", { d: `M0 0 L${p(a - w)} L${p(a + w)} Z`, fill: grad("rsR", "r", [[0, "#fff0b8", 0.3], [1, "#fff0b8", 0]], { cx: "50%", cy: "50%", r: "50%" }) }, grp);
+  }
+}, { scale: 0.5 });
+
 window.__assets = Object.keys(ASSETS);
