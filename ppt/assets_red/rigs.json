@@ -1,0 +1,2012 @@
+{
+ "kidBook": {
+  "bbox": [
+   -37,
+   -168,
+   74,
+   171
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_kidBook_body.png",
+    "vb": [
+     -43.13,
+     -106,
+     86.26,
+     123
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_kidBook_head.png",
+    "vb": [
+     -51,
+     -182,
+     102,
+     184
+    ]
+   }
+  ]
+ },
+ "kidCandle": {
+  "bbox": [
+   -40,
+   -148,
+   80,
+   151
+  ],
+  "parts": [
+   {
+    "name": "glow",
+    "file": "r_kidCandle_glow.png",
+    "vb": [
+     -66,
+     -162,
+     132,
+     132
+    ]
+   },
+   {
+    "name": "body",
+    "file": "r_kidCandle_body.png",
+    "vb": [
+     -43.13,
+     -106,
+     86.26,
+     123
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_kidCandle_head.png",
+    "vb": [
+     -54,
+     -162,
+     108,
+     144
+    ]
+   },
+   {
+    "name": "flame",
+    "file": "r_kidCandle_flame.png",
+    "vb": [
+     -18.5,
+     -122,
+     37,
+     72
+    ]
+   }
+  ]
+ },
+ "kidGuitar": {
+  "bbox": [
+   -67.76,
+   -149.5,
+   111.3,
+   152.5
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_kidGuitar_body.png",
+    "vb": [
+     -81.76,
+     -106,
+     139.3,
+     123
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_kidGuitar_head.png",
+    "vb": [
+     -57,
+     -163.5,
+     114,
+     147
+    ]
+   },
+   {
+    "name": "arm",
+    "file": "r_kidGuitar_arm.png",
+    "vb": [
+     -4.5,
+     -130.5,
+     53,
+     101
+    ]
+   }
+  ]
+ },
+ "kidSanta": {
+  "bbox": [
+   -37,
+   -165.23,
+   90,
+   168.23
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_kidSanta_body.png",
+    "vb": [
+     -43.13,
+     -106,
+     86.26,
+     123
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_kidSanta_head.png",
+    "vb": [
+     -67,
+     -179.23,
+     134,
+     178.46
+    ]
+   },
+   {
+    "name": "arm",
+    "file": "r_kidSanta_arm.png",
+    "vb": [
+     -14.13,
+     -140.08,
+     76.26,
+     124.16
+    ]
+   }
+  ]
+ },
+ "kidGift": {
+  "bbox": [
+   -37,
+   -168,
+   74,
+   171
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_kidGift_body.png",
+    "vb": [
+     -43.13,
+     -106,
+     86.26,
+     123
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_kidGift_head.png",
+    "vb": [
+     -51,
+     -182,
+     102,
+     184
+    ]
+   }
+  ]
+ },
+ "kidLantern": {
+  "bbox": [
+   -37,
+   -168,
+   103,
+   171
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_kidLantern_body.png",
+    "vb": [
+     -43.13,
+     -106,
+     86.26,
+     123
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_kidLantern_head.png",
+    "vb": [
+     -51,
+     -182,
+     102,
+     184
+    ]
+   },
+   {
+    "name": "arm",
+    "file": "r_kidLantern_arm.png",
+    "vb": [
+     -32,
+     -167.3,
+     112,
+     178.6
+    ]
+   }
+  ]
+ },
+ "shepherd": {
+  "bbox": [
+   -40,
+   -170.32,
+   102,
+   173.32
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_shepherd_body.png",
+    "vb": [
+     -46.5,
+     -184.32,
+     122.5,
+     201.32
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_shepherd_head.png",
+    "vb": [
+     -54,
+     -162,
+     108,
+     144
+    ]
+   }
+  ]
+ },
+ "shepherdSleepy": {
+  "bbox": [
+   -40,
+   -170.32,
+   102,
+   173.32
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_shepherdSleepy_body.png",
+    "vb": [
+     -46.5,
+     -184.32,
+     122.5,
+     201.32
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_shepherdSleepy_head.png",
+    "vb": [
+     -54,
+     -162,
+     108,
+     144
+    ]
+   }
+  ]
+ },
+ "snowman": {
+  "bbox": [
+   -74,
+   -230,
+   140.37,
+   232
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_snowman_body.png",
+    "vb": [
+     -88,
+     -167,
+     150,
+     183
+    ]
+   },
+   {
+    "name": "arm",
+    "file": "r_snowman_arm.png",
+    "vb": [
+     -20.37,
+     -191.37,
+     100.75,
+     142.75
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_snowman_head.png",
+    "vb": [
+     -44,
+     -244,
+     88,
+     188
+    ]
+   }
+  ]
+ },
+ "sheep": {
+  "bbox": [
+   -54,
+   -81,
+   121.41,
+   83
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_sheep_body.png",
+    "vb": [
+     -68,
+     -95,
+     134,
+     111
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_sheep_head.png",
+    "vb": [
+     -1.41,
+     -89,
+     82.82,
+     82
+    ]
+   }
+  ]
+ },
+ "sheepSleep": {
+  "bbox": [
+   -54,
+   -69,
+   121.41,
+   73
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_sheepSleep_body.png",
+    "vb": [
+     -68,
+     -83,
+     134,
+     101
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_sheepSleep_head.png",
+    "vb": [
+     -1.41,
+     -63,
+     82.82,
+     82
+    ]
+   }
+  ]
+ },
+ "zzz": {
+  "bbox": [
+   -5.66,
+   -83,
+   59.4,
+   98
+  ],
+  "parts": [
+   {
+    "name": "z1",
+    "file": "r_zzz_z1.png",
+    "vb": [
+     -20.34,
+     -29,
+     40.69,
+     58
+    ]
+   },
+   {
+    "name": "z2",
+    "file": "r_zzz_z2.png",
+    "vb": [
+     0.46,
+     -61,
+     43.08,
+     62
+    ]
+   },
+   {
+    "name": "z3",
+    "file": "r_zzz_z3.png",
+    "vb": [
+     20.26,
+     -97,
+     47.48,
+     74
+    ]
+   }
+  ]
+ },
+ "angelTrumpet": {
+  "bbox": [
+   -93.36,
+   -86,
+   186.72,
+   154.5
+  ],
+  "parts": [
+   {
+    "name": "wingL",
+    "file": "r_angelTrumpet_wingL.png",
+    "vb": [
+     -107.36,
+     -55.46,
+     194.72,
+     98.92
+    ]
+   },
+   {
+    "name": "wingR",
+    "file": "r_angelTrumpet_wingR.png",
+    "vb": [
+     -87.36,
+     -55.46,
+     194.72,
+     98.92
+    ]
+   },
+   {
+    "name": "body",
+    "file": "r_angelTrumpet_body.png",
+    "vb": [
+     -60,
+     -85,
+     130.38,
+     167.5
+    ]
+   },
+   {
+    "name": "halo",
+    "file": "r_angelTrumpet_halo.png",
+    "vb": [
+     -35,
+     -100,
+     70,
+     40
+    ]
+   }
+  ]
+ },
+ "angelStar": {
+  "bbox": [
+   -93.36,
+   -86,
+   186.72,
+   154.5
+  ],
+  "parts": [
+   {
+    "name": "wingL",
+    "file": "r_angelStar_wingL.png",
+    "vb": [
+     -107.36,
+     -55.46,
+     194.72,
+     98.92
+    ]
+   },
+   {
+    "name": "wingR",
+    "file": "r_angelStar_wingR.png",
+    "vb": [
+     -87.36,
+     -55.46,
+     194.72,
+     98.92
+    ]
+   },
+   {
+    "name": "body",
+    "file": "r_angelStar_body.png",
+    "vb": [
+     -60,
+     -85,
+     120,
+     167.5
+    ]
+   },
+   {
+    "name": "halo",
+    "file": "r_angelStar_halo.png",
+    "vb": [
+     -35,
+     -100,
+     70,
+     40
+    ]
+   }
+  ]
+ },
+ "dog": {
+  "bbox": [
+   -35,
+   -86,
+   72.25,
+   86
+  ],
+  "parts": [
+   {
+    "name": "tail",
+    "file": "r_dog_tail.png",
+    "vb": [
+     -3.25,
+     -56,
+     54.51,
+     88
+    ]
+   },
+   {
+    "name": "body",
+    "file": "r_dog_body.png",
+    "vb": [
+     -39.27,
+     -66.12,
+     83.49,
+     80.12
+    ]
+   },
+   {
+    "name": "head",
+    "file": "r_dog_head.png",
+    "vb": [
+     -49,
+     -100,
+     90,
+     120
+    ]
+   }
+  ]
+ },
+ "camel": {
+  "bbox": [
+   -48.33,
+   -144,
+   121.33,
+   146
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_camel_body.png",
+    "vb": [
+     -62.33,
+     -158,
+     149.33,
+     174
+    ]
+   }
+  ]
+ },
+ "star": {
+  "bbox": [
+   -104,
+   -90.1,
+   208,
+   182.1
+  ],
+  "parts": [
+   {
+    "name": "glow",
+    "file": "r_star_glow.png",
+    "vb": [
+     -104,
+     -104,
+     208,
+     208
+    ]
+   },
+   {
+    "name": "rays",
+    "file": "r_star_rays.png",
+    "vb": [
+     -118,
+     -118,
+     236,
+     236
+    ]
+   },
+   {
+    "name": "body",
+    "file": "r_star_body.png",
+    "vb": [
+     -60,
+     -106,
+     120,
+     212
+    ]
+   }
+  ]
+ },
+ "moon": {
+  "bbox": [
+   -96,
+   -96,
+   192,
+   192
+  ],
+  "parts": [
+   {
+    "name": "glow",
+    "file": "r_moon_glow.png",
+    "vb": [
+     -136,
+     -136,
+     272,
+     272
+    ]
+   },
+   {
+    "name": "body",
+    "file": "r_moon_body.png",
+    "vb": [
+     -90.38,
+     -94.48,
+     180.77,
+     188.95
+    ]
+   }
+  ]
+ },
+ "stable": {
+  "bbox": [
+   -160,
+   -244,
+   320,
+   246
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_stable_body.png",
+    "vb": [
+     -174,
+     -258,
+     348,
+     274
+    ]
+   },
+   {
+    "name": "halo",
+    "file": "r_stable_halo.png",
+    "vb": [
+     -52,
+     -136,
+     140,
+     140
+    ]
+   },
+   {
+    "name": "manger",
+    "file": "r_stable_manger.png",
+    "vb": [
+     -60,
+     -92,
+     120,
+     106
+    ]
+   },
+   {
+    "name": "ring",
+    "file": "r_stable_ring.png",
+    "vb": [
+     -4,
+     -99.5,
+     52,
+     35
+    ]
+   }
+  ]
+ },
+ "church": {
+  "bbox": [
+   -72,
+   -276,
+   144,
+   284
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_church_body.png",
+    "vb": [
+     -86,
+     -290,
+     172,
+     304
+    ]
+   },
+   {
+    "name": "windows",
+    "file": "r_church_windows.png",
+    "vb": [
+     -85,
+     -96,
+     170,
+     134
+    ]
+   },
+   {
+    "name": "bell",
+    "file": "r_church_bell.png",
+    "vb": [
+     -25,
+     -187,
+     50,
+     74
+    ]
+   },
+   {
+    "name": "dings",
+    "file": "r_church_dings.png",
+    "vb": [
+     -60,
+     -168,
+     120,
+     52
+    ]
+   }
+  ]
+ },
+ "lantern": {
+  "bbox": [
+   -46,
+   -90,
+   92,
+   102
+  ],
+  "parts": [
+   {
+    "name": "glow",
+    "file": "r_lantern_glow.png",
+    "vb": [
+     -86,
+     -120,
+     172,
+     172
+    ]
+   },
+   {
+    "name": "body",
+    "file": "r_lantern_body.png",
+    "vb": [
+     -40,
+     -104,
+     80,
+     118
+    ]
+   },
+   {
+    "name": "flame",
+    "file": "r_lantern_flame.png",
+    "vb": [
+     -17.75,
+     -58,
+     35.5,
+     64
+    ]
+   }
+  ]
+ },
+ "candleT": {
+  "bbox": [
+   -58.9,
+   -238.9,
+   117.8,
+   238.9
+  ],
+  "parts": [
+   {
+    "name": "glow",
+    "file": "r_candleT_glow.png",
+    "vb": [
+     -108.9,
+     -288.9,
+     217.8,
+     217.8
+    ]
+   },
+   {
+    "name": "body",
+    "file": "r_candleT_body.png",
+    "vb": [
+     -45,
+     -180,
+     90,
+     194
+    ]
+   },
+   {
+    "name": "flame",
+    "file": "r_candleT_flame.png",
+    "vb": [
+     -23,
+     -218,
+     46,
+     112
+    ]
+   }
+  ]
+ },
+ "candleM": {
+  "bbox": [
+   -53.2,
+   -193.2,
+   106.4,
+   193.2
+  ],
+  "parts": [
+   {
+    "name": "glow",
+    "file": "r_candleM_glow.png",
+    "vb": [
+     -103.2,
+     -243.2,
+     206.4,
+     206.4
+    ]
+   },
+   {
+    "name": "body",
+    "file": "r_candleM_body.png",
+    "vb": [
+     -42,
+     -140,
+     84,
+     154
+    ]
+   },
+   {
+    "name": "flame",
+    "file": "r_candleM_flame.png",
+    "vb": [
+     -23,
+     -178,
+     46,
+     112
+    ]
+   }
+  ]
+ },
+ "candleS": {
+  "bbox": [
+   -47.5,
+   -157.5,
+   95,
+   157.5
+  ],
+  "parts": [
+   {
+    "name": "glow",
+    "file": "r_candleS_glow.png",
+    "vb": [
+     -97.5,
+     -207.5,
+     195,
+     195
+    ]
+   },
+   {
+    "name": "body",
+    "file": "r_candleS_body.png",
+    "vb": [
+     -39,
+     -110,
+     78,
+     124
+    ]
+   },
+   {
+    "name": "flame",
+    "file": "r_candleS_flame.png",
+    "vb": [
+     -23,
+     -148,
+     46,
+     112
+    ]
+   }
+  ]
+ },
+ "candleXS": {
+  "bbox": [
+   -41.8,
+   -131.8,
+   83.6,
+   131.8
+  ],
+  "parts": [
+   {
+    "name": "glow",
+    "file": "r_candleXS_glow.png",
+    "vb": [
+     -91.8,
+     -181.8,
+     183.6,
+     183.6
+    ]
+   },
+   {
+    "name": "body",
+    "file": "r_candleXS_body.png",
+    "vb": [
+     -36,
+     -90,
+     72,
+     104
+    ]
+   },
+   {
+    "name": "flame",
+    "file": "r_candleXS_flame.png",
+    "vb": [
+     -23,
+     -128,
+     46,
+     112
+    ]
+   }
+  ]
+ },
+ "tree": {
+  "bbox": [
+   -130,
+   -356,
+   260,
+   358
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_tree_body.png",
+    "vb": [
+     -144,
+     -324,
+     288,
+     340
+    ]
+   },
+   {
+    "name": "lightsA",
+    "file": "r_tree_lightsA.png",
+    "vb": [
+     -134,
+     -294,
+     273,
+     273
+    ]
+   },
+   {
+    "name": "lightsB",
+    "file": "r_tree_lightsB.png",
+    "vb": [
+     -69,
+     -324,
+     148,
+     299
+    ]
+   },
+   {
+    "name": "top",
+    "file": "r_tree_top.png",
+    "vb": [
+     -46.3,
+     -370,
+     92.6,
+     96
+    ]
+   }
+  ]
+ },
+ "garland": {
+  "bbox": [
+   -54,
+   18,
+   2028,
+   120.73
+  ],
+  "parts": [
+   {
+    "name": "glowA",
+    "file": "r_garland_glowA.png",
+    "vb": [
+     -37.22,
+     3.22,
+     1905.13,
+     165.52
+    ]
+   },
+   {
+    "name": "glowB",
+    "file": "r_garland_glowB.png",
+    "vb": [
+     52.09,
+     3.22,
+     1905.13,
+     165.52
+    ]
+   },
+   {
+    "name": "wire",
+    "file": "r_garland_wire.png",
+    "vb": [
+     -68,
+     4,
+     2056,
+     137.54
+    ]
+   }
+  ]
+ },
+ "bunting": {
+  "bbox": [
+   -40,
+   14,
+   2000,
+   116.84
+  ],
+  "parts": [
+   {
+    "name": "swag0",
+    "file": "r_bunting_swag0.png",
+    "vb": [
+     -54,
+     -116.84,
+     708,
+     261.68
+    ]
+   },
+   {
+    "name": "swag1",
+    "file": "r_bunting_swag1.png",
+    "vb": [
+     626,
+     -116.84,
+     668,
+     261.68
+    ]
+   },
+   {
+    "name": "swag2",
+    "file": "r_bunting_swag2.png",
+    "vb": [
+     1266,
+     -116.84,
+     708,
+     261.68
+    ]
+   }
+  ]
+ },
+ "stringLights": {
+  "bbox": [
+   -40,
+   10,
+   2000,
+   122
+  ],
+  "parts": [
+   {
+    "name": "glowA",
+    "file": "r_stringLights_glowA.png",
+    "vb": [
+     -35.33,
+     -8.71,
+     1990.67,
+     170.71
+    ]
+   },
+   {
+    "name": "glowB",
+    "file": "r_stringLights_glowB.png",
+    "vb": [
+     21.33,
+     -8.71,
+     1877.33,
+     170.71
+    ]
+   },
+   {
+    "name": "wire",
+    "file": "r_stringLights_wire.png",
+    "vb": [
+     -54,
+     -4,
+     2028,
+     136
+    ]
+   }
+  ]
+ },
+ "curtainL": {
+  "bbox": [
+   -20,
+   -10,
+   350,
+   1110
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_curtainL_body.png",
+    "vb": [
+     -344,
+     -1114,
+     688,
+     2228
+    ]
+   }
+  ]
+ },
+ "valance": {
+  "bbox": [
+   -20,
+   -10,
+   1960,
+   141
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_valance_body.png",
+    "vb": [
+     -34,
+     -24,
+     1988,
+     169
+    ]
+   }
+  ]
+ },
+ "p_bible": {
+  "bbox": [
+   -130,
+   -128,
+   260,
+   202
+  ],
+  "parts": [
+   {
+    "name": "base",
+    "file": "r_p_bible_base.png",
+    "vb": [
+     -144,
+     -93.31,
+     288,
+     181.31
+    ]
+   },
+   {
+    "name": "cross",
+    "file": "r_p_bible_cross.png",
+    "vb": [
+     -78,
+     -142,
+     60,
+     84
+    ]
+   },
+   {
+    "name": "flipR",
+    "file": "r_p_bible_flipR.png",
+    "vb": [
+     -126,
+     -93.31,
+     252,
+     154.62
+    ]
+   },
+   {
+    "name": "flipL",
+    "file": "r_p_bible_flipL.png",
+    "vb": [
+     -126,
+     -93.31,
+     252,
+     154.62
+    ]
+   }
+  ]
+ },
+ "p_bell": {
+  "bbox": [
+   -127,
+   -140.93,
+   254,
+   186.93
+  ],
+  "parts": [
+   {
+    "name": "waves",
+    "file": "r_p_bell_waves.png",
+    "vb": [
+     -141,
+     -112,
+     282,
+     104
+    ]
+   },
+   {
+    "name": "bell",
+    "file": "r_p_bell_bell.png",
+    "vb": [
+     -98,
+     -304,
+     196,
+     364
+    ]
+   },
+   {
+    "name": "bow",
+    "file": "r_p_bell_bow.png",
+    "vb": [
+     -64.63,
+     -154.93,
+     129.25,
+     57.93
+    ]
+   }
+  ]
+ },
+ "p_masks": {
+  "bbox": [
+   -126.79,
+   -114,
+   251.28,
+   187.92
+  ],
+  "parts": [
+   {
+    "name": "sad",
+    "file": "r_p_masks_sad.png",
+    "vb": [
+     -140.79,
+     -279.92,
+     177.59,
+     367.84
+    ]
+   },
+   {
+    "name": "happy",
+    "file": "r_p_masks_happy.png",
+    "vb": [
+     -34.49,
+     -278.47,
+     172.97,
+     364.95
+    ]
+   },
+   {
+    "name": "ribbon",
+    "file": "r_p_masks_ribbon.png",
+    "vb": [
+     -34,
+     -128,
+     68,
+     46
+    ]
+   }
+  ]
+ },
+ "p_apple": {
+  "bbox": [
+   -130,
+   -116,
+   226.85,
+   184.26
+  ],
+  "parts": [
+   {
+    "name": "apple",
+    "file": "r_p_apple_apple.png",
+    "vb": [
+     -110.85,
+     -130,
+     221.7,
+     400
+    ]
+   },
+   {
+    "name": "leaf",
+    "file": "r_p_apple_leaf.png",
+    "vb": [
+     -68,
+     -125.64,
+     152,
+     59.28
+    ]
+   },
+   {
+    "name": "snake",
+    "file": "r_p_apple_snake.png",
+    "vb": [
+     -260,
+     -61,
+     260,
+     242
+    ]
+   }
+  ]
+ },
+ "p_guitar": {
+  "bbox": [
+   -171.32,
+   -231.7,
+   282.86,
+   347.36
+  ],
+  "parts": [
+   {
+    "name": "guitar",
+    "file": "r_p_guitar_guitar.png",
+    "vb": [
+     -185.32,
+     -245.7,
+     370.65,
+     611.41
+    ]
+   }
+  ]
+ },
+ "p_dove": {
+  "bbox": [
+   -100,
+   -120,
+   238,
+   170
+  ],
+  "parts": [
+   {
+    "name": "body",
+    "file": "r_p_dove_body.png",
+    "vb": [
+     -152,
+     -64,
+     304,
+     128
+    ]
+   },
+   {
+    "name": "wing",
+    "file": "r_p_dove_wing.png",
+    "vb": [
+     -54,
+     -134,
+     108,
+     256
+    ]
+   }
+  ]
+ },
+ "p_mic": {
+  "bbox": [
+   -94.85,
+   -144,
+   231.7,
+   294
+  ],
+  "parts": [
+   {
+    "name": "mic",
+    "file": "r_p_mic_mic.png",
+    "vb": [
+     -74,
+     -134,
+     148,
+     568
+    ]
+   },
+   {
+    "name": "note0",
+    "file": "r_p_mic_note0.png",
+    "vb": [
+     34,
+     -158,
+     72,
+     96
+    ]
+   },
+   {
+    "name": "note1",
+    "file": "r_p_mic_note1.png",
+    "vb": [
+     49.15,
+     -104,
+     101.7,
+     108
+    ]
+   },
+   {
+    "name": "note2",
+    "file": "r_p_mic_note2.png",
+    "vb": [
+     -134.85,
+     -144,
+     101.7,
+     108
+    ]
+   }
+  ]
+ },
+ "p_lectern": {
+  "bbox": [
+   -127.61,
+   -214,
+   227.61,
+   354
+  ],
+  "parts": [
+   {
+    "name": "base",
+    "file": "r_p_lectern_base.png",
+    "vb": [
+     -141.61,
+     -123.15,
+     255.61,
+     277.15
+    ]
+   },
+   {
+    "name": "mic",
+    "file": "r_p_lectern_mic.png",
+    "vb": [
+     -24.72,
+     -205.02,
+     169.44,
+     270.03
+    ]
+   },
+   {
+    "name": "waves",
+    "file": "r_p_lectern_waves.png",
+    "vb": [
+     -65.76,
+     -228,
+     111.53,
+     76
+    ]
+   }
+  ]
+ },
+ "p_tv": {
+  "bbox": [
+   -150,
+   -148,
+   300,
+   278
+  ],
+  "parts": [
+   {
+    "name": "antenna",
+    "file": "r_p_tv_antenna.png",
+    "vb": [
+     -62,
+     -162,
+     124,
+     132
+    ]
+   },
+   {
+    "name": "tv",
+    "file": "r_p_tv_tv.png",
+    "vb": [
+     -164,
+     -114,
+     328,
+     258
+    ]
+   },
+   {
+    "name": "play",
+    "file": "r_p_tv_play.png",
+    "vb": [
+     -86,
+     -58,
+     120,
+     116
+    ]
+   }
+  ]
+ },
+ "p_wallet": {
+  "bbox": [
+   -120,
+   -142,
+   250,
+   222
+  ],
+  "parts": [
+   {
+    "name": "wallet",
+    "file": "r_p_wallet_wallet.png",
+    "vb": [
+     -144,
+     -84,
+     288,
+     328
+    ]
+   },
+   {
+    "name": "moth",
+    "file": "r_p_wallet_moth.png",
+    "vb": [
+     12,
+     -156,
+     96,
+     72
+    ]
+   }
+  ]
+ },
+ "p_phone": {
+  "bbox": [
+   -80,
+   -176,
+   194,
+   316
+  ],
+  "parts": [
+   {
+    "name": "phone",
+    "file": "r_p_phone_phone.png",
+    "vb": [
+     -94,
+     -164,
+     188,
+     608
+    ]
+   },
+   {
+    "name": "bubble0",
+    "file": "r_p_phone_bubble0.png",
+    "vb": [
+     -64,
+     -114,
+     108,
+     60
+    ]
+   },
+   {
+    "name": "bubble1",
+    "file": "r_p_phone_bubble1.png",
+    "vb": [
+     -34,
+     -68,
+     102,
+     60
+    ]
+   },
+   {
+    "name": "bubble2",
+    "file": "r_p_phone_bubble2.png",
+    "vb": [
+     -64,
+     -22,
+     118,
+     60
+    ]
+   },
+   {
+    "name": "bubble3",
+    "file": "r_p_phone_bubble3.png",
+    "vb": [
+     -28,
+     24,
+     96,
+     60
+    ]
+   },
+   {
+    "name": "badge",
+    "file": "r_p_phone_badge.png",
+    "vb": [
+     28,
+     -190,
+     100,
+     100
+    ]
+   }
+  ]
+ },
+ "p_camera": {
+  "bbox": [
+   -140,
+   -110,
+   296,
+   220
+  ],
+  "parts": [
+   {
+    "name": "camera",
+    "file": "r_p_camera_camera.png",
+    "vb": [
+     -154,
+     -124,
+     308,
+     468
+    ]
+   },
+   {
+    "name": "flash",
+    "file": "r_p_camera_flash.png",
+    "vb": [
+     -4,
+     -150,
+     220,
+     220
+    ]
+   }
+  ]
+ },
+ "p_cash": {
+  "bbox": [
+   -145.2,
+   -120.24,
+   319.2,
+   240.24
+  ],
+  "parts": [
+   {
+    "name": "bills",
+    "file": "r_p_cash_bills.png",
+    "vb": [
+     -159.2,
+     -134.24,
+     318.39,
+     268.47
+    ]
+   },
+   {
+    "name": "coin0",
+    "file": "r_p_cash_coin0.png",
+    "vb": [
+     72,
+     32,
+     76,
+     76
+    ]
+   },
+   {
+    "name": "coin1",
+    "file": "r_p_cash_coin1.png",
+    "vb": [
+     112,
+     2,
+     76,
+     76
+    ]
+   },
+   {
+    "name": "coin2",
+    "file": "r_p_cash_coin2.png",
+    "vb": [
+     92,
+     58,
+     76,
+     76
+    ]
+   }
+  ]
+ },
+ "p_quiz": {
+  "bbox": [
+   -150,
+   -200,
+   300,
+   310
+  ],
+  "parts": [
+   {
+    "name": "tile0",
+    "file": "r_p_quiz_tile0.png",
+    "vb": [
+     -164,
+     -124,
+     168,
+     128
+    ]
+   },
+   {
+    "name": "tile1",
+    "file": "r_p_quiz_tile1.png",
+    "vb": [
+     -4,
+     -124,
+     168,
+     128
+    ]
+   },
+   {
+    "name": "tile2",
+    "file": "r_p_quiz_tile2.png",
+    "vb": [
+     -164,
+     -4,
+     168,
+     128
+    ]
+   },
+   {
+    "name": "tile3",
+    "file": "r_p_quiz_tile3.png",
+    "vb": [
+     -4,
+     -4,
+     168,
+     128
+    ]
+   },
+   {
+    "name": "q",
+    "file": "r_p_quiz_q.png",
+    "vb": [
+     -64,
+     -214,
+     128,
+     128
+    ]
+   }
+  ]
+ },
+ "p_gift": {
+  "bbox": [
+   -126,
+   -138.63,
+   252,
+   238.63
+  ],
+  "parts": [
+   {
+    "name": "box",
+    "file": "r_p_gift_box.png",
+    "vb": [
+     -124,
+     -74,
+     248,
+     348
+    ]
+   },
+   {
+    "name": "lid",
+    "file": "r_p_gift_lid.png",
+    "vb": [
+     -140,
+     -152.63,
+     280,
+     193.26
+    ]
+   }
+  ]
+ },
+ "p_envelope": {
+  "bbox": [
+   -140,
+   -164,
+   302,
+   254
+  ],
+  "parts": [
+   {
+    "name": "env",
+    "file": "r_p_envelope_env.png",
+    "vb": [
+     -156.85,
+     -164,
+     313.71,
+     508
+    ]
+   },
+   {
+    "name": "heart",
+    "file": "r_p_envelope_heart.png",
+    "vb": [
+     -43.81,
+     -26,
+     87.63,
+     88
+    ]
+   },
+   {
+    "name": "hat",
+    "file": "r_p_envelope_hat.png",
+    "vb": [
+     0,
+     -178,
+     176,
+     140
+    ]
+   }
+  ]
+ },
+ "p_bowl": {
+  "bbox": [
+   -130,
+   -190,
+   260,
+   310
+  ],
+  "parts": [
+   {
+    "name": "steam0",
+    "file": "r_p_bowl_steam0.png",
+    "vb": [
+     -60,
+     -194,
+     40,
+     108
+    ]
+   },
+   {
+    "name": "steam1",
+    "file": "r_p_bowl_steam1.png",
+    "vb": [
+     -20,
+     -204,
+     40,
+     128
+    ]
+   },
+   {
+    "name": "steam2",
+    "file": "r_p_bowl_steam2.png",
+    "vb": [
+     20,
+     -194,
+     40,
+     108
+    ]
+   },
+   {
+    "name": "bowl",
+    "file": "r_p_bowl_bowl.png",
+    "vb": [
+     -144,
+     -90.49,
+     288,
+     224.49
+    ]
+   }
+  ]
+ },
+ "p_santahat": {
+  "bbox": [
+   -130,
+   -122,
+   282,
+   216
+  ],
+  "parts": [
+   {
+    "name": "hat",
+    "file": "r_p_santahat_hat.png",
+    "vb": [
+     -144,
+     -124.41,
+     288,
+     380.81
+    ]
+   },
+   {
+    "name": "pom",
+    "file": "r_p_santahat_pom.png",
+    "vb": [
+     58,
+     -144,
+     108,
+     96
+    ]
+   }
+  ]
+ },
+ "p_stage": {
+  "bbox": [
+   -200,
+   -160,
+   400,
+   310
+  ],
+  "parts": [
+   {
+    "name": "stage",
+    "file": "r_p_stage_stage.png",
+    "vb": [
+     -184,
+     -164,
+     368,
+     298
+    ]
+   },
+   {
+    "name": "star",
+    "file": "r_p_stage_star.png",
+    "vb": [
+     -63.5,
+     -56,
+     127,
+     132
+    ]
+   },
+   {
+    "name": "curL",
+    "file": "r_p_stage_curL.png",
+    "vb": [
+     -294,
+     -434,
+     248,
+     568
+    ]
+   },
+   {
+    "name": "curR",
+    "file": "r_p_stage_curR.png",
+    "vb": [
+     46,
+     -434,
+     248,
+     568
+    ]
+   },
+   {
+    "name": "top",
+    "file": "r_p_stage_top.png",
+    "vb": [
+     -214,
+     -174,
+     428,
+     338
+    ]
+   }
+  ]
+ },
+ "p_drum": {
+  "bbox": [
+   -110,
+   -172,
+   242,
+   262
+  ],
+  "parts": [
+   {
+    "name": "drum",
+    "file": "r_p_drum_drum.png",
+    "vb": [
+     -124,
+     -88,
+     270,
+     192
+    ]
+   },
+   {
+    "name": "stickL",
+    "file": "r_p_drum_stickL.png",
+    "vb": [
+     -124,
+     -264,
+     128,
+     228
+    ]
+   },
+   {
+    "name": "stickR",
+    "file": "r_p_drum_stickR.png",
+    "vb": [
+     0,
+     -286,
+     140,
+     252
+    ]
+   }
+  ]
+ }
+}

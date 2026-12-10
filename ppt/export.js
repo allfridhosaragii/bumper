@@ -5,7 +5,8 @@ const fs = require("fs");
 const path = require("path");
 const { titles } = require("./content");
 
-const OUT = path.join(__dirname, "assets");
+const RED = process.env.THEME === "red";
+const OUT = path.join(__dirname, RED ? "assets_red" : "assets");
 const args = process.argv.slice(2);
 const only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : null;
 const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 60);
@@ -16,7 +17,7 @@ const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "_"
   const mk = async (dsf) => {
     const page = await browser.newPage({ viewport: { width: 2400, height: 1400 }, deviceScaleFactor: dsf });
     page.on("pageerror", (e) => console.error("PAGE ERROR", e.message));
-    await page.goto("file://" + path.join(__dirname, "art.html"));
+    await page.goto("file://" + path.join(__dirname, "art.html") + (RED ? "?theme=red" : ""));
     await page.waitForFunction(() => window.__ready === true);
     return page;
   };
@@ -28,9 +29,11 @@ const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "_"
       if (name.startsWith("prop_")) continue;
       const info = await p1.evaluate((n) => window.__draw(n, 0, 0), name);
       if (info.jpg) {
+        await p1.evaluate(() => window.__recolor());
         await p1.locator("#stage").screenshot({ path: path.join(OUT, name + ".jpg"), type: "jpeg", quality: 90 });
       } else {
         await p2.evaluate((n) => window.__draw(n, 0, 0), name);
+        await p2.evaluate(() => window.__recolor());
         await p2.locator("#stage").screenshot({ path: path.join(OUT, name + ".png"), omitBackground: true });
       }
       process.stdout.write(name + " ");
@@ -47,6 +50,7 @@ const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "_"
       for (const pn of info.parts) {
         const pi = await p2.evaluate(([n, p]) => window.__rigPart(n, p), [r, pn]);
         const file = `r_${r}_${pn}.png`;
+        await p2.evaluate(() => window.__recolor());
         await p2.locator("#stage").screenshot({ path: path.join(OUT, file), omitBackground: true });
         parts.push({ name: pn, file, vb: pi.vb.map((v) => +v.toFixed(2)) });
       }
@@ -65,7 +69,8 @@ const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "_"
       if (t.kind === "song") Object.assign(o, { fill: "#fff0b8", shadow: "#2f6f74" });
       await p2.evaluate(([l, o]) => window.__letter(l, o), [t.lines, o]);
       const file = "t_" + t.kind + "_" + slug(t.lines.join(" ")) + ".png";
-      await p2.locator("#stage").screenshot({ path: path.join(OUT, file), omitBackground: true });
+      await p2.evaluate(() => window.__recolor());
+        await p2.locator("#stage").screenshot({ path: path.join(OUT, file), omitBackground: true });
       map[t.key] = file;
     }
     fs.writeFileSync(path.join(OUT, "titles.json"), JSON.stringify(map, null, 1));

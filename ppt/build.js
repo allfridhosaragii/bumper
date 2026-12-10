@@ -10,12 +10,13 @@ const fs = require("fs");
 const path = require("path");
 const { slides } = require("./content");
 
-const A = (f) => path.join(__dirname, "assets", f);
+const RED = process.env.THEME === "red";
+const A = (f) => path.join(__dirname, RED ? "assets_red" : "assets", f);
 const TITLES = JSON.parse(fs.readFileSync(A("titles.json"), "utf8"));
 const RIGS = JSON.parse(fs.readFileSync(A("rigs.json"), "utf8"));
 const W = 13.333, H = 7.5, U = 1 / 144; // 1 satuan gambar = 1/144 inci (1920 = lebar slide)
 const FONT = "Arial Rounded MT Bold";
-const COL = { navy: "172A40", navy2: "0E1E2E", teal: "2F6F74", teal2: "24525A", gold: "F4C14F", gold2: "D8952E", cream: "FBF3E4", white: "FFFFFF", ink: "0B1A21", mint: "8FD6B8", ice: "DBE9F3" };
+const COL = RED ? { navy: "5F0D15", navy2: "3A0509", teal: "8E1B25", teal2: "6C1019", gold: "F6B73C", gold2: "D98D22", cream: "FBEFD9", white: "FFFFFF", ink: "45090F", mint: "86D0AB", ice: "F1CFC0" } : { navy: "172A40", navy2: "0E1E2E", teal: "2F6F74", teal2: "24525A", gold: "F4C14F", gold2: "D8952E", cream: "FBF3E4", white: "FFFFFF", ink: "0B1A21", mint: "8FD6B8", ice: "DBE9F3" };
 
 function dims(file) {
   const b = fs.readFileSync(A(file));
@@ -283,7 +284,7 @@ function lyricText(sp, o = {}) {
     text(r.t, {
       x: (W - BW) / 2, y, w: BW, h: r.h, fontSize: r.fs, bold: true, charSpacing: r.cs,
       color: r.c || o.color || COL.white,
-      shadow: { type: "outer", color: "081520", blur: 6, offset: 2, angle: 90, opacity: 0.6 },
+      shadow: { type: "outer", color: RED ? "1D0A0C" : "081520", blur: 6, offset: 2, angle: 90, opacity: 0.6 },
       glow: r.c ? undefined : o.glow,
     }, { in: pool[idx](i, rows.length) });
     y += r.h;
@@ -728,7 +729,7 @@ function eventSlide(sp) {
     const st = SEC(sp.n);
     if (st !== sec) { pres.addSection({ title: st }); sec = st; }
     const s = pres.addSlide({ sectionTitle: st });
-    s.background = { color: "13263A" };
+    s.background = { color: RED ? "3A0509" : "13263A" };
     cur = { s, n: sp.n, k: 0, objs: {} };
     let key;
     if (sp.song) {
@@ -760,6 +761,6 @@ function eventSlide(sp) {
   });
   fs.writeFileSync(path.join(__dirname, "out", "anim.json"), JSON.stringify(ANIM));
   fs.writeFileSync(path.join(__dirname, "out", "slides.json"), JSON.stringify(slides.map((x, i) => ({ n: x.n, type: x.type, key: keys[i], tr: ANIM[i + 1].tr }))));
-  await pres.writeFile({ fileName: path.join(__dirname, "out", "raw.pptx") });
+  await pres.writeFile({ fileName: path.join(__dirname, "out", RED ? "raw_red.pptx" : "raw.pptx") });
   console.log("ok", Object.values(ANIM).reduce((a, m) => a + Object.keys(m.objs).length, 0), "objek");
 })();
