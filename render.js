@@ -8,7 +8,7 @@ const fs = require("fs");
 
 const FPS = 30;
 const OUT_DIR = path.join(__dirname, "output");
-const LOOPS_LONG = 5; // versi panjang = 5x loop (~1 menit)
+const LOOPS_LONG = 3; // versi panjang = 3x loop (72 detik)
 
 (async () => {
   fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -47,7 +47,7 @@ const LOOPS_LONG = 5; // versi panjang = 5x loop (~1 menit)
   await browser.close();
 
   // versi panjang (~1 menit) dengan mengulang loop
-  const longFile = path.join(OUT_DIR, "bumper-natal-naposo-remaja-1menit.mp4");
+  const longFile = path.join(OUT_DIR, "bumper-natal-naposo-remaja-panjang.mp4");
   await new Promise((r) => spawn("ffmpeg", [
     "-y", "-stream_loop", String(LOOPS_LONG - 1), "-i", loopFile, "-c", "copy", "-movflags", "+faststart", longFile,
   ], { stdio: "inherit" }).on("close", r));

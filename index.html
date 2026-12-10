@@ -39,12 +39,18 @@
   </defs>
 
   <rect width="1920" height="1080" fill="#a8232b"/>
-  <g id="doodles"></g>
-  <g id="sky"></g>
-  <g id="scene"></g>
-  <g id="textG"></g>
-  <g id="garland"></g>
-  <g id="snow"></g>
+  <g id="P_burst"><g id="burst"></g></g>
+  <g id="P_doodles"><g id="doodles"></g></g>
+  <g id="P_clouds"><g id="clouds"></g></g>
+  <g id="P_far"><g id="far"></g></g>
+  <g id="P_sky"><g id="sky"></g></g>
+  <g id="P_mid"><g id="mid"></g></g>
+  <g id="P_scene"><g id="scene"></g></g>
+  <g id="P_chars"><g id="chars"></g></g>
+  <g id="P_textG"><g id="textG"></g></g>
+  <g id="P_garland"><g id="garland"></g></g>
+  <g id="P_fore"><g id="fore"></g></g>
+  <g id="P_snow"><g id="snow"></g></g>
   <rect width="1920" height="1080" fill="url(#vig)" pointer-events="none"/>
   <rect width="1920" height="1080" filter="url(#paper)" pointer-events="none"/>
 </svg>
@@ -58,7 +64,7 @@ const CONFIG = {
 };
 /* ==================================== */
 
-const L = 12; // panjang loop (detik), loop mulus
+const L = 24; // panjang loop (detik), loop mulus
 const NS = "http://www.w3.org/2000/svg";
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, parent) => {
@@ -188,8 +194,8 @@ function buildGarland() {
 
   // hiasan gantung (di belakang lampu)
   const hangs = [
-    [150, 64, "bauble", C.mint], [330, 118, "star", C.gold], [505, 54, "bell"], [620, 52, "candy"],
-    [1300, 128, "bauble", C.pink], [1455, 54, "bell"], [1620, 112, "bauble", C.blue], [1800, 64, "star", C.cream],
+    [330, 118, "star", C.gold], [505, 54, "bell"], [620, 52, "candy"], [835, 70, "star", C.cream], [1090, 62, "bell"],
+    [1300, 90, "bauble", C.pink], [1455, 54, "bell"], [1620, 112, "bauble", C.blue],
   ];
   hangs.forEach(([x, len, type, color], i) => {
     const h = el("g", {}, g);
@@ -337,7 +343,7 @@ function sheep(parent, x, y, sc, flip, ph, opt = {}) {
     if (bubble) {
       const p = clamp((t - opt.sayAt) / 1.8);
       const sc2 = p > 0 && p < 1 ? Math.min(1, Math.sin(p * Math.PI) * 2.2) : 0;
-      bubble.setAttribute("transform", `translate(${x + (flip ? -30 : 30)} ${y - 70 * sc}) scale(${(sc2 * 1.35).toFixed(3)}) rotate(${(4 * Math.sin(p * TAU * 3)).toFixed(1)})`);
+      bubble.setAttribute("transform", `translate(${(px + (flip ? -30 : 30)).toFixed(1)} ${y - 70 * sc}) scale(${(sc2 * 1.35).toFixed(3)}) rotate(${(4 * Math.sin(p * TAU * 3)).toFixed(1)})`);
       bubble.setAttribute("opacity", sc2 > 0 ? 1 : 0);
     }
     head.setAttribute("transform", `translate(40 -48) rotate(${(8 * S(1, ph + 0.3, u)).toFixed(1)})`);
@@ -500,17 +506,20 @@ function bethlehemStar(parent, x, y) {
 }
 
 function buildScene() {
-  const sky = $("sky"), scene = $("scene");
+  const sky = $("sky"), scene = $("scene"), mid = $("mid");
   angel(sky, 255, 430, 1.25, "star", 0);
   angel(sky, 1665, 410, 1.15, "trumpet", 0.5);
   bethlehemStar(sky, 1490, 612);
 
   // bukit belakang
-  el("path", { d: "M-20 905 C250 850 560 935 900 895 C1200 860 1560 850 1940 905 L1940 1100 L-20 1100 Z", fill: C.snowShade, ...OUT }, scene);
-  church(scene, 830, 902, 0.82);
-  sheep(scene, 1790, 935, 0.7, true, 0.6, { say: "Mbe!", sayAt: 9.4 });
+  el("path", { d: "M-120 905 C250 850 560 935 900 895 C1200 860 1560 850 2040 905 L2040 1100 L-120 1100 Z", fill: C.snowShade, ...OUT }, mid);
+  house(mid, 560, 915, 0.78, C.cream, C.green, C.berry);
+  church(mid, 830, 902, 0.82);
+  rumahBolon(mid, 1135, 892, 0.62, true);
+  house(mid, 1880, 900, 0.72, C.pink, "#7d1820", C.green);
+  sheep(mid, 1275, 905, 0.6, true, 0.6, { say: "Mbe!", sayAt: 9.4, walk: 45 });
   // bukit depan
-  el("path", { d: "M-20 985 C330 935 700 1020 1060 980 C1400 945 1660 950 1940 990 L1940 1100 L-20 1100 Z", fill: C.snow, ...OUT }, scene);
+  el("path", { d: "M-120 985 C330 935 700 1020 1060 980 C1400 945 1660 950 2040 990 L2040 1100 L-120 1100 Z", fill: C.snow, ...OUT }, scene);
   for (let k = 0; k < 26; k++) {
     const sx = 40 + rnd() * 1840, sy = 1010 + rnd() * 55;
     el("path", { d: `M${sx} ${sy} q8 -5 16 0`, stroke: C.snowShade, "stroke-width": 3.5, fill: "none", "stroke-linecap": "round" }, scene);
@@ -522,11 +531,10 @@ function buildScene() {
     const v = Math.max(0, S(3, k * 0.17, u));
     e.setAttribute("transform", `translate(${sx} ${sy}) scale(${v.toFixed(2)}) rotate(${(v * 45).toFixed(0)})`);
   }));
-  tree(scene, 250, 985);
-  gifts(scene, 380, 990);
+  tree(scene, 205, 985);
+  gifts(scene, 318, 992);
   stable(scene, 1490, 990);
-  sheep(scene, 770, 1000, 1, false, 0, { walk: 150 });
-  sheep(scene, 1235, 992, 0.95, true, 0.35, { say: "Mbeee~", sayAt: 3.6 });
+    sheep(scene, 1205, 994, 0.95, true, 0.35, { say: "Mbeee~", sayAt: 3.6 });
 }
 
 /* ================= TEKS ================= */
@@ -546,7 +554,9 @@ async function buildText() {
     const lg = el("g", {}, g);
     const attrs = { x: 0, y: 0, "font-family": "Caprasimo", "font-size": 270, "text-anchor": "middle" };
     el("text", { ...attrs, x: 9, y: 11, fill: "#5e0e16" }, lg).textContent = CONFIG.main[i];
-    el("text", { ...attrs, fill: C.cream, stroke: C.ink, "stroke-width": 9, "paint-order": "stroke", "stroke-linejoin": "round" }, lg).textContent = CONFIG.main[i];
+    const mainT = el("text", { ...attrs, fill: C.cream, stroke: C.ink, "stroke-width": 9, "paint-order": "stroke", "stroke-linejoin": "round" }, lg);
+    mainT.textContent = CONFIG.main[i];
+    if (i > 0) snowCap(lg, CONFIG.main[i]);
     letters.push({ lg, cx: pos[i] + w / 2, w, i });
   }
   const first = letters[0], last = letters[n - 1];
@@ -569,6 +579,9 @@ async function buildText() {
   // Subjudul
   const sub = el("text", { x: 960, y: 578, "text-anchor": "middle", "font-family": "Playpen Sans", "font-weight": 700, "font-size": 74, fill: C.gold, stroke: C.ink, "stroke-width": 8, "paint-order": "stroke", "stroke-linejoin": "round" }, g);
   sub.textContent = CONFIG.sub;
+  sub.setAttribute("fill", C.gold);
+  const subG = el("g", {}, g);
+  buildBanner(subG, sub);
   const ch = el("text", { x: 960, y: 650, "text-anchor": "middle", "font-family": "Playpen Sans", "font-weight": 500, "font-size": 46, "letter-spacing": 4, fill: C.cream }, g);
   ch.textContent = CONFIG.church;
   const chW = ch.getComputedTextLength();
@@ -604,7 +617,7 @@ async function buildText() {
     });
     const bw = [1.9, 7.9].map((s) => clamp((t - s) / 0.6)).find((p) => p > 0 && p < 1);
     const bs = bw === undefined ? 0 : Math.sin(bw * Math.PI) * (1 - bw * 0.5);
-    sub.setAttribute("transform", `translate(960 555) rotate(${(-1.5 + 0.8 * S(1, 0.1, u) + 3 * bs * Math.sin(bw * TAU * 2 || 0)).toFixed(2)}) scale(${(1 + 0.1 * bs).toFixed(3)}) translate(-960 -555)`);
+    subG.setAttribute("transform", `translate(960 555) rotate(${(-1.5 + 0.8 * S(1, 0.1, u) + 3 * bs * Math.sin(bw * TAU * 2 || 0)).toFixed(2)}) scale(${(1 + 0.1 * bs).toFixed(3)}) translate(-960 -555)`);
     const wv = 8 * Math.cos(TAU * 4 * u);
     squig.forEach(({ s, e }) => e.setAttribute("d", `M${960 + s * (chW / 2 + 22)} 634 q${s * 14} ${(-wv).toFixed(1)} ${s * 28} 0 t${s * 28} 0 t${s * 28} 0`));
   });
@@ -662,14 +675,595 @@ function buildSnow() {
   });
 }
 
+/* ================= TAMBAHAN: DUNIA YANG LEBIH HIDUP ================= */
+const bez = (p0, p1, p2, p3, s) => {
+  const m = 1 - s;
+  return [m * m * m * p0[0] + 3 * m * m * s * p1[0] + 3 * m * s * s * p2[0] + s * s * s * p3[0],
+          m * m * m * p0[1] + 3 * m * m * s * p1[1] + 3 * m * s * s * p2[1] + s * s * s * p3[1]];
+};
+function speech(parent, text, w = 140) {
+  const b = el("g", { opacity: 0, "data-bubble": 1 }, parent);
+  const h = w / 2;
+  el("path", { d: `M${-h} -44 Q${-h} -70 ${-h + 30} -70 H${h - 30} Q${h} -70 ${h} -44 Q${h} -18 ${h - 30} -18 H-4 L-22 2 L-18 -18 H${-h + 30} Q${-h} -18 ${-h} -44 Z`, fill: C.snow, ...OUT }, b);
+  el("text", { x: 0, y: -33, "text-anchor": "middle", "font-family": "Playpen Sans", "font-weight": 700, "font-size": 30, fill: C.ink }, b).textContent = text;
+  return b;
+}
+function popBubble(b, x, y, T, at, scale = 1.3) {
+  const p = clamp((T - at) / 1.8);
+  const s = p > 0 && p < 1 ? Math.min(1, Math.sin(p * Math.PI) * 2.2) : 0;
+  b.setAttribute("transform", `translate(${x} ${y}) scale(${(s * scale).toFixed(3)}) rotate(${(4 * Math.sin(p * TAU * 3)).toFixed(1)})`);
+  b.setAttribute("opacity", s > 0 ? 1 : 0);
+}
+
+/* ---- pancaran sinar gambar tangan ---- */
+function buildBurst() {
+  const g = el("g", {}, $("burst"));
+  const N = 28, R = 1600;
+  for (let i = 0; i < N; i += 2) {
+    const a0 = (i / N) * TAU, a1 = ((i + 1) / N) * TAU;
+    el("path", { d: `M0 0 L${(R * Math.cos(a0)).toFixed(0)} ${(R * Math.sin(a0)).toFixed(0)} L${(R * Math.cos(a1)).toFixed(0)} ${(R * Math.sin(a1)).toFixed(0)} Z`, fill: "#9c1e27" }, g);
+  }
+  anim.push((t, u, T, U) => g.setAttribute("transform", `translate(960 470) rotate(${(U * (720 / N)).toFixed(2)})`));
+}
+
+/* ---- awan lucu ---- */
+function cloud(parent, w, face) {
+  const g = el("g", {}, parent);
+  const bumps = [[-w * 0.3, 0, w * 0.2], [-w * 0.08, -w * 0.13, w * 0.25], [w * 0.18, -w * 0.06, w * 0.21], [w * 0.36, w * 0.05, w * 0.14], [0, w * 0.06, w * 0.2], [-w * 0.42, w * 0.07, w * 0.11]];
+  bumps.forEach(([x, y, r]) => el("circle", { cx: x, cy: y, r: r + 3.5, fill: "#5f0d15" }, g));
+  bumps.forEach(([x, y, r]) => el("circle", { cx: x, cy: y, r: r - 0.5, fill: "#c43e47" }, g));
+  el("path", { d: `M${-w * 0.2} ${-w * 0.1} q${w * 0.08} ${-w * 0.08} ${w * 0.18} ${-w * 0.06}`, stroke: "#d9626a", "stroke-width": 5, fill: "none", "stroke-linecap": "round" }, g);
+  let eyes = null;
+  if (face) {
+    eyes = el("g", {}, g);
+    el("path", { d: `M${-w * 0.12} ${w * 0.02} q${w * 0.04} ${-w * 0.04} ${w * 0.08} 0 M${w * 0.08} ${w * 0.02} q${w * 0.04} ${-w * 0.04} ${w * 0.08} 0`, stroke: "#5f0d15", "stroke-width": 3.5, fill: "none", "stroke-linecap": "round" }, eyes);
+    el("circle", { cx: -w * 0.16, cy: w * 0.08, r: w * 0.03, fill: C.pink, opacity: 0.8 }, g);
+    el("circle", { cx: w * 0.2, cy: w * 0.08, r: w * 0.03, fill: C.pink, opacity: 0.8 }, g);
+    el("path", { d: `M${-w * 0.02} ${w * 0.08} q${w * 0.03} ${w * 0.03} ${w * 0.06} 0`, stroke: "#5f0d15", "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, g);
+  }
+  return g;
+}
+function buildClouds() {
+  const g = $("clouds");
+  [[230, 545, 230, true, 0], [1700, 530, 250, true, 0.4], [560, 205, 130, false, 0.2], [1390, 200, 150, false, 0.7], [70, 290, 140, false, 0.5], [1880, 300, 130, false, 0.1], [1180, 720, 120, false, 0.85], [700, 735, 110, false, 0.3]]
+    .forEach(([x, y, w, face, ph]) => {
+      const c = cloud(g, w, face);
+      anim.push((t, u, T, U) => c.setAttribute("transform", `translate(${(x + 45 * Math.sin(TAU * (U + ph))).toFixed(1)} ${(y + 7 * Math.sin(TAU * (3 * U + ph))).toFixed(1)})`));
+    });
+}
+
+/* ---- rumah bolon (rumah adat Batak) ---- */
+function rumahBolon(parent, x, y, sc, color) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${sc})` }, parent);
+  const sil = "#6c1019";
+  const st = color ? { ...OUT } : { stroke: "none" };
+  [-66, -33, 0, 33, 66].forEach((sx) => el("rect", { x: sx - 6, y: -44, width: 12, height: 44, fill: color ? C.brown2 : sil, ...st, "stroke-width": 3 }, g));
+  el("path", { d: "M-74 -40 L74 -40 L88 -104 L-88 -104 Z", fill: color ? C.brown : sil, ...st }, g);
+  if (color) {
+    // gorga: merah-putih-hitam
+    el("rect", { x: -80, y: -96, width: 160, height: 34, fill: "#1d0a0c", ...OUT, "stroke-width": 3 }, g);
+    let zz = "M-76 -70";
+    for (let k = 0; k < 16; k++) zz += ` L${-76 + (k + 0.5) * 9.5} ${k % 2 ? -70 : -88}`;
+    el("path", { d: zz, fill: "none", stroke: C.berry, "stroke-width": 4, "stroke-linejoin": "round" }, g);
+    el("path", { d: "M-76 -79 H76", stroke: C.snow, "stroke-width": 2.5, "stroke-dasharray": "6 5" }, g);
+    [-50, 0, 50].forEach((cx) => el("path", { d: `M${cx} -90 c6 0 8 8 2 10 c-7 2 -10 -6 -6 -10`, stroke: C.snow, "stroke-width": 2.5, fill: "none" }, g));
+  } else {
+    el("path", { d: "M-60 -82 L0 -96 L60 -82", stroke: "#a8394a", "stroke-width": 3, fill: "none" }, g);
+  }
+  el("path", { d: "M-140 -214 Q0 -118 140 -214 L96 -100 L-96 -100 Z", fill: color ? "#3f1c12" : sil, ...st }, g);
+  if (color) {
+    ["M-110 -170 L-80 -104", "M-70 -150 L-50 -104", "M-30 -140 L-20 -104", "M30 -140 L20 -104", "M70 -150 L50 -104", "M110 -170 L80 -104"].forEach((d) =>
+      el("path", { d, stroke: "#5e2d1a", "stroke-width": 3, fill: "none" }, g));
+    el("path", { d: "M-140 -214 Q0 -118 140 -214", stroke: C.snow, "stroke-width": 16, fill: "none", "stroke-linecap": "round" }, g);
+    el("path", { d: "M-140 -214 Q0 -118 140 -214", stroke: C.ink, "stroke-width": 3, fill: "none", transform: "translate(0 -8)" }, g);
+  } else {
+    el("path", { d: "M-140 -214 Q0 -118 140 -214", stroke: "#e6b9b5", "stroke-width": 8, fill: "none", "stroke-linecap": "round", opacity: 0.6 }, g);
+  }
+  // jendela & lampu
+  const wins = [-40, 40].map((wx) => el("rect", { x: wx - 9, y: color ? -58 : -76, width: 18, height: 14, rx: 3, fill: C.gold, ...(color ? { ...OUT, "stroke-width": 3 } : {}) }, g));
+  const bulbs = [];
+  if (color) for (let k = 0; k < 11; k++) {
+    const bx = -96 + k * 19.2;
+    bulbs.push(el("circle", { cx: bx, cy: -98 + Math.abs(Math.sin(k)) * 4, r: 5, fill: [C.gold, C.mint, C.pink, C.blue][k % 4], ...OUT, "stroke-width": 2 }, g));
+  }
+  const ph = rnd();
+  anim.push((t, u, T, U) => {
+    wins.forEach((w, i) => w.setAttribute("fill", Math.sin(TAU * (5 * U + ph + i * 0.37)) > 0.75 ? "#fff0b0" : C.gold));
+    const step = Math.floor(T * 3);
+    bulbs.forEach((b, k) => b.setAttribute("opacity", (k + step) % 3 ? 1 : 0.35));
+  });
+  return g;
+}
+
+/* ---- bukit jauh + rombongan orang Majus ---- */
+const farY = (x) => 805 + 22 * Math.sin(x / 230) + 12 * Math.sin(x / 90 + 1);
+function camel(parent) {
+  const g = el("g", {}, parent), sil = "#5a0b13";
+  const legs = [-26, -14, 16, 28].map((lx) => {
+    const l = el("path", { d: "M0 0 L0 44", stroke: sil, "stroke-width": 7, "stroke-linecap": "round" }, g);
+    return { l, lx };
+  });
+  el("path", { d: "M-40 -40 C-42 -56 -30 -64 -18 -62 C-10 -86 14 -86 20 -62 C34 -62 42 -52 40 -40 Q0 -30 -40 -40 Z", fill: sil }, g);
+  el("path", { d: "M34 -54 C46 -64 50 -82 52 -94", stroke: sil, "stroke-width": 12, fill: "none", "stroke-linecap": "round" }, g);
+  el("ellipse", { cx: 60, cy: -96, rx: 13, ry: 7, fill: sil }, g);
+  el("path", { d: "M-40 -46 q-10 6 -8 18", stroke: sil, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+  // raja
+  el("path", { d: "M-14 -76 L-2 -120 L10 -76 Z", fill: sil }, g);
+  el("circle", { cx: -2, cy: -126, r: 8, fill: sil }, g);
+  el("path", { d: "M-10 -132 L-10 -142 L-5 -136 L-2 -144 L1 -136 L6 -142 L6 -132 Z", fill: C.gold }, g);
+  el("rect", { x: 8, y: -100, width: 10, height: 9, fill: C.gold }, g);
+  // pelana warna
+  el("path", { d: "M-20 -72 Q0 -60 22 -70", stroke: C.berry, "stroke-width": 5, fill: "none" }, g);
+  return { g, legs };
+}
+function buildFar() {
+  const g = $("far");
+  let d = "M-150 1100 L-150 " + farY(-150).toFixed(1);
+  for (let x = -150; x <= 2070; x += 10) d += ` L${x} ${farY(x).toFixed(1)}`;
+  d += " L2070 1100 Z";
+  el("path", { d, fill: "#8e1b25", stroke: "#5f0d15", "stroke-width": 3.5, "stroke-linejoin": "round" }, g);
+  const sil = "#6c1019";
+  const pine = (x, h) => {
+    const y = farY(x) + 4;
+    el("path", { d: `M${x} ${y - h} L${x + h * 0.3} ${y - h * 0.5} L${x + h * 0.18} ${y - h * 0.5} L${x + h * 0.4} ${y} L${x - h * 0.4} ${y} L${x - h * 0.18} ${y - h * 0.5} L${x - h * 0.3} ${y - h * 0.5} Z`, fill: sil }, g);
+    el("path", { d: `M${x - h * 0.08} ${y - h * 0.92} L${x} ${y - h} L${x + h * 0.08} ${y - h * 0.92}`, stroke: "#e6b9b5", "stroke-width": 3, fill: "none", opacity: 0.7 }, g);
+  };
+  [60, 95, 330, 370, 690, 960, 1000, 1290, 1330, 1560, 1600, 1870].forEach((x, i) => pine(x, 46 + (i % 3) * 14));
+  [[200, 0.42], [520, 0.36], [1140, 0.4], [1760, 0.44]].forEach(([x, s]) => rumahBolon(g, x, farY(x) + 6, s, false));
+  const cars = [0, 150, 300].map((off) => ({ ...camel(g), off }));
+  anim.push((t, u, T, U) => {
+    cars.forEach(({ g: cg, legs, off }) => {
+      const x = ((U * 2400 + 1000 - off) % 2400) - 240;
+      const step = TAU * (U * 34) + off;
+      const y = farY(x) - 40 - 2 * Math.abs(Math.sin(step));
+      cg.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(0.62)`);
+      legs.forEach(({ l, lx }, k) => l.setAttribute("transform", `translate(${lx} -42) rotate(${(16 * Math.sin(step + (k % 2 ? Math.PI : 0))).toFixed(1)})`));
+    });
+  });
+}
+
+/* ---- rumah desa dengan cerobong berasap ---- */
+function house(parent, x, y, sc, wall, roof, door) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${sc})` }, parent);
+  const smoke = el("g", {}, g);
+  el("rect", { x: 18, y: -138, width: 20, height: 40, fill: "#b9584a", ...OUT, "stroke-width": 3.5 }, g);
+  el("rect", { x: 14, y: -144, width: 28, height: 10, fill: C.snow, ...OUT, "stroke-width": 3 }, g);
+  el("rect", { x: -52, y: -82, width: 104, height: 82, fill: wall, ...OUT }, g);
+  el("path", { d: "M-66 -76 L0 -132 L66 -76 Z", fill: roof, ...OUT }, g);
+  el("path", { d: "M-62 -80 L0 -132 L62 -80 Q50 -70 40 -82 Q30 -70 18 -86 Q8 -76 0 -92 Q-8 -76 -18 -86 Q-30 -70 -40 -82 Q-50 -70 -62 -80 Z", fill: C.snow, ...OUT, "stroke-width": 3 }, g);
+  const win = el("rect", { x: -38, y: -60, width: 28, height: 26, rx: 4, fill: C.gold, ...OUT, "stroke-width": 3 }, g);
+  el("path", { d: "M-24 -60 V-34 M-38 -47 H-10", stroke: C.ink, "stroke-width": 3 }, g);
+  el("path", { d: "M10 0 V-40 a14 14 0 0 1 28 0 V0", fill: door, ...OUT, "stroke-width": 3 }, g);
+  el("circle", { cx: 24, cy: -38, r: 9, fill: "none", stroke: C.green, "stroke-width": 6 }, g);
+  el("circle", { cx: 24, cy: -29, r: 3, fill: C.berry }, g);
+  const puffs = [];
+  for (let k = 0; k < 5; k++) puffs.push(el("circle", { r: 8, fill: "#f6ddd2", stroke: C.ink, "stroke-width": 2.5 }, smoke));
+  const ph = rnd();
+  anim.push((t, u, T, U) => {
+    puffs.forEach((p, k) => {
+      const q = (U * 8 + k / 5 + ph) % 1;
+      p.setAttribute("cx", (28 + q * 40 + 8 * Math.sin(q * 7)).toFixed(1));
+      p.setAttribute("cy", (-150 - q * 110).toFixed(1));
+      p.setAttribute("r", (6 + q * 16).toFixed(1));
+      p.setAttribute("opacity", (Math.min(1, q * 5) * (1 - q)).toFixed(2));
+    });
+    win.setAttribute("fill", Math.sin(TAU * (4 * U + ph)) > 0.7 ? "#fff0b0" : C.gold);
+  });
+}
+
+/* ---- anak-anak naposo bernyanyi ---- */
+function kid(parent, x, y, o) {
+  const root = el("g", {}, parent), g = el("g", {}, root);
+  const sc = o.sc || 1;
+  el("rect", { x: -14, y: -30, width: 11, height: 28, rx: 4, fill: "#3a1c1c" }, g);
+  el("rect", { x: 3, y: -30, width: 11, height: 28, rx: 4, fill: "#3a1c1c" }, g);
+  el("ellipse", { cx: -9, cy: -4, rx: 11, ry: 7, fill: C.brown2, ...OUT, "stroke-width": 3 }, g);
+  el("ellipse", { cx: 9, cy: -4, rx: 11, ry: 7, fill: C.brown2, ...OUT, "stroke-width": 3 }, g);
+  if (o.robe) {
+    el("path", { d: "M-30 -6 C-34 -50 -26 -86 0 -90 C26 -86 34 -50 30 -6 Q0 2 -30 -6 Z", fill: C.cream, ...OUT }, g);
+    ["M-26 -20 Q0 -12 26 -20", "M-28 -40 Q0 -32 28 -40", "M-26 -60 Q0 -52 26 -60"].forEach((d) => el("path", { d, stroke: C.brown, "stroke-width": 6, fill: "none" }, g));
+  } else {
+    el("path", { d: "M-28 -26 C-32 -58 -26 -86 0 -90 C26 -86 32 -58 28 -26 Q0 -18 -28 -26 Z", fill: o.coat, ...OUT }, g);
+    el("path", { d: "M-27 -28 Q0 -20 27 -28", stroke: C.cream, "stroke-width": 7, fill: "none", "stroke-linecap": "round" }, g);
+    el("circle", { cx: 0, cy: -62, r: 3.2, fill: C.cream }, g);
+    el("circle", { cx: 0, cy: -48, r: 3.2, fill: C.cream }, g);
+  }
+  // syal (ulos atau polos)
+  const scarfTail = el("g", {}, g);
+  if (o.ulos) {
+    el("path", { d: "M0 0 L10 30 L-2 32 Z", fill: "#1d0a0c", ...OUT, "stroke-width": 3 }, scarfTail);
+    el("path", { d: "M2 8 L7 26", stroke: C.berry, "stroke-width": 3 }, scarfTail);
+    el("path", { d: "M-2 32 l1 6 M3 31 l1 6 M8 30 l1 6", stroke: C.gold, "stroke-width": 2.5 }, scarfTail);
+  } else el("path", { d: "M0 0 L10 30 L-2 32 Z", fill: o.scarf || C.berry, ...OUT, "stroke-width": 3 }, scarfTail);
+  el("path", { d: "M-24 -92 Q0 -80 24 -92 L24 -80 Q0 -70 -24 -80 Z", fill: o.ulos ? "#1d0a0c" : o.scarf || C.berry, ...OUT, "stroke-width": 3 }, g);
+  if (o.ulos) {
+    el("path", { d: "M-22 -86 Q0 -76 22 -86", stroke: C.berry, "stroke-width": 3, fill: "none" }, g);
+    el("path", { d: "M-20 -82 Q0 -72 20 -82", stroke: C.gold, "stroke-width": 2, "stroke-dasharray": "4 4", fill: "none" }, g);
+  }
+  // kepala
+  const head = el("g", {}, g);
+  el("circle", { cx: -30, cy: -116, r: 7, fill: C.skin, ...OUT, "stroke-width": 3 }, head);
+  el("circle", { cx: 30, cy: -116, r: 7, fill: C.skin, ...OUT, "stroke-width": 3 }, head);
+  el("circle", { cx: 0, cy: -118, r: 30, fill: o.skin || C.skin, ...OUT }, head);
+  let pom = null, braids = [];
+  if (o.hat === "beanie") {
+    el("path", { d: "M-31 -122 C-32 -160 32 -160 31 -122 Z", fill: o.hatColor, ...OUT }, head);
+    el("path", { d: "M-33 -128 Q0 -136 33 -128 L33 -116 Q0 -124 -33 -116 Z", fill: C.cream, ...OUT, "stroke-width": 3 }, head);
+    pom = el("circle", { cx: 0, cy: -158, r: 10, fill: C.cream, ...OUT, "stroke-width": 3 }, head);
+  } else if (o.hat === "braids") {
+    braids = [-1, 1].map((s) => {
+      const b = el("g", {}, head);
+      el("path", { d: `M0 0 q${s * 10} 14 ${s * 4} 30`, stroke: o.hair, "stroke-width": 12, "stroke-linecap": "round", fill: "none" }, b);
+      el("path", { d: `M${s * 4} 28 l-6 6 M${s * 4} 28 l6 6`, stroke: C.berry, "stroke-width": 5, "stroke-linecap": "round" }, b);
+      return { b, s };
+    });
+    el("path", { d: "M-32 -114 C-34 -154 34 -154 32 -114 C24 -132 10 -136 0 -128 C-10 -136 -24 -132 -32 -114 Z", fill: o.hair, ...OUT }, head);
+    el("circle", { cx: 18, cy: -140, r: 6, fill: C.gold, ...OUT, "stroke-width": 2.5 }, head);
+  } else if (o.hat === "earmuff") {
+    el("path", { d: "M-31 -116 C-34 -154 34 -154 31 -116 C26 -130 14 -134 4 -126 C-6 -136 -22 -130 -31 -116 Z", fill: o.hair, ...OUT }, head);
+    el("path", { d: "M-32 -118 C-30 -160 30 -160 32 -118", stroke: C.ink, "stroke-width": 9, fill: "none" }, head);
+    el("path", { d: "M-32 -118 C-30 -160 30 -160 32 -118", stroke: o.hatColor, "stroke-width": 5, fill: "none" }, head);
+    el("circle", { cx: -32, cy: -114, r: 11, fill: o.hatColor, ...OUT, "stroke-width": 3 }, head);
+    el("circle", { cx: 32, cy: -114, r: 11, fill: o.hatColor, ...OUT, "stroke-width": 3 }, head);
+  } else if (o.hat === "cloth") {
+    el("path", { d: "M-34 -112 C-38 -156 38 -156 34 -112 L40 -84 L28 -100 C24 -130 -24 -130 -28 -100 L-40 -84 Z", fill: C.cream, ...OUT }, head);
+    el("path", { d: "M-31 -128 Q0 -138 31 -128", stroke: C.brown, "stroke-width": 6, fill: "none" }, head);
+  }
+  const eyes = el("g", {}, head);
+  const lookUp = o.lookUp ? -4 : 0;
+  [-11, 11].forEach((ex) => { el("circle", { cx: ex, cy: -114 + lookUp, r: 4.2, fill: C.ink }, eyes); el("circle", { cx: ex + 1.4, cy: -115.5 + lookUp, r: 1.4, fill: "#fff" }, eyes); });
+  el("ellipse", { cx: -18, cy: -104, rx: 6, ry: 4, fill: C.pink }, head);
+  el("ellipse", { cx: 18, cy: -104, rx: 6, ry: 4, fill: C.pink }, head);
+  const mouth = el("ellipse", { cx: 0, cy: -100, rx: 6, ry: 3, fill: "#7a1420", ...OUT, "stroke-width": 2.5 }, head);
+  // tangan & barang
+  const item = el("g", {}, g);
+  const arm = (d) => { el("path", { d, stroke: C.ink, "stroke-width": 16, fill: "none", "stroke-linecap": "round" }, item); el("path", { d, stroke: o.robe ? C.cream : o.coat, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, item); };
+  let strum = null, flame = null, flameGlow = null, staff = null;
+  if (o.item === "book") {
+    arm("M-24 -78 Q-30 -60 -16 -56"); arm("M24 -78 Q30 -60 16 -56");
+    el("path", { d: "M-28 -72 L28 -72 L28 -44 L-28 -44 Z", fill: o.bookColor || C.green, ...OUT, "stroke-width": 3 }, item);
+    el("path", { d: "M-24 -70 Q-12 -76 0 -70 Q12 -76 24 -70 L24 -48 Q12 -54 0 -48 Q-12 -54 -24 -48 Z", fill: C.snow, ...OUT, "stroke-width": 3 }, item);
+    el("path", { d: "M-18 -64 h12 M-18 -58 h10 M6 -64 h12 M6 -58 h10", stroke: C.snowShade, "stroke-width": 2.5 }, item);
+    el("circle", { cx: -18, cy: -54, r: 6.5, fill: C.skin, ...OUT, "stroke-width": 3 }, item);
+    el("circle", { cx: 18, cy: -54, r: 6.5, fill: C.skin, ...OUT, "stroke-width": 3 }, item);
+  } else if (o.item === "guitar") {
+    const gt = el("g", { transform: "translate(4 -52) rotate(-32)" }, item);
+    el("rect", { x: -60, y: -5, width: 50, height: 10, fill: C.brown2, ...OUT, "stroke-width": 3 }, gt);
+    el("rect", { x: -74, y: -8, width: 16, height: 16, rx: 3, fill: C.brown2, ...OUT, "stroke-width": 3 }, gt);
+    el("ellipse", { cx: 0, cy: 0, rx: 15, ry: 13, fill: "#e08b35", ...OUT, "stroke-width": 3 }, gt);
+    el("ellipse", { cx: 18, cy: 0, rx: 18, ry: 17, fill: "#e08b35", ...OUT, "stroke-width": 3 }, gt);
+    el("rect", { x: -6, y: -8, width: 10, height: 16, fill: "#e08b35" }, gt);
+    el("circle", { cx: 8, cy: 0, r: 6, fill: C.ink }, gt);
+    el("path", { d: "M-70 -2 H26 M-70 2 H26", stroke: C.cream, "stroke-width": 1.2 }, gt);
+    arm("M-22 -80 Q-40 -76 -42 -70");
+    el("circle", { cx: -42, cy: -70, r: 6.5, fill: C.skin, ...OUT, "stroke-width": 3 }, item);
+    strum = el("g", {}, item);
+    el("path", { d: "M22 -80 Q30 -60 16 -50", stroke: C.ink, "stroke-width": 16, fill: "none", "stroke-linecap": "round" }, strum);
+    el("path", { d: "M22 -80 Q30 -60 16 -50", stroke: o.coat, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, strum);
+    el("circle", { cx: 16, cy: -50, r: 6.5, fill: C.skin, ...OUT, "stroke-width": 3 }, strum);
+  } else if (o.item === "candle") {
+    flameGlow = el("circle", { cx: 0, cy: -96, r: 26, fill: "#ffd77a", filter: "url(#bulbGlow)" }, item);
+    arm("M-24 -78 Q-26 -58 -8 -54"); arm("M24 -78 Q26 -58 8 -54");
+    el("ellipse", { cx: 0, cy: -52, rx: 18, ry: 5, fill: C.gold, ...OUT, "stroke-width": 3 }, item);
+    el("rect", { x: -7, y: -84, width: 14, height: 32, rx: 3, fill: C.snow, ...OUT, "stroke-width": 3 }, item);
+    flame = el("path", { d: "M0 0 C6 -6 6 -14 0 -22 C-6 -14 -6 -6 0 0 Z", fill: C.gold, ...OUT, "stroke-width": 2.5 }, item);
+    el("circle", { cx: -8, cy: -56, r: 6.5, fill: C.skin, ...OUT, "stroke-width": 3 }, item);
+    el("circle", { cx: 8, cy: -56, r: 6.5, fill: C.skin, ...OUT, "stroke-width": 3 }, item);
+  } else if (o.item === "staff") {
+    staff = el("g", {}, item);
+    el("path", { d: "M34 0 V-150 C34 -176 62 -176 62 -156", stroke: C.ink, "stroke-width": 11, fill: "none", "stroke-linecap": "round" }, staff);
+    el("path", { d: "M34 0 V-150 C34 -176 62 -176 62 -156", stroke: "#a0622e", "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, staff);
+    arm("M22 -78 Q34 -70 34 -62");
+    el("circle", { cx: 34, cy: -62, r: 6.5, fill: C.skin, ...OUT, "stroke-width": 3 }, item);
+    arm("M-22 -78 Q-34 -66 -26 -54");
+    el("circle", { cx: -26, cy: -54, r: 6.5, fill: C.skin, ...OUT, "stroke-width": 3 }, item);
+  }
+  const ph = o.ph || 0;
+  anim.push((t, u, T, U) => {
+    const beat = TAU * (16 * u + ph);
+    const sw = 4 * Math.sin(TAU * (4 * u + ph));
+    const bob = 3 * Math.abs(Math.sin(beat / 2));
+    root.setAttribute("transform", `translate(${x} ${(y - bob).toFixed(1)}) scale(${o.flip ? -sc : sc} ${sc}) rotate(${sw.toFixed(2)})`);
+    head.setAttribute("transform", `rotate(${(3 * Math.sin(beat / 2 + 1)).toFixed(2)} 0 -100)`);
+    const sing = o.sing === false ? 0 : Math.max(0, Math.sin(beat));
+    mouth.setAttribute("ry", (2.5 + 6 * sing).toFixed(1));
+    mouth.setAttribute("rx", (6 - 1.5 * sing).toFixed(1));
+    const bl = ((u * 3 + ph) % 1) < 0.025;
+    eyes.setAttribute("transform", bl ? "translate(0 -102) scale(1 0.15) translate(0 102)" : "");
+    scarfTail.setAttribute("transform", `translate(10 -84) rotate(${(10 * Math.sin(TAU * (6 * u + ph))).toFixed(1)})`);
+    if (pom) pom.setAttribute("transform", `translate(0 ${(-4 * Math.abs(Math.sin(beat / 2))).toFixed(1)})`);
+    braids.forEach(({ b, s }) => b.setAttribute("transform", `translate(${s * 30} -112) rotate(${(12 * Math.sin(beat / 2)).toFixed(1)})`));
+    if (strum) strum.setAttribute("transform", `translate(0 ${(7 * Math.sin(beat)).toFixed(1)})`);
+    if (flame) {
+      const f = 1 + 0.15 * Math.sin(T * 23) + 0.08 * Math.sin(T * 37);
+      flame.setAttribute("transform", `translate(0 -86) scale(${(1 / f).toFixed(3)} ${f.toFixed(3)}) rotate(${(5 * Math.sin(T * 13)).toFixed(1)})`);
+      flameGlow.setAttribute("opacity", (0.45 + 0.2 * Math.sin(T * 17)).toFixed(2));
+    }
+    if (staff) staff.setAttribute("transform", `rotate(${(2 * Math.sin(TAU * (2 * u + ph))).toFixed(2)} 34 0)`);
+  });
+  return root;
+}
+
+function dog(parent, x, y) {
+  const root = el("g", {}, parent);
+  const tail = el("path", { d: "M0 0 C10 -6 16 -20 12 -30", stroke: C.ink, "stroke-width": 12, fill: "none", "stroke-linecap": "round" }, root);
+  const tail2 = el("path", { d: "M0 0 C10 -6 16 -20 12 -30", stroke: "#e8b27a", "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, root);
+  el("path", { d: "M-24 0 C-30 -30 -14 -54 8 -52 C28 -50 34 -24 28 0 Z", fill: "#e8b27a", ...OUT }, root);
+  el("path", { d: "M-16 -4 C-18 -24 -10 -36 0 -36 C6 -28 4 -10 0 -4 Z", fill: C.snow }, root);
+  el("rect", { x: -18, y: -18, width: 10, height: 18, rx: 4, fill: "#e8b27a", ...OUT, "stroke-width": 3 }, root);
+  el("rect", { x: -4, y: -18, width: 10, height: 18, rx: 4, fill: "#e8b27a", ...OUT, "stroke-width": 3 }, root);
+  const head = el("g", {}, root);
+  const earL = el("ellipse", { cx: -22, cy: -6, rx: 9, ry: 17, fill: C.brown, ...OUT, "stroke-width": 3 }, head);
+  const earR = el("ellipse", { cx: 22, cy: -6, rx: 9, ry: 17, fill: C.brown, ...OUT, "stroke-width": 3 }, head);
+  el("circle", { cx: 0, cy: 0, r: 24, fill: "#e8b27a", ...OUT }, head);
+  el("ellipse", { cx: -2, cy: 10, rx: 13, ry: 9, fill: C.snow }, head);
+  el("circle", { cx: -9, cy: -4, r: 3.8, fill: C.ink }, head);
+  el("circle", { cx: 7, cy: -4, r: 3.8, fill: C.ink }, head);
+  el("ellipse", { cx: -2, cy: 5, rx: 5, ry: 3.6, fill: C.ink }, head);
+  const tongue = el("path", { d: "M-6 13 Q-2 24 3 13 Z", fill: C.pink, ...OUT, "stroke-width": 2 }, head);
+  el("ellipse", { cx: -16, cy: 6, rx: 4, ry: 3, fill: C.pink, opacity: 0.8 }, head);
+  el("path", { d: "M-22 -30 Q0 -22 22 -30", stroke: C.berry, "stroke-width": 7, fill: "none", "stroke-linecap": "round" }, root);
+  el("circle", { cx: 0, cy: -24, r: 5, fill: C.gold, ...OUT, "stroke-width": 2.5 }, root);
+  const bub = speech(parent, "Guk!", 110);
+  anim.push((t, u, T, U) => {
+    root.setAttribute("transform", `translate(${x} ${y})`);
+    const wag = 28 * Math.sin(T * TAU * 3);
+    [tail, tail2].forEach((e) => e.setAttribute("transform", `translate(24 -12) rotate(${wag.toFixed(1)})`));
+    const bark = [5.0, 17.0].some((s) => T > s && T < s + 1.6);
+    const tilt = bark ? 6 * Math.sin(T * TAU * 4) : 14 * Math.sin(TAU * (2 * U));
+    head.setAttribute("transform", `translate(-4 -62) rotate(${tilt.toFixed(1)})`);
+    earL.setAttribute("transform", `rotate(${(10 * Math.sin(T * 9)).toFixed(1)} -22 -18)`);
+    earR.setAttribute("transform", `rotate(${(-10 * Math.sin(T * 9 + 1)).toFixed(1)} 22 -18)`);
+    tongue.setAttribute("transform", `translate(0 ${(2 * Math.sin(T * 14)).toFixed(1)})`);
+    popBubble(bub, x + 22, y - 92, T, T > 11 ? 17.0 : 5.0, 0.95);
+  });
+}
+
+function snowman(parent, x, y) {
+  const root = el("g", {}, parent);
+  const armR = el("g", {}, root);
+  el("path", { d: "M0 0 L42 -30 M30 -21 L40 -8 M34 -24 L32 -42", stroke: C.ink, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, armR);
+  el("path", { d: "M0 0 L42 -30 M30 -21 L40 -8 M34 -24 L32 -42", stroke: "#8a5a3b", "stroke-width": 4.5, fill: "none", "stroke-linecap": "round" }, armR);
+  el("path", { d: "M-30 -120 L-74 -140 M-58 -133 L-66 -152", stroke: C.ink, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, root);
+  el("path", { d: "M-30 -120 L-74 -140 M-58 -133 L-66 -152", stroke: "#8a5a3b", "stroke-width": 4.5, fill: "none", "stroke-linecap": "round" }, root);
+  el("circle", { cx: 0, cy: -46, r: 48, fill: C.snow, ...OUT }, root);
+  el("circle", { cx: 0, cy: -118, r: 35, fill: C.snow, ...OUT }, root);
+  el("path", { d: "M-30 -40 q10 12 24 10 M20 -70 q10 6 14 18", stroke: C.snowShade, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, root);
+  [-128, -108, -62, -36].forEach((by) => el("circle", { cx: 0, cy: by, r: 4.5, fill: C.ink }, root));
+  const head = el("g", {}, root);
+  el("circle", { cx: 0, cy: -172, r: 28, fill: C.snow, ...OUT }, head);
+  el("circle", { cx: -9, cy: -178, r: 3.8, fill: C.ink }, head);
+  el("circle", { cx: 9, cy: -178, r: 3.8, fill: C.ink }, head);
+  [-10, -4, 3, 10].forEach((mx, k) => el("circle", { cx: mx, cy: -158 + (k === 0 || k === 3 ? -3 : 0), r: 2.2, fill: C.ink }, head));
+  el("path", { d: "M0 -170 L30 -164 L0 -162 Z", fill: "#f08a3c", ...OUT, "stroke-width": 2.5 }, head);
+  el("ellipse", { cx: -16, cy: -166, rx: 5, ry: 3.5, fill: C.pink }, head);
+  el("ellipse", { cx: 16, cy: -166, rx: 5, ry: 3.5, fill: C.pink }, head);
+  el("path", { d: "M-27 -184 C-28 -222 28 -222 27 -184 Z", fill: C.mint, ...OUT }, head);
+  el("path", { d: "M-30 -190 Q0 -198 30 -190 L30 -178 Q0 -186 -30 -178 Z", fill: C.cream, ...OUT, "stroke-width": 3 }, head);
+  const pom = el("circle", { cx: 0, cy: -220, r: 10, fill: C.cream, ...OUT, "stroke-width": 3 }, head);
+  // syal ulos
+  const tailS = el("g", {}, root);
+  el("path", { d: "M0 0 L14 40 L0 42 Z", fill: "#1d0a0c", ...OUT, "stroke-width": 3 }, tailS);
+  el("path", { d: "M3 10 L9 30", stroke: C.berry, "stroke-width": 3 }, tailS);
+  el("path", { d: "M0 42 l1 7 M5 41 l1 7 M10 40 l1 7", stroke: C.gold, "stroke-width": 2.5 }, tailS);
+  el("path", { d: "M-30 -152 Q0 -138 30 -152 L30 -140 Q0 -126 -30 -140 Z", fill: "#1d0a0c", ...OUT, "stroke-width": 3 }, root);
+  el("path", { d: "M-28 -146 Q0 -133 28 -146", stroke: C.berry, "stroke-width": 3, fill: "none" }, root);
+  el("path", { d: "M-26 -142 Q0 -129 26 -142", stroke: C.gold, "stroke-width": 2, "stroke-dasharray": "4 4", fill: "none" }, root);
+  anim.push((t, u, T, U) => {
+    root.setAttribute("transform", `translate(${x} ${y}) rotate(${(2 * Math.sin(TAU * 2 * U)).toFixed(2)})`);
+    const wave = Math.max(0, Math.sin(TAU * 3 * U)) ** 2;
+    armR.setAttribute("transform", `translate(30 -120) rotate(${(-10 - 40 * wave * (0.5 + 0.5 * Math.sin(T * 14))).toFixed(1)})`);
+    head.setAttribute("transform", `rotate(${(5 * Math.sin(TAU * 4 * U)).toFixed(1)} 0 -150)`);
+    pom.setAttribute("transform", `translate(${(3 * Math.sin(T * 6)).toFixed(1)} 0)`);
+    tailS.setAttribute("transform", `translate(14 -146) rotate(${(12 * Math.sin(T * 5)).toFixed(1)})`);
+  });
+}
+
+function buildChars() {
+  const g = $("chars");
+  kid(g, 585, 1002, { coat: C.mint, hat: "beanie", hatColor: C.berry, ulos: true, item: "book", bookColor: C.berry, ph: 0 });
+  kid(g, 668, 1008, { coat: C.blue, hat: "earmuff", hatColor: C.pink, hair: "#3a1c1c", scarf: C.gold, item: "guitar", ph: 0.12 });
+  kid(g, 752, 1004, { coat: C.pink, hat: "braids", hair: "#2e1410", scarf: C.mint, item: "candle", ph: 0.24 });
+  kid(g, 834, 998, { coat: C.gold, hat: "beanie", hatColor: C.green, ulos: true, item: "book", bookColor: C.blue, ph: 0.36, skin: "#e8b48c" });
+  const notes = [];
+  for (let k = 0; k < 7; k++) {
+    const n = el("g", {}, g);
+    el("ellipse", { cx: 0, cy: 0, rx: 9, ry: 7, transform: "rotate(-20)", fill: [C.gold, C.cream, C.mint][k % 3], ...OUT, "stroke-width": 2.5 }, n);
+    el("path", { d: k % 2 ? "M8 -2 V-30 L22 -24" : "M8 -2 V-30", stroke: C.ink, "stroke-width": 3.5, fill: "none", "stroke-linecap": "round" }, n);
+    notes.push({ n, k, x0: 560 + k * 45 });
+  }
+  anim.push((t, u, T, U) => notes.forEach(({ n, k, x0 }) => {
+    const p = (U * 6 + k / 7) % 1;
+    n.setAttribute("transform", `translate(${(x0 + 30 * Math.sin(p * 7 + k)).toFixed(1)} ${(860 - p * 160).toFixed(1)}) rotate(${(15 * Math.sin(p * 9)).toFixed(0)}) scale(${(0.6 + 0.4 * Math.sin(p * Math.PI)).toFixed(2)})`);
+    n.setAttribute("opacity", Math.sin(p * Math.PI).toFixed(2));
+  }));
+  dog(g, 938, 1000);
+  snowman(g, 1072, 995);
+  g.querySelectorAll("[data-bubble]").forEach((b) => g.appendChild(b));
+  kid(g, 1722, 994, { robe: true, hat: "cloth", item: "staff", sing: false, lookUp: true, ph: 0.5, sc: 1.05 });
+}
+
+/* ---- bendera segitiga motif ulos ---- */
+const BANCH = [-60, 960, 1980];
+let BSAG = 140;
+const bY = (x) => { const i = x < 960 ? 0 : 1; const s = (x - BANCH[i]) / (BANCH[i + 1] - BANCH[i]); return 34 + BSAG * Math.sin(Math.PI * clamp(s)); };
+function buildBunting() {
+  const g = el("g", {}, $("garland"));
+  g.parentNode.insertBefore(g, g.parentNode.firstChild);
+  const cord = el("path", { fill: "none", stroke: C.cream, "stroke-width": 3.5 }, g);
+  const flags = [];
+  let i = 0;
+  for (let x = -30; x <= 1950; x += 66) {
+    if (Math.abs(x - 960) < 40) continue;
+    const f = el("g", {}, g), type = i % 5;
+    const cols = ["#1d0a0c", C.mint, C.gold, C.cream, C.pink];
+    el("path", { d: "M-24 0 L24 0 L0 58 Z", fill: cols[type], ...OUT, "stroke-width": 3.5 }, f);
+    if (type === 0) {
+      el("path", { d: "M-18 8 H18", stroke: C.berry, "stroke-width": 3.5 }, f);
+      el("path", { d: "M-13 18 l4 -5 4 5 4 -5 4 5 4 -5 4 5", stroke: C.snow, "stroke-width": 2.5, fill: "none" }, f);
+      el("path", { d: "M-8 28 H8", stroke: C.gold, "stroke-width": 3 }, f);
+    } else if (type === 1) { [[-9, 11], [9, 11], [0, 26]].forEach(([cx, cy]) => el("circle", { cx, cy, r: 4, fill: C.snow }, f)); }
+    else if (type === 2) el("path", { d: star5(9, 4), transform: "translate(0 18)", fill: C.berry }, f);
+    else if (type === 3) { el("path", { d: "M-16 10 H16 M-10 22 H10", stroke: C.berry, "stroke-width": 4 }, f); }
+    else el("path", { d: "M0 26 C-10 16 -8 6 0 12 C8 6 10 16 0 26 Z", fill: C.berry }, f);
+    flags.push({ f, x, i });
+    i++;
+  }
+  anim.push((t, u) => {
+    BSAG = 140 + 9 * S(2, 0.3, u);
+    let d = "";
+    for (let x = -60; x <= 1980; x += 10) d += (d ? "L" : "M") + x + " " + bY(x).toFixed(1);
+    cord.setAttribute("d", d);
+    flags.forEach(({ f, x, i }) => {
+      const sl = (Math.atan((bY(x + 1) - bY(x - 1)) / 2) * 180) / Math.PI;
+      f.setAttribute("transform", `translate(${x} ${bY(x).toFixed(1)}) rotate(${(sl + 7 * Math.sin(TAU * (3 * u - i * 0.07))).toFixed(1)})`);
+    });
+  });
+}
+
+/* ---- latar depan: dahan cemara & semak salju ---- */
+function pineBranch(parent, mirror) {
+  const outer = el("g", { transform: mirror ? "translate(1920 0) scale(-1 1)" : "" }, parent);
+  const g = el("g", {}, outer);
+  const stems = [
+    [[-40, 30], [80, 50], [210, 100], [340, 150]],
+    [[30, 40], [60, 100], [100, 150], [150, 190]],
+    [[140, 70], [170, 40], [210, 20], [260, 0]],
+  ];
+  const needleCols = [C.green, C.green2, "#3d9466"];
+  stems.forEach((st, si) => {
+    const N = si === 0 ? 34 : 18;
+    for (let k = 0; k <= N; k++) {
+      const s = k / N, p = bez(...st, s), p2 = bez(...st, Math.min(1, s + 0.01));
+      const a = Math.atan2(p2[1] - p[1], p2[0] - p[0]);
+      const len = (si === 0 ? 40 : 30) * (1 - 0.45 * s);
+      [-1, 1].forEach((side) => {
+        const aa = a + side * 0.95;
+        const d = `M${p[0].toFixed(1)} ${p[1].toFixed(1)} l${(len * Math.cos(aa)).toFixed(1)} ${(len * Math.sin(aa)).toFixed(1)}`;
+        el("path", { d, stroke: C.ink, "stroke-width": 9, "stroke-linecap": "round" }, g);
+        el("path", { d, stroke: needleCols[(k + (side > 0 ? 1 : 0)) % 3], "stroke-width": 5, "stroke-linecap": "round" }, g);
+      });
+    }
+    el("path", { d: `M${st[0]} C${st[1]} ${st[2]} ${st[3]}`, stroke: C.brown2, "stroke-width": si === 0 ? 9 : 6, fill: "none", "stroke-linecap": "round" }, g);
+  });
+  [0.15, 0.35, 0.55, 0.75].forEach((s, k) => {
+    const p = bez(...stems[0], s);
+    el("ellipse", { cx: p[0], cy: p[1] - 14, rx: 26 - k * 3, ry: 11, fill: C.snow, ...OUT, "stroke-width": 3 }, g);
+  });
+  const cone = bez(...stems[1], 0.85);
+  el("ellipse", { cx: cone[0], cy: cone[1] + 18, rx: 13, ry: 20, fill: C.brown, ...OUT, "stroke-width": 3 }, g);
+  el("path", { d: `M${cone[0] - 10} ${cone[1] + 10} h20 M${cone[0] - 12} ${cone[1] + 20} h24 M${cone[0] - 10} ${cone[1] + 30} h20`, stroke: C.brown2, "stroke-width": 3 }, g);
+  const bow = bez(...stems[0], 0.05);
+  el("path", { d: `M${bow[0] + 40} ${bow[1] + 18} c-20 -26 -40 -10 -22 4 Z M${bow[0] + 40} ${bow[1] + 18} c20 -26 40 -10 22 4 Z M${bow[0] + 40} ${bow[1] + 18} l-14 34 l8 -2 l4 8 M${bow[0] + 40} ${bow[1] + 18} l12 34`, fill: C.berry, ...OUT, "stroke-width": 3 }, g);
+  const hp = bez(...stems[0], 0.82);
+  const hang = el("g", {}, g);
+  bauble(hang, 40, mirror ? C.gold : C.blue);
+  anim.push((t, u, T, U) => {
+    g.setAttribute("transform", `rotate(${(1.8 * Math.sin(TAU * (2 * U + (mirror ? 0.5 : 0)))).toFixed(2)} -40 30)`);
+    hang.setAttribute("transform", `translate(${hp[0].toFixed(1)} ${hp[1].toFixed(1)}) rotate(${(10 * Math.sin(TAU * (4 * U + (mirror ? 0.3 : 0)))).toFixed(1)})`);
+  });
+}
+function bush(parent, mirror) {
+  const g = el("g", { transform: mirror ? "translate(1920 1080) scale(-1 1)" : "translate(0 1080)" }, parent);
+  el("path", { d: "M-40 10 C-40 -70 30 -110 100 -92 C140 -118 210 -96 220 -54 C260 -56 290 -20 280 10 Z", fill: C.snow, ...OUT }, g);
+  el("path", { d: "M40 -40 q20 -10 40 0 M150 -30 q16 -8 32 0", stroke: C.snowShade, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+  const leaf = "M0 0 C8 -10 20 -8 24 -18 C28 -10 36 -12 40 -4 C34 0 36 8 30 10 C22 6 14 12 8 6 C6 2 2 2 0 0 Z";
+  const holly = el("g", { transform: "translate(120 -96)" }, g);
+  el("path", { d: leaf, transform: "rotate(-30) scale(1.2)", fill: C.green, ...OUT, "stroke-width": 3.5 }, holly);
+  el("path", { d: leaf, transform: "scale(-1.2 1.2) rotate(-30)", fill: C.green, ...OUT, "stroke-width": 3.5 }, holly);
+  [[-8, -2], [8, -2], [0, -14]].forEach(([bx, by]) => { el("circle", { cx: bx, cy: by, r: 9, fill: C.berry, ...OUT, "stroke-width": 3 }, holly); el("circle", { cx: bx - 3, cy: by - 3, r: 2.4, fill: "#fff", opacity: 0.85 }, holly); });
+  if (!mirror) {
+    const cc = el("g", { transform: "translate(230 -40) rotate(14)" }, g);
+    const d = "M-18 -70 C-18 -96 14 -96 14 -70 L14 30";
+    el("path", { d, fill: "none", stroke: C.ink, "stroke-width": 24, "stroke-linecap": "round" }, cc);
+    el("path", { d, fill: "none", stroke: C.snow, "stroke-width": 16, "stroke-linecap": "round" }, cc);
+    el("path", { d, fill: "none", stroke: C.berry, "stroke-width": 16, "stroke-dasharray": "10 12" }, cc);
+  } else {
+    const lan = el("g", { transform: "translate(52 -84)" }, g);
+    const glow = el("circle", { cx: 0, cy: -34, r: 40, fill: "#ffd77a", filter: "url(#bulbGlow)" }, lan);
+    el("path", { d: "M-12 -78 a12 12 0 0 1 24 0", stroke: C.ink, "stroke-width": 4, fill: "none" }, lan);
+    el("path", { d: "M-24 -66 L24 -66 L18 -76 L-18 -76 Z", fill: C.green2, ...OUT, "stroke-width": 3 }, lan);
+    el("rect", { x: -20, y: -66, width: 40, height: 56, rx: 6, fill: "#ffe7a0", ...OUT, "stroke-width": 3.5 }, lan);
+    el("path", { d: "M-20 -38 H20 M0 -66 V-10", stroke: C.green2, "stroke-width": 3 }, lan);
+    const fl = el("path", { d: "M0 0 C5 -5 5 -12 0 -18 C-5 -12 -5 -5 0 0 Z", fill: C.gold2 }, lan);
+    el("rect", { x: -26, y: -12, width: 52, height: 12, rx: 4, fill: C.green2, ...OUT, "stroke-width": 3 }, lan);
+    anim.push((t, u, T) => {
+      glow.setAttribute("opacity", (0.55 + 0.25 * Math.sin(T * 11) * Math.sin(T * 7)).toFixed(2));
+      fl.setAttribute("transform", `translate(0 -28) scale(1 ${(1 + 0.15 * Math.sin(T * 19)).toFixed(2)})`);
+    });
+  }
+  anim.push((t, u, T, U) => holly.setAttribute("transform", `translate(120 -96) rotate(${(4 * Math.sin(TAU * (3 * U + (mirror ? 0.4 : 0)))).toFixed(1)})`));
+}
+function buildFore() {
+  const g = $("fore");
+  pineBranch(g, false);
+  pineBranch(g, true);
+  bush(g, false);
+  bush(g, true);
+}
+
+/* ---- pita di belakang "Naposo & Remaja" + salju di atas huruf ---- */
+function buildBanner(subG, sub) {
+  const w = sub.getComputedTextLength() + 110;
+  const cx = 960, top = 516, h = 82;
+  const tails = el("g", {}, subG);
+  const tl = el("path", { fill: C.green2, ...OUT }, tails);
+  const tr = el("path", { fill: C.green2, ...OUT }, tails);
+  const band = el("path", { fill: C.green, ...OUT }, subG);
+  const stitch = el("path", { fill: "none", stroke: C.cream, "stroke-width": 2.5, "stroke-dasharray": "8 7", opacity: 0.8 }, subG);
+  subG.appendChild(sub);
+  const wave = (x, u) => 6 * Math.sin(x / 85 + TAU * 2 * u);
+  anim.push((t, u) => {
+    const x0 = cx - w / 2, x1 = cx + w / 2;
+    let topD = "", botD = "", st1 = "", st2 = "";
+    for (let k = 0; k <= 24; k++) {
+      const x = x0 + (w * k) / 24, o = wave(x, u);
+      topD += (k ? " L" : "M") + x.toFixed(1) + " " + (top + o).toFixed(1);
+      st1 += (k ? " L" : "M") + x.toFixed(1) + " " + (top + 9 + o).toFixed(1);
+      st2 += (k ? " L" : "M") + x.toFixed(1) + " " + (top + h - 9 + o).toFixed(1);
+    }
+    for (let k = 24; k >= 0; k--) { const x = x0 + (w * k) / 24; botD += ` L${x.toFixed(1)} ${(top + h + wave(x, u)).toFixed(1)}`; }
+    band.setAttribute("d", topD + botD + " Z");
+    stitch.setAttribute("d", st1 + " " + st2);
+    const yl = top + 22 + wave(x0, u), yr = top + 22 + wave(x1, u);
+    tl.setAttribute("d", `M${x0 + 30} ${yl} L${x0 - 62} ${yl} L${x0 - 38} ${yl + 38} L${x0 - 62} ${yl + 76} L${x0 + 30} ${yl + 76} Z`);
+    tr.setAttribute("d", `M${x1 - 30} ${yr} L${x1 + 62} ${yr} L${x1 + 38} ${yr + 38} L${x1 + 62} ${yr + 76} L${x1 - 30} ${yr + 76} Z`);
+  });
+}
+function glyphTop(ch) {
+  const cv = document.createElement("canvas"); cv.width = 400; cv.height = 420;
+  const cx = cv.getContext("2d");
+  cx.font = '270px "Caprasimo"'; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillStyle = "#000";
+  cx.fillText(ch, 200, 340);
+  const d = cx.getImageData(0, 0, 400, 420).data;
+  let top = -1;
+  for (let y = 0; y < 420 && top < 0; y++) for (let x = 0; x < 400; x++) if (d[(y * 400 + x) * 4 + 3] > 100) { top = y; break; }
+  // lebar bagian atas huruf (12px di bawah puncak)
+  let minX = 400, maxX = 0;
+  for (let y = top; y < top + 14; y++) for (let x = 0; x < 400; x++) if (d[(y * 400 + x) * 4 + 3] > 100) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); }
+  return { top: top - 340, cx: (minX + maxX) / 2 - 200, w: maxX - minX };
+}
+function snowCap(lg, ch) {
+  const g = glyphTop(ch);
+  const w = Math.max(48, Math.min(g.w + 26, 110)), cx = g.cx, y = g.top + 2;
+  el("path", {
+    d: `M${cx - w / 2} ${y + 4} C${cx - w / 2} ${y - 18} ${cx + w / 2} ${y - 18} ${cx + w / 2} ${y + 4} Q${cx + w * 0.36} ${y + 11} ${cx + w * 0.26} ${y + 6} Q${cx + w * 0.2} ${y + 26} ${cx + w * 0.1} ${y + 8} Q${cx - w * 0.08} ${y + 13} ${cx - w * 0.18} ${y + 6} Q${cx - w * 0.26} ${y + 18} ${cx - w * 0.34} ${y + 7} Q${cx - w * 0.44} ${y + 10} ${cx - w / 2} ${y + 4} Z`,
+    fill: C.snow, ...OUT, "stroke-width": 4,
+  }, lg);
+}
 /* ================= RENDER ================= */
-const boilGroups = [["doodles", "wob"], ["sky", "wob"], ["scene", "wob"], ["garland", "wob"], ["textG", "tw"]];
-function render(t) {
-  t = ((t % L) + L) % L;
-  const u = t / L;
-  const b = Math.floor(t * 8) % 3; // garis "bergetar" 8x per detik (8*12=96, habis dibagi 3 -> loop mulus)
+const boilGroups = [["doodles", "wob"], ["clouds", "wob"], ["far", "wob"], ["sky", "wob"], ["mid", "wob"], ["scene", "wob"], ["chars", "wob"], ["garland", "wob"], ["fore", "wob"], ["textG", "tw"]];
+// kedalaman tiap lapisan untuk efek kamera (parallax)
+const DEPTH = { burst: 0.05, doodles: 0.12, clouds: 0.2, far: 0.3, sky: 0.45, mid: 0.5, scene: 0.7, chars: 0.75, textG: 0.25, garland: 0.85, fore: 1.15, snow: 1.0 };
+function render(T) {
+  T = ((T % L) + L) % L;
+  const U = T / L;
+  const t = T % 12, u = t / 12; // animasi lama berulang tiap 12 detik
+  const b = Math.floor(T * 8) % 3; // garis "bergetar" 8x per detik (8*24=192, habis dibagi 3 -> loop mulus)
   boilGroups.forEach(([id, f]) => $(id).setAttribute("filter", `url(#${f}${b})`));
-  anim.forEach((fn) => fn(t, u));
+  const camX = 38 * Math.sin(TAU * U), camY = 10 * Math.sin(TAU * 2 * U);
+  for (const k in DEPTH) $("P_" + k).setAttribute("transform", `translate(${(-camX * DEPTH[k]).toFixed(2)} ${(-camY * DEPTH[k]).toFixed(2)})`);
+  anim.forEach((fn) => fn(t, u, T, U));
 }
 
 (async () => {
@@ -678,10 +1272,16 @@ function render(t) {
     document.fonts.load('700 74px "Playpen Sans"'),
     document.fonts.load('500 46px "Playpen Sans"'),
   ]);
+  buildBurst();
   buildDoodles();
+  buildClouds();
+  buildFar();
   buildScene();
+  buildChars();
   await buildText();
   buildGarland();
+  buildBunting();
+  buildFore();
   buildSnow();
   window.__render = render;
   window.__LOOP = L;
