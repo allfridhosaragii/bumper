@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Aset PPT Natal (versi navy)</title>
+<style>
+  @font-face { font-family: "Caprasimo"; src: url(../fonts/caprasimo-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Playpen Sans"; font-weight: 700; src: url(../fonts/playpen-sans-latin-700-normal.woff2) format("woff2"); }
+  html, body { margin: 0; background: transparent; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+  <defs>
+    <filter id="wob0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="wob1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="wob2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="27"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="tw0" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="bigGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="9" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.02  0 0 0 0 0.06  0 0 0 0 0.08  0 0 0 0.10 0"/>
+    </filter>
+    <radialGradient id="sky" cx="50%" cy="42%" r="72%">
+      <stop offset="0" stop-color="#4d6684"/>
+      <stop offset="0.35" stop-color="#3a5270"/>
+      <stop offset="0.72" stop-color="#1d3340"/>
+      <stop offset="1" stop-color="#081c11"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="45%" r="75%">
+      <stop offset="0.55" stop-color="#03100b" stop-opacity="0"/>
+      <stop offset="1" stop-color="#03100b" stop-opacity="0.5"/>
+    </radialGradient>
+    <radialGradient id="stableGlow" cx="50%" cy="80%" r="70%">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.55" stop-color="#e9a23a"/>
+      <stop offset="1" stop-color="#4a3418"/>
+    </radialGradient>
+  </defs>
+  <g id="root"></g>
+</svg>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+let seed = 2026;
+const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+const TAU = Math.PI * 2;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const S = (n, ph, p) => Math.sin(TAU * (n * p + ph));
+
+// palet versi 1: navy / teal / emas (mengikuti PPT asli)
+const C = {
+  ink: "#0b1a21", cream: "#fbf3e4", snow: "#ffffff", snowShade: "#c6d9e6", ice: "#dbe9f3",
+  gold: "#f4c14f", gold2: "#d8952e", goldLight: "#fff0b8", mint: "#8fd6b8", blue: "#9fd0ee", pink: "#f5a9b4",
+  berry: "#d9434f", green: "#2f7d5c", green2: "#1f5a44", teal: "#2f6f74", teal2: "#24525a", navy: "#22385a",
+  navy2: "#172a40", brown: "#8a5a3b", brown2: "#5b3a26", skin: "#f3c7a2", skin2: "#c98f66", hair: "#3f2418",
+  hill: "#1b3b46", hill2: "#14303a", sil: "#10262f",
+};
+const OUT = { stroke: C.ink, "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" };
+const O3 = { ...OUT, "stroke-width": 3 };
+const star5 = (r, ri = r * 0.48, rot = -90) => {
+  let d = "";
+  for (let i = 0; i < 10; i++) {
+    const rr = i % 2 ? ri : r, a = ((rot + i * 36) * Math.PI) / 180;
+    d += (i ? "L" : "M") + (rr * Math.cos(a)).toFixed(1) + " " + (rr * Math.sin(a)).toFixed(1);
+  }
+  return d + "Z";
+};
+const sparkle = (r) => `M0 ${-r} C${r * 0.12} ${-r * 0.12} ${r * 0.12} ${-r * 0.12} ${r} 0 C${r * 0.12} ${r * 0.12} ${r * 0.12} ${r * 0.12} 0 ${r} C${-r * 0.12} ${r * 0.12} ${-r * 0.12} ${r * 0.12} ${-r} 0 C${-r * 0.12} ${-r * 0.12} ${-r * 0.12} ${-r * 0.12} 0 ${-r} Z`;
+const tf = (e, s) => e.setAttribute("transform", s);
+const f1 = (x) => x.toFixed(1);
+const leaf = "M0 0 C8 -10 20 -8 24 -18 C28 -10 36 -12 40 -4 C34 0 36 8 30 10 C22 6 14 12 8 6 C6 2 2 2 0 0 Z";
+function holly(parent, x, y, sc = 1) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${sc})` }, parent);
+  el("path", { d: leaf, transform: "rotate(-30)", fill: C.green, ...OUT, "stroke-width": 3.5 }, g);
+  el("path", { d: leaf, transform: "scale(-1 1) rotate(-30)", fill: C.green, ...OUT, "stroke-width": 3.5 }, g);
+  [[-7, -2], [7, -2], [0, -12]].forEach(([bx, by]) => {
+    el("circle", { cx: bx, cy: by, r: 8, fill: C.berry, ...O3 }, g);
+    el("circle", { cx: bx - 2.5, cy: by - 2.5, r: 2.2, fill: "#fff", opacity: 0.85 }, g);
+  });
+  return g;
+}
+function note(parent, col = C.cream, double = false) {
+  const n = el("g", {}, parent);
+  el("ellipse", { cx: 0, cy: 0, rx: 9, ry: 7, transform: "rotate(-20)", fill: col, ...O3 }, n);
+  if (double) {
+    el("ellipse", { cx: 26, cy: -6, rx: 9, ry: 7, transform: "rotate(-20 26 -6)", fill: col, ...O3 }, n);
+    el("path", { d: "M8 -2 V-34 L34 -40 V-8", stroke: C.ink, "stroke-width": 9, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, n);
+    el("path", { d: "M8 -2 V-34 L34 -40 V-8", stroke: col, "stroke-width": 4, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, n);
+  } else {
+    el("path", { d: "M8 -2 V-34 Q14 -26 22 -24", stroke: C.ink, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, n);
+    el("path", { d: "M8 -2 V-34 Q14 -26 22 -24", stroke: col, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, n);
+  }
+  return n;
+}
+
+/* ============== ORNAMEN GANTUNG (titik gantung di 0,0) ============== */
+function bauble(g, len, color, stripe = C.cream) {
+  el("path", { d: `M0 0 V${len}`, stroke: C.ink, "stroke-width": 2.5 }, g);
+  const r = 27, cy = len + 12 + r;
+  el("circle", { cx: 0, cy, r, fill: color, ...OUT }, g);
+  el("path", { d: `M${-r + 2} ${cy - 4} l9 -8 9 8 9 -8 9 8 9 -8 9 8 ${r * 2 - 58} -8`, fill: "none", stroke: stripe, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  [[-9, 11], [6, 14], [16, 6]].forEach(([x, y]) => el("circle", { cx: x, cy: cy + y, r: 3.2, fill: stripe }, g));
+  el("path", { d: `M${-r * 0.55} ${cy - r * 0.45} q6 -9 16 -10`, stroke: "#fff", "stroke-width": 4, fill: "none", "stroke-linecap": "round", opacity: 0.8 }, g);
+  el("rect", { x: -9, y: len, width: 18, height: 14, rx: 3, fill: C.gold, ...O3 }, g);
+}
+function bellOrn(g, len) {
+  el("path", { d: `M0 0 V${len}`, stroke: C.ink, "stroke-width": 2.5 }, g);
+  const y = len + 8;
+  el("circle", { cx: 0, cy: y + 54, r: 8, fill: C.gold2, ...O3 }, g);
+  el("path", { d: `M-6 ${y + 4} C-26 ${y + 6} -24 ${y + 32} -32 ${y + 50} Q0 ${y + 60} 32 ${y + 50} C24 ${y + 32} 26 ${y + 6} 6 ${y + 4} Z`, fill: C.gold, ...OUT }, g);
+  el("path", { d: `M-28 ${y + 44} Q0 ${y + 52} 28 ${y + 44}`, fill: "none", stroke: C.gold2, "stroke-width": 4 }, g);
+  el("path", { d: `M-10 ${y + 16} q-4 8 -6 18`, fill: "none", stroke: C.goldLight, "stroke-width": 4, "stroke-linecap": "round" }, g);
+  el("path", { d: `M0 ${y} C-14 ${y - 16} -28 ${y - 4} -16 ${y + 6} Z M0 ${y} C14 ${y - 16} 28 ${y - 4} 16 ${y + 6} Z`, fill: C.green, ...O3 }, g);
+  el("circle", { cx: 0, cy: y, r: 5, fill: C.berry, ...OUT, "stroke-width": 2.5 }, g);
+}
+function hangStar(g, len, color) {
+  el("path", { d: `M0 0 V${len}`, stroke: C.ink, "stroke-width": 2.5 }, g);
+  const cy = len + 30;
+  el("path", { d: star5(36, 18), transform: `translate(0 ${cy})`, fill: color, ...OUT }, g);
+  el("circle", { cx: -7, cy, r: 3.2, fill: C.ink }, g);
+  el("circle", { cx: 7, cy, r: 3.2, fill: C.ink }, g);
+  el("path", { d: `M-5 ${cy + 7} q5 5 10 0`, fill: "none", stroke: C.ink, "stroke-width": 2.5, "stroke-linecap": "round" }, g);
+  el("circle", { cx: -13, cy: cy + 6, r: 3.5, fill: C.pink, opacity: 0.9 }, g);
+  el("circle", { cx: 13, cy: cy + 6, r: 3.5, fill: C.pink, opacity: 0.9 }, g);
+}
+function candyOrn(g, len) {
+  el("path", { d: `M0 0 V${len}`, stroke: C.ink, "stroke-width": 2.5 }, g);
+  const d = `M-22 ${len + 22} C-22 ${len - 2} 0 ${len - 4} 0 ${len + 16} L0 ${len + 110}`;
+  el("path", { d, fill: "none", stroke: C.ink, "stroke-width": 24, "stroke-linecap": "round" }, g);
+  el("path", { d, fill: "none", stroke: C.snow, "stroke-width": 16, "stroke-linecap": "round" }, g);
+  el("path", { d, fill: "none", stroke: C.teal, "stroke-width": 16, "stroke-dasharray": "9 11" }, g);
+  el("path", { d: `M-8 ${len + 26} C10 ${len + 30} 14 ${len + 40} 8 ${len + 52} Z M8 ${len + 26} C-10 ${len + 30} -14 ${len + 40} -8 ${len + 52} Z`, fill: C.green, ...O3 }, g);
+}
+function snowflakeOrn(g, len) {
+  el("path", { d: `M0 0 V${len}`, stroke: C.ink, "stroke-width": 2.5 }, g);
+  const cy = len + 34, f = el("g", { transform: `translate(0 ${cy})` }, g);
+  for (let k = 0; k < 6; k++) {
+    const a = k * 60;
+    const d = "M0 0 V-30 M0 -18 l-9 -8 M0 -18 l9 -8";
+    el("path", { d, transform: `rotate(${a})`, stroke: C.ink, "stroke-width": 10, fill: "none", "stroke-linecap": "round" }, f);
+  }
+  for (let k = 0; k < 6; k++) el("path", { d: "M0 0 V-30 M0 -18 l-9 -8 M0 -18 l9 -8", transform: `rotate(${k * 60})`, stroke: C.ice, "stroke-width": 5, fill: "none", "stroke-linecap": "round" }, f);
+  el("circle", { r: 7, fill: C.blue, ...O3 }, f);
+}
+
+/* ============== KARAKTER ============== */
+function kid(parent, x, y, o) {
+  const root = el("g", {}, parent), g = el("g", {}, root);
+  const sc = o.sc || 1;
+  el("rect", { x: -14, y: -30, width: 11, height: 28, rx: 4, fill: "#24303a" }, g);
+  el("rect", { x: 3, y: -30, width: 11, height: 28, rx: 4, fill: "#24303a" }, g);
+  el("ellipse", { cx: -9, cy: -4, rx: 11, ry: 7, fill: C.brown2, ...O3 }, g);
+  el("ellipse", { cx: 9, cy: -4, rx: 11, ry: 7, fill: C.brown2, ...O3 }, g);
+  if (o.robe) {
+    el("path", { d: "M-30 -6 C-34 -50 -26 -86 0 -90 C26 -86 34 -50 30 -6 Q0 2 -30 -6 Z", fill: C.cream, ...OUT }, g);
+    ["M-26 -20 Q0 -12 26 -20", "M-28 -40 Q0 -32 28 -40", "M-26 -60 Q0 -52 26 -60"].forEach((d) => el("path", { d, stroke: C.brown, "stroke-width": 6, fill: "none" }, g));
+  } else {
+    el("path", { d: "M-28 -26 C-32 -58 -26 -86 0 -90 C26 -86 32 -58 28 -26 Q0 -18 -28 -26 Z", fill: o.coat, ...OUT }, g);
+    el("path", { d: "M-27 -28 Q0 -20 27 -28", stroke: C.cream, "stroke-width": 7, fill: "none", "stroke-linecap": "round" }, g);
+    el("circle", { cx: 0, cy: -62, r: 3.2, fill: C.cream }, g);
+    el("circle", { cx: 0, cy: -48, r: 3.2, fill: C.cream }, g);
+  }
+  const scarfTail = el("g", {}, g);
+  if (o.ulos) {
+    el("path", { d: "M0 0 L10 30 L-2 32 Z", fill: "#1d0a0c", ...O3 }, scarfTail);
+    el("path", { d: "M2 8 L7 26", stroke: C.berry, "stroke-width": 3 }, scarfTail);
+    el("path", { d: "M-2 32 l1 6 M3 31 l1 6 M8 30 l1 6", stroke: C.gold, "stroke-width": 2.5 }, scarfTail);
+  } else el("path", { d: "M0 0 L10 30 L-2 32 Z", fill: o.scarf || C.berry, ...O3 }, scarfTail);
+  el("path", { d: "M-24 -92 Q0 -80 24 -92 L24 -80 Q0 -70 -24 -80 Z", fill: o.ulos ? "#1d0a0c" : o.scarf || C.berry, ...O3 }, g);
+  if (o.ulos) {
+    el("path", { d: "M-22 -86 Q0 -76 22 -86", stroke: C.berry, "stroke-width": 3, fill: "none" }, g);
+    el("path", { d: "M-20 -82 Q0 -72 20 -82", stroke: C.gold, "stroke-width": 2, "stroke-dasharray": "4 4", fill: "none" }, g);
+  }
+  const head = el("g", {}, g);
+  el("circle", { cx: -30, cy: -116, r: 7, fill: o.skin || C.skin, ...O3 }, head);
+  el("circle", { cx: 30, cy: -116, r: 7, fill: o.skin || C.skin, ...O3 }, head);
+  el("circle", { cx: 0, cy: -118, r: 30, fill: o.skin || C.skin, ...OUT }, head);
+  let pom = null, braids = [];
+  if (o.hat === "beanie") {
+    el("path", { d: "M-31 -122 C-32 -160 32 -160 31 -122 Z", fill: o.hatColor, ...OUT }, head);
+    el("path", { d: "M-33 -128 Q0 -136 33 -128 L33 -116 Q0 -124 -33 -116 Z", fill: C.cream, ...O3 }, head);
+    pom = el("circle", { cx: 0, cy: -158, r: 10, fill: C.cream, ...O3 }, head);
+  } else if (o.hat === "braids") {
+    braids = [-1, 1].map((s) => {
+      const b = el("g", {}, head);
+      el("path", { d: `M0 0 q${s * 10} 14 ${s * 4} 30`, stroke: o.hair || C.hair, "stroke-width": 12, "stroke-linecap": "round", fill: "none" }, b);
+      el("path", { d: `M${s * 4} 28 l-6 6 M${s * 4} 28 l6 6`, stroke: C.berry, "stroke-width": 5, "stroke-linecap": "round" }, b);
+      return { b, s };
+    });
+    el("path", { d: "M-32 -114 C-34 -154 34 -154 32 -114 C24 -132 10 -136 0 -128 C-10 -136 -24 -132 -32 -114 Z", fill: o.hair || C.hair, ...OUT }, head);
+    el("circle", { cx: 18, cy: -140, r: 6, fill: C.gold, ...OUT, "stroke-width": 2.5 }, head);
+  } else if (o.hat === "earmuff") {
+    el("path", { d: "M-31 -116 C-34 -154 34 -154 31 -116 C26 -130 14 -134 4 -126 C-6 -136 -22 -130 -31 -116 Z", fill: o.hair || C.hair, ...OUT }, head);
+    el("path", { d: "M-32 -118 C-30 -160 30 -160 32 -118", stroke: C.ink, "stroke-width": 9, fill: "none" }, head);
+    el("path", { d: "M-32 -118 C-30 -160 30 -160 32 -118", stroke: o.hatColor, "stroke-width": 5, fill: "none" }, head);
+    el("circle", { cx: -32, cy: -114, r: 11, fill: o.hatColor, ...O3 }, head);
+    el("circle", { cx: 32, cy: -114, r: 11, fill: o.hatColor, ...O3 }, head);
+  } else if (o.hat === "cloth") {
+    el("path", { d: "M-34 -112 C-38 -156 38 -156 34 -112 L40 -84 L28 -100 C24 -130 -24 -130 -28 -100 L-40 -84 Z", fill: C.cream, ...OUT }, head);
+    el("path", { d: "M-31 -128 Q0 -138 31 -128", stroke: C.brown, "stroke-width": 6, fill: "none" }, head);
+  } else if (o.hat === "santa") {
+    el("path", { d: "M-31 -122 C-28 -170 30 -176 44 -150 L36 -140 C28 -150 22 -150 31 -122 Z", fill: C.berry, ...OUT }, head);
+    el("path", { d: "M-33 -128 Q0 -136 33 -128 L33 -116 Q0 -124 -33 -116 Z", fill: C.snow, ...O3 }, head);
+    pom = el("circle", { cx: 44, cy: -146, r: 9, fill: C.snow, ...O3 }, head);
+  }
+  const eyes = el("g", {}, head);
+  const lookUp = o.lookUp ? -4 : 0;
+  [-11, 11].forEach((ex) => { el("circle", { cx: ex, cy: -114 + lookUp, r: 4.2, fill: C.ink }, eyes); el("circle", { cx: ex + 1.4, cy: -115.5 + lookUp, r: 1.4, fill: "#fff" }, eyes); });
+  el("ellipse", { cx: -18, cy: -104, rx: 6, ry: 4, fill: C.pink }, head);
+  el("ellipse", { cx: 18, cy: -104, rx: 6, ry: 4, fill: C.pink }, head);
+  const mouth = el("ellipse", { cx: 0, cy: -100, rx: 6, ry: 3, fill: "#7a1420", ...OUT, "stroke-width": 2.5 }, head);
+  const item = el("g", {}, g);
+  const arm = (d) => { el("path", { d, stroke: C.ink, "stroke-width": 16, fill: "none", "stroke-linecap": "round" }, item); el("path", { d, stroke: o.robe ? C.cream : o.coat, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, item); };
+  const hand = (cx, cy, p = item) => el("circle", { cx, cy, r: 6.5, fill: o.skin || C.skin, ...O3 }, p);
+  let strum = null, flame = null, flameGlow = null, waveArm = null;
+  if (o.item === "book") {
+    arm("M-24 -78 Q-30 -60 -16 -56"); arm("M24 -78 Q30 -60 16 -56");
+    el("path", { d: "M-28 -72 L28 -72 L28 -44 L-28 -44 Z", fill: o.bookColor || C.green, ...O3 }, item);
+    el("path", { d: "M-24 -70 Q-12 -76 0 -70 Q12 -76 24 -70 L24 -48 Q12 -54 0 -48 Q-12 -54 -24 -48 Z", fill: C.snow, ...O3 }, item);
+    el("path", { d: "M-18 -64 h12 M-18 -58 h10 M6 -64 h12 M6 -58 h10", stroke: C.snowShade, "stroke-width": 2.5 }, item);
+    hand(-18, -54); hand(18, -54);
+  } else if (o.item === "guitar") {
+    const gt = el("g", { transform: "translate(4 -52) rotate(-32)" }, item);
+    el("rect", { x: -60, y: -5, width: 50, height: 10, fill: C.brown2, ...O3 }, gt);
+    el("rect", { x: -74, y: -8, width: 16, height: 16, rx: 3, fill: C.brown2, ...O3 }, gt);
+    el("ellipse", { cx: 0, cy: 0, rx: 15, ry: 13, fill: "#e08b35", ...O3 }, gt);
+    el("ellipse", { cx: 18, cy: 0, rx: 18, ry: 17, fill: "#e08b35", ...O3 }, gt);
+    el("rect", { x: -6, y: -8, width: 10, height: 16, fill: "#e08b35" }, gt);
+    el("circle", { cx: 8, cy: 0, r: 6, fill: C.ink }, gt);
+    el("path", { d: "M-70 -2 H26 M-70 2 H26", stroke: C.cream, "stroke-width": 1.2 }, gt);
+    arm("M-22 -80 Q-40 -76 -42 -70"); hand(-42, -70);
+    strum = el("g", {}, item);
+    el("path", { d: "M22 -80 Q30 -60 16 -50", stroke: C.ink, "stroke-width": 16, fill: "none", "stroke-linecap": "round" }, strum);
+    el("path", { d: "M22 -80 Q30 -60 16 -50", stroke: o.coat, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, strum);
+    hand(16, -50, strum);
+  } else if (o.item === "candle") {
+    flameGlow = el("circle", { cx: 0, cy: -96, r: 22, fill: "#ffd77a", filter: "url(#glow)" }, item);
+    g.insertBefore(flameGlow, g.firstChild);
+    arm("M-24 -78 Q-26 -58 -8 -54"); arm("M24 -78 Q26 -58 8 -54");
+    el("ellipse", { cx: 0, cy: -52, rx: 18, ry: 5, fill: C.gold, ...O3 }, item);
+    el("rect", { x: -7, y: -84, width: 14, height: 32, rx: 3, fill: C.snow, ...O3 }, item);
+    flame = el("path", { d: "M0 0 C6 -6 6 -14 0 -22 C-6 -14 -6 -6 0 0 Z", fill: C.gold, ...OUT, "stroke-width": 2.5 }, item);
+    hand(-8, -56); hand(8, -56);
+  } else if (o.item === "wave") {
+    arm("M-24 -78 Q-30 -60 -22 -48"); hand(-22, -48);
+    waveArm = el("g", {}, item);
+    el("path", { d: "M0 0 Q14 -10 18 -34", stroke: C.ink, "stroke-width": 16, fill: "none", "stroke-linecap": "round" }, waveArm);
+    el("path", { d: "M0 0 Q14 -10 18 -34", stroke: o.coat, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, waveArm);
+    hand(18, -38, waveArm);
+  } else if (o.item === "gift") {
+    arm("M-24 -78 Q-30 -60 -18 -50"); arm("M24 -78 Q30 -60 18 -50");
+    el("rect", { x: -24, y: -66, width: 48, height: 36, rx: 4, fill: o.giftColor || C.pink, ...O3 }, item);
+    el("rect", { x: -5, y: -66, width: 10, height: 36, fill: C.gold, ...OUT, "stroke-width": 2.5 }, item);
+    el("path", { d: "M0 -66 C-14 -84 -28 -70 -12 -64 Z M0 -66 C14 -84 28 -70 12 -64 Z", fill: C.gold, ...OUT, "stroke-width": 2.5 }, item);
+    hand(-18, -50); hand(18, -50);
+  } else if (o.item === "staff") {
+    el("path", { d: "M34 0 V-150 C34 -176 62 -176 62 -156", stroke: C.ink, "stroke-width": 11, fill: "none", "stroke-linecap": "round" }, item);
+    el("path", { d: "M34 0 V-150 C34 -176 62 -176 62 -156", stroke: "#a0622e", "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, item);
+    arm("M22 -78 Q34 -70 34 -62"); hand(34, -62);
+    arm("M-22 -78 Q-34 -66 -26 -54"); hand(-26, -54);
+  }
+  const ph = o.ph || 0;
+  return (p) => {
+    const beat = TAU * (4 * p + ph);
+    const sw = 4 * S(1, ph, p);
+    const bob = 3 * Math.abs(Math.sin(beat));
+    tf(root, `translate(${x} ${f1(y - bob)}) scale(${o.flip ? -sc : sc} ${sc}) rotate(${sw.toFixed(2)})`);
+    tf(head, `rotate(${(3 * Math.sin(beat + 1)).toFixed(2)} 0 -100)`);
+    const sing = o.sing === false ? 0 : Math.max(0, Math.sin(beat * 2));
+    mouth.setAttribute("ry", f1(2.5 + 6 * sing));
+    mouth.setAttribute("rx", f1(6 - 1.5 * sing));
+    const bl = ((p + ph * 0.37) % 1) < 0.03;
+    tf(eyes, bl ? "translate(0 -102) scale(1 0.15) translate(0 102)" : "");
+    tf(scarfTail, `translate(10 -84) rotate(${f1(10 * S(2, ph, p))})`);
+    if (pom) tf(pom, `translate(0 ${f1(-4 * Math.abs(Math.sin(beat)))})`);
+    braids.forEach(({ b, s }) => tf(b, `translate(${s * 30} -112) rotate(${f1(12 * Math.sin(beat))})`));
+    if (strum) tf(strum, `translate(0 ${f1(7 * Math.sin(beat * 2))})`);
+    if (waveArm) tf(waveArm, `translate(24 -78) rotate(${f1(-20 + 28 * Math.sin(TAU * 6 * p))})`);
+    if (flame) {
+      const f = 1 + 0.15 * S(13, 0, p) + 0.08 * S(23, 0.3, p);
+      tf(flame, `translate(0 -86) scale(${(1 / f).toFixed(3)} ${f.toFixed(3)}) rotate(${f1(5 * S(7, 0, p))})`);
+      flameGlow.setAttribute("opacity", (0.45 + 0.2 * S(9, 0, p)).toFixed(2));
+    }
+  };
+}
+
+function snowman(parent, x, y, sc = 1) {
+  const root = el("g", {}, parent);
+  const armR = el("g", {}, root);
+  el("path", { d: "M0 0 L42 -30 M30 -21 L40 -8 M34 -24 L32 -42", stroke: C.ink, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, armR);
+  el("path", { d: "M0 0 L42 -30 M30 -21 L40 -8 M34 -24 L32 -42", stroke: "#8a5a3b", "stroke-width": 4.5, fill: "none", "stroke-linecap": "round" }, armR);
+  el("path", { d: "M-30 -120 L-74 -140 M-58 -133 L-66 -152", stroke: C.ink, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, root);
+  el("path", { d: "M-30 -120 L-74 -140 M-58 -133 L-66 -152", stroke: "#8a5a3b", "stroke-width": 4.5, fill: "none", "stroke-linecap": "round" }, root);
+  el("circle", { cx: 0, cy: -46, r: 48, fill: C.snow, ...OUT }, root);
+  el("circle", { cx: 0, cy: -118, r: 35, fill: C.snow, ...OUT }, root);
+  el("path", { d: "M-30 -40 q10 12 24 10 M20 -70 q10 6 14 18", stroke: C.snowShade, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, root);
+  [-128, -108, -62, -36].forEach((by) => el("circle", { cx: 0, cy: by, r: 4.5, fill: C.ink }, root));
+  const head = el("g", {}, root);
+  el("circle", { cx: 0, cy: -172, r: 28, fill: C.snow, ...OUT }, head);
+  const eyes = el("g", {}, head);
+  el("circle", { cx: -9, cy: -178, r: 3.8, fill: C.ink }, eyes);
+  el("circle", { cx: 9, cy: -178, r: 3.8, fill: C.ink }, eyes);
+  [-10, -4, 3, 10].forEach((mx, k) => el("circle", { cx: mx, cy: -158 + (k === 0 || k === 3 ? -3 : 0), r: 2.2, fill: C.ink }, head));
+  el("path", { d: "M0 -170 L30 -164 L0 -162 Z", fill: "#f08a3c", ...OUT, "stroke-width": 2.5 }, head);
+  el("ellipse", { cx: -16, cy: -166, rx: 5, ry: 3.5, fill: C.pink }, head);
+  el("ellipse", { cx: 16, cy: -166, rx: 5, ry: 3.5, fill: C.pink }, head);
+  el("path", { d: "M-27 -184 C-28 -222 28 -222 27 -184 Z", fill: C.teal, ...OUT }, head);
+  el("path", { d: "M-30 -190 Q0 -198 30 -190 L30 -178 Q0 -186 -30 -178 Z", fill: C.cream, ...O3 }, head);
+  const pom = el("circle", { cx: 0, cy: -220, r: 10, fill: C.gold, ...O3 }, head);
+  const tailS = el("g", {}, root);
+  el("path", { d: "M0 0 L14 40 L0 42 Z", fill: "#1d0a0c", ...O3 }, tailS);
+  el("path", { d: "M3 10 L9 30", stroke: C.berry, "stroke-width": 3 }, tailS);
+  el("path", { d: "M0 42 l1 7 M5 41 l1 7 M10 40 l1 7", stroke: C.gold, "stroke-width": 2.5 }, tailS);
+  el("path", { d: "M-30 -152 Q0 -138 30 -152 L30 -140 Q0 -126 -30 -140 Z", fill: "#1d0a0c", ...O3 }, root);
+  el("path", { d: "M-28 -146 Q0 -133 28 -146", stroke: C.berry, "stroke-width": 3, fill: "none" }, root);
+  el("path", { d: "M-26 -142 Q0 -129 26 -142", stroke: C.gold, "stroke-width": 2, "stroke-dasharray": "4 4", fill: "none" }, root);
+  return (p) => {
+    tf(root, `translate(${x} ${y}) scale(${sc}) rotate(${(2 * S(1, 0, p)).toFixed(2)})`);
+    const wave = Math.max(0, S(1, 0, p)) ** 2;
+    tf(armR, `translate(30 -120) rotate(${f1(-10 - 40 * wave * (0.5 + 0.5 * S(8, 0, p)))})`);
+    tf(head, `rotate(${f1(5 * S(2, 0.1, p))} 0 -150)`);
+    tf(pom, `translate(${f1(3 * S(3, 0, p))} 0)`);
+    tf(tailS, `translate(14 -146) rotate(${f1(12 * S(3, 0.2, p))})`);
+    tf(eyes, (p % 0.5) > 0.47 ? "translate(0 -178) scale(1 0.15) translate(0 178)" : "");
+  };
+}
+
+function sheep(parent, x, y, sc = 1, flip = false, ph = 0) {
+  const root = el("g", {}, parent), g = el("g", {}, root);
+  const legs = [-24, -10, 8, 22].map((lx) => { const lg = el("g", { transform: `translate(${lx} -18)` }, g); el("rect", { x: -4, y: -2, width: 9, height: 22, rx: 4, fill: "#24303a" }, lg); return { lg, lx }; });
+  const wool = [[-30, -42, 20], [-12, -55, 22], [12, -57, 22], [30, -44, 20], [0, -38, 26], [-26, -28, 18], [24, -28, 18], [-38, -32, 14], [36, -30, 14]];
+  wool.forEach(([cx, cy, r]) => el("circle", { cx, cy, r: r + 2, fill: C.ink }, g));
+  wool.forEach(([cx, cy, r]) => el("circle", { cx, cy, r: r - 2, fill: C.snow }, g));
+  el("path", { d: "M-20 -50 q6 -6 12 0 M8 -48 q6 -6 12 0 M-6 -34 q6 -6 12 0", fill: "none", stroke: C.snowShade, "stroke-width": 3, "stroke-linecap": "round" }, g);
+  const head = el("g", {}, g);
+  el("ellipse", { cx: -14, cy: -4, rx: 12, ry: 6, transform: "rotate(-25 -14 -4)", fill: "#2c3440", ...O3 }, head);
+  el("ellipse", { cx: 14, cy: -4, rx: 12, ry: 6, transform: "rotate(25 14 -4)", fill: "#2c3440", ...O3 }, head);
+  el("ellipse", { cx: 0, cy: 2, rx: 15, ry: 19, fill: "#2c3440", ...O3 }, head);
+  [[-7, -14, 8], [3, -17, 8], [11, -12, 6]].forEach(([cx, cy, r]) => el("circle", { cx, cy, r: r + 2, fill: C.ink }, head));
+  [[-7, -14, 8], [3, -17, 8], [11, -12, 6]].forEach(([cx, cy, r]) => el("circle", { cx, cy, r: r - 1, fill: C.snow }, head));
+  const eyes = el("g", {}, head);
+  el("circle", { cx: -6, cy: 0, r: 4.5, fill: "#fff" }, eyes); el("circle", { cx: -5, cy: 1, r: 2.4, fill: C.ink }, eyes);
+  el("circle", { cx: 7, cy: 0, r: 4.5, fill: "#fff" }, eyes); el("circle", { cx: 8, cy: 1, r: 2.4, fill: C.ink }, eyes);
+  el("circle", { cx: -9, cy: 10, r: 3.4, fill: C.pink, opacity: 0.9 }, head);
+  el("circle", { cx: 10, cy: 10, r: 3.4, fill: C.pink, opacity: 0.9 }, head);
+  return (p) => {
+    const hop = Math.abs(S(2, ph, p)) * 7;
+    tf(root, `translate(${x} ${f1(y - hop)}) scale(${flip ? -sc : sc} ${sc})`);
+    legs.forEach(({ lg, lx }, k) => tf(lg, `translate(${lx} -18) rotate(${f1(6 * Math.sin(TAU * 4 * p + (k % 2 ? Math.PI : 0)))})`));
+    tf(head, `translate(40 -48) rotate(${f1(8 * S(1, ph + 0.3, p))})`);
+    tf(eyes, ((p + ph) % 0.5) < 0.03 ? "translate(0 1) scale(1 0.12)" : "");
+  };
+}
+
+function angel(parent, x, y, sc, holding, ph = 0) {
+  const root = el("g", {}, parent);
+  const g = el("g", {}, root);
+  const wing = "M0 0 C-14 -34 -60 -48 -80 -22 C-90 -8 -76 12 -60 10 C-66 26 -44 36 -30 24 C-28 36 -8 30 0 0 Z";
+  const wl = el("g", {}, g), wr = el("g", {}, g);
+  el("path", { d: wing, fill: C.snow, ...OUT }, wl);
+  el("path", { d: "M-22 2 q-14 -6 -26 -2 M-20 12 q-10 0 -18 4", fill: "none", stroke: C.snowShade, "stroke-width": 3, "stroke-linecap": "round" }, wl);
+  el("path", { d: wing, fill: C.snow, ...OUT, transform: "scale(-1 1)" }, wr);
+  el("path", { d: "M-22 2 q-14 -6 -26 -2 M-20 12 q-10 0 -18 4", fill: "none", stroke: C.snowShade, "stroke-width": 3, "stroke-linecap": "round", transform: "scale(-1 1)" }, wr);
+  el("path", { d: "M-18 -20 C-24 8 -40 38 -46 62 Q-34 72 -23 63 Q-12 74 0 63 Q12 74 23 63 Q34 72 46 62 C40 38 24 8 18 -20 Z", fill: C.ice, ...OUT }, g);
+  el("path", { d: "M-44 56 Q-34 66 -23 57 Q-12 68 0 57 Q12 68 23 57 Q34 66 44 56", fill: "none", stroke: C.gold, "stroke-width": 4, "stroke-linecap": "round" }, g);
+  el("path", { d: "M-15 -16 Q0 -4 15 -16", fill: "none", stroke: C.gold, "stroke-width": 5, "stroke-linecap": "round" }, g);
+  el("path", { d: "M-16 -10 C-26 4 -20 18 -8 18", fill: C.ice, ...OUT }, g);
+  el("path", { d: "M16 -10 C26 4 20 18 8 18", fill: C.ice, ...OUT }, g);
+  el("circle", { cx: 0, cy: -42, r: 25, fill: C.skin, ...OUT }, g);
+  el("path", { d: "M-26 -44 C-28 -68 -6 -76 4 -68 C16 -74 32 -62 26 -44 C20 -56 10 -58 2 -52 C-6 -58 -18 -56 -26 -44 Z", fill: C.gold2, ...O3 }, g);
+  el("circle", { cx: -24, cy: -48, r: 7, fill: C.gold2, ...O3 }, g);
+  el("circle", { cx: 24, cy: -48, r: 7, fill: C.gold2, ...O3 }, g);
+  el("path", { d: "M-13 -38 q4 -5 8 0 M5 -38 q4 -5 8 0", fill: "none", stroke: C.ink, "stroke-width": 3, "stroke-linecap": "round" }, g);
+  el("circle", { cx: -15, cy: -30, r: 5, fill: C.pink }, g);
+  el("circle", { cx: 15, cy: -30, r: 5, fill: C.pink }, g);
+  el("path", { d: "M-5 -28 q5 5 10 0", fill: "none", stroke: C.ink, "stroke-width": 2.5, "stroke-linecap": "round" }, g);
+  const halo = el("ellipse", { cx: 0, cy: -80, rx: 21, ry: 6, fill: "none", stroke: C.gold, "stroke-width": 5 }, g);
+  const notes = [];
+  if (holding === "star") {
+    el("path", { d: star5(18, 9), transform: "translate(0 22)", fill: C.gold, ...O3 }, g);
+  } else {
+    el("path", { d: "M40 -16 C52 -14 58 -4 56 10 C50 6 44 2 40 -16 Z", fill: C.gold, ...O3 }, g);
+    el("path", { d: "M2 12 L44 -4", stroke: C.ink, "stroke-width": 9, "stroke-linecap": "round" }, g);
+    el("path", { d: "M2 12 L44 -4", stroke: C.gold, "stroke-width": 5, "stroke-linecap": "round" }, g);
+    for (let k = 0; k < 3; k++) notes.push({ n: note(g, C.cream, k === 1), k });
+  }
+  el("circle", { cx: -8, cy: 18, r: 6, fill: C.skin, ...O3 }, g);
+  el("circle", { cx: 8, cy: 18, r: 6, fill: C.skin, ...O3 }, g);
+  return (p) => {
+    const by = 10 * S(1, ph, p), rot = 4 * S(1, ph + 0.25, p);
+    tf(root, `translate(${x} ${f1(y + by)}) scale(${sc}) rotate(${rot.toFixed(2)})`);
+    const f = 16 * S(6, ph, p);
+    tf(wl, `translate(-10 -6) rotate(${f1(f)})`);
+    tf(wr, `translate(10 -6) rotate(${f1(-f)})`);
+    tf(halo, `translate(0 ${f1(3 * S(2, ph, p))})`);
+    notes.forEach(({ n, k }) => {
+      const q = (p * 2 + k / 3) % 1;
+      tf(n, `translate(${f1(62 + q * 60 + 8 * Math.sin(q * 9))} ${f1(-10 - q * 100)}) rotate(${f1(10 * Math.sin(q * 7))}) scale(0.8)`);
+      n.setAttribute("opacity", Math.sin(q * Math.PI).toFixed(2));
+    });
+  };
+}
+
+function bethlehemStar(parent, x, y, sc = 1) {
+  const g = el("g", {}, parent);
+  const glow = el("circle", { r: 46, fill: "#ffe7a0", opacity: 0.5, filter: "url(#glow)" }, g);
+  const rays = el("path", { d: "M0 -58 V-80 M0 58 V104 M-58 0 H-80 M58 0 H80 M-40 -40 L-54 -54 M40 -40 L54 -54 M-40 40 L-54 54 M40 40 L54 54", stroke: C.gold, "stroke-width": 5, "stroke-linecap": "round", "stroke-dasharray": "8 10" }, g);
+  el("path", { d: "M0 -50 C6 -12 12 -6 46 0 C12 6 6 12 0 92 C-6 12 -12 6 -46 0 C-12 -6 -6 -12 0 -50 Z", fill: C.gold, ...OUT }, g);
+  el("path", { d: "M0 -26 C3 -6 6 -3 22 0 C6 3 3 6 0 26 C-3 6 -6 3 -22 0 C-6 -3 -3 -6 0 -26 Z", fill: C.goldLight }, g);
+  return (p) => {
+    const q = 0.5 + 0.5 * S(2, 0, p);
+    tf(g, `translate(${x} ${y}) scale(${(sc * (0.95 + 0.08 * q)).toFixed(3)}) rotate(${f1(3 * S(1, 0, p))})`);
+    rays.setAttribute("stroke-dashoffset", f1(-p * 18 * 4));
+    glow.setAttribute("opacity", (0.3 + 0.4 * q).toFixed(2));
+  };
+}
+
+function stable(parent, x, y) {
+  const g = el("g", { transform: `translate(${x} ${y})` }, parent);
+  el("rect", { x: -125, y: -160, width: 250, height: 162, fill: C.brown, ...OUT }, g);
+  [-80, -40, 0, 40, 80].forEach((px) => el("path", { d: `M${px} -150 V-4`, stroke: C.brown2, "stroke-width": 3 }, g));
+  el("path", { d: "M-92 0 V-112 Q0 -150 92 -112 V0 Z", fill: "url(#stableGlow)", ...OUT }, g);
+  el("path", { d: "M-160 -146 L0 -244 L160 -146 L146 -132 L0 -222 L-146 -132 Z", fill: C.brown2, ...OUT }, g);
+  el("path", { d: "M-152 -150 L0 -244 L152 -150 Q138 -136 124 -150 Q110 -134 94 -152 Q80 -138 64 -156 L0 -216 L-64 -156 Q-80 -138 -94 -152 Q-110 -134 -124 -150 Q-138 -136 -152 -150 Z", fill: C.snow, ...O3 }, g);
+  const halo = el("circle", { cx: 18, cy: -66, r: 22, fill: "#fff3c2", opacity: 0.6, filter: "url(#glow)" }, g);
+  el("path", { d: "M-46 -50 L46 -50 L34 -20 L-34 -20 Z", fill: C.brown, ...OUT }, g);
+  el("path", { d: "M-30 -20 L-44 0 M30 -20 L44 0 M-40 -20 L-26 0 M40 -20 L26 0", stroke: C.ink, "stroke-width": 5, "stroke-linecap": "round" }, g);
+  el("path", { d: "M-44 -50 l6 -10 4 9 6 -12 5 12 6 -9 5 9 M20 -50 l6 -10 5 9 6 -9 7 10", stroke: C.gold, "stroke-width": 4, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  el("ellipse", { cx: -4, cy: -60, rx: 30, ry: 14, fill: C.snow, ...O3 }, g);
+  el("path", { d: "M-24 -60 q10 6 20 -2 M-14 -54 q10 4 18 -2", stroke: C.snowShade, "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, g);
+  el("circle", { cx: 22, cy: -66, r: 12, fill: C.skin, ...O3 }, g);
+  el("path", { d: "M17 -66 q2 -2 4 0 M24 -66 q2 -2 4 0", stroke: C.ink, "stroke-width": 2, fill: "none", "stroke-linecap": "round" }, g);
+  el("circle", { cx: 19, cy: -61, r: 2.6, fill: C.pink }, g);
+  const ring = el("ellipse", { cx: 22, cy: -82, rx: 12, ry: 3.5, fill: "none", stroke: C.gold, "stroke-width": 3.5 }, g);
+  const motes = [];
+  for (let k = 0; k < 7; k++) motes.push({ e: el("path", { d: sparkle(7 + (k % 3) * 3), fill: k % 2 ? C.gold : C.goldLight }, g), k, dx: (rnd() - 0.5) * 70 });
+  return (p) => {
+    motes.forEach(({ e, k, dx }) => {
+      const q = (p * 2 + k / 7) % 1;
+      tf(e, `translate(${f1(10 + dx + 12 * Math.sin(q * 8 + k))} ${f1(-70 - q * 120)}) scale(${(0.4 + 0.8 * Math.sin(q * Math.PI)).toFixed(2)})`);
+      e.setAttribute("opacity", Math.sin(q * Math.PI).toFixed(2));
+    });
+    const q = 0.5 + 0.5 * S(2, 0, p);
+    halo.setAttribute("r", f1(20 + 8 * q));
+    halo.setAttribute("opacity", (0.45 + 0.35 * q).toFixed(2));
+    tf(ring, `translate(0 ${f1(-2 * q)})`);
+  };
+}
+
+function church(parent, x, y, sc = 1) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${sc})` }, parent);
+  el("rect", { x: -60, y: -80, width: 120, height: 80, fill: C.cream, ...OUT }, g);
+  el("path", { d: "M-72 -76 L0 -126 L72 -76 Z", fill: C.teal2, ...OUT }, g);
+  el("path", { d: "M-60 -82 Q-40 -98 -24 -104 Q-10 -96 0 -118 Q10 -96 28 -102 Q46 -94 60 -82 L0 -124 Z", fill: C.snow, ...O3 }, g);
+  el("rect", { x: -20, y: -190, width: 40, height: 80, fill: C.cream, ...OUT }, g);
+  el("path", { d: "M-28 -188 L0 -238 L28 -188 Z", fill: C.teal2, ...OUT }, g);
+  el("path", { d: "M0 -240 V-276 M-12 -264 H12", stroke: C.gold, "stroke-width": 6, "stroke-linecap": "round" }, g);
+  el("path", { d: "M-12 -152 a12 12 0 0 1 24 0 v28 h-24 Z", fill: "#3a2a14", ...O3 }, g);
+  const cbell = el("g", {}, g);
+  el("path", { d: "M0 0 C-8 0 -8 12 -11 18 H11 C8 12 8 0 0 0 Z", fill: C.gold, ...OUT, "stroke-width": 2.5 }, cbell);
+  el("circle", { cx: 0, cy: 20, r: 3, fill: C.gold2 }, cbell);
+  const dings = el("path", { d: "M-30 -150 q-8 8 0 16 M-40 -154 q-12 12 0 24 M30 -150 q8 8 0 16 M40 -154 q12 12 0 24", stroke: C.goldLight, "stroke-width": 3.5, fill: "none", "stroke-linecap": "round" }, g);
+  el("path", { d: "M-12 0 v-28 a12 12 0 0 1 24 0 v28", fill: C.brown, ...O3 }, g);
+  const w2 = el("rect", { x: -46, y: -60, width: 18, height: 24, rx: 8, fill: C.gold, ...O3 }, g);
+  const w3 = el("rect", { x: 28, y: -60, width: 18, height: 24, rx: 8, fill: C.gold, ...O3 }, g);
+  return (p) => {
+    [w2, w3].forEach((w, i) => w.setAttribute("fill", S(2, i * 0.33, p) > 0.6 ? "#fff0b0" : C.gold));
+    const sw = Math.sin(TAU * 4 * p);
+    tf(cbell, `translate(0 -150) rotate(${f1(28 * sw)})`);
+    dings.setAttribute("opacity", Math.abs(sw) > 0.85 ? 1 : 0);
+  };
+}
+
+function rumahBolon(parent, x, y, sc, color, sil = C.sil) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${sc})` }, parent);
+  const st = color ? { ...OUT } : { stroke: "none" };
+  [-66, -33, 0, 33, 66].forEach((sx) => el("rect", { x: sx - 6, y: -44, width: 12, height: 44, fill: color ? C.brown2 : sil, ...st, "stroke-width": 3 }, g));
+  el("path", { d: "M-74 -40 L74 -40 L88 -104 L-88 -104 Z", fill: color ? C.brown : sil, ...st }, g);
+  if (color) {
+    el("rect", { x: -80, y: -96, width: 160, height: 34, fill: "#1d0a0c", ...O3 }, g);
+    let zz = "M-76 -70";
+    for (let k = 0; k < 16; k++) zz += ` L${-76 + (k + 0.5) * 9.5} ${k % 2 ? -70 : -88}`;
+    el("path", { d: zz, fill: "none", stroke: C.berry, "stroke-width": 4, "stroke-linejoin": "round" }, g);
+    el("path", { d: "M-76 -79 H76", stroke: C.snow, "stroke-width": 2.5, "stroke-dasharray": "6 5" }, g);
+  }
+  el("path", { d: "M-140 -214 Q0 -118 140 -214 L96 -100 L-96 -100 Z", fill: color ? "#3f1c12" : sil, ...st }, g);
+  if (color) {
+    el("path", { d: "M-140 -214 Q0 -118 140 -214", stroke: C.snow, "stroke-width": 16, fill: "none", "stroke-linecap": "round" }, g);
+    el("path", { d: "M-140 -214 Q0 -118 140 -214", stroke: C.ink, "stroke-width": 3, fill: "none", transform: "translate(0 -8)" }, g);
+  } else {
+    el("path", { d: "M-140 -214 Q0 -118 140 -214", stroke: "#cfe0ea", "stroke-width": 8, fill: "none", "stroke-linecap": "round", opacity: 0.55 }, g);
+  }
+  [-40, 40].forEach((wx) => el("rect", { x: wx - 9, y: color ? -58 : -76, width: 18, height: 14, rx: 3, fill: C.gold, opacity: 0.9 }, g));
+  return g;
+}
+
+function camel(parent) {
+  const g = el("g", {}, parent), sil = "#0d1f27";
+  const legs = [-26, -14, 16, 28].map((lx) => ({ l: el("path", { d: "M0 0 L0 44", stroke: sil, "stroke-width": 7, "stroke-linecap": "round" }, g), lx }));
+  el("path", { d: "M-40 -40 C-42 -56 -30 -64 -18 -62 C-10 -86 14 -86 20 -62 C34 -62 42 -52 40 -40 Q0 -30 -40 -40 Z", fill: sil }, g);
+  el("path", { d: "M34 -54 C46 -64 50 -82 52 -94", stroke: sil, "stroke-width": 12, fill: "none", "stroke-linecap": "round" }, g);
+  el("ellipse", { cx: 60, cy: -96, rx: 13, ry: 7, fill: sil }, g);
+  el("path", { d: "M-40 -46 q-10 6 -8 18", stroke: sil, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+  el("path", { d: "M-14 -76 L-2 -120 L10 -76 Z", fill: sil }, g);
+  el("circle", { cx: -2, cy: -126, r: 8, fill: sil }, g);
+  el("path", { d: "M-10 -132 L-10 -142 L-5 -136 L-2 -144 L1 -136 L6 -142 L6 -132 Z", fill: C.gold }, g);
+  el("rect", { x: 8, y: -100, width: 10, height: 9, fill: C.gold }, g);
+  el("path", { d: "M-20 -72 Q0 -60 22 -70", stroke: C.gold2, "stroke-width": 5, fill: "none" }, g);
+  return { g, legs };
+}
+
+function tree(parent, x, y, sc = 1) {
+  const g = el("g", {}, parent);
+  el("rect", { x: -18, y: -50, width: 36, height: 52, rx: 5, fill: C.brown, ...OUT }, g);
+  const tier = (w, yt, yb) => {
+    let d = `M0 ${yt} Q${w * 0.2} ${(yt + yb) / 2} ${w / 2} ${yb}`;
+    for (let k = 0; k < 5; k++) { const x0 = w / 2 - (w * k) / 5, x1 = w / 2 - (w * (k + 1)) / 5; d += ` Q${(x0 + x1) / 2} ${yb + 16} ${x1} ${yb}`; }
+    return d + ` Q${-w * 0.2} ${(yt + yb) / 2} 0 ${yt} Z`;
+  };
+  el("path", { d: tier(260, -170, -44), fill: C.green, ...OUT }, g);
+  el("path", { d: tier(210, -240, -128), fill: C.green, ...OUT }, g);
+  el("path", { d: tier(150, -310, -206), fill: C.green, ...OUT }, g);
+  el("path", { d: "M-10 -300 q10 -8 20 0", stroke: C.snow, "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, g);
+  ["M-110 -82 Q0 -40 116 -96", "M-88 -158 Q0 -126 92 -170", "M-56 -230 Q0 -208 58 -238"].forEach((d) =>
+    el("path", { d, fill: "none", stroke: C.cream, "stroke-width": 5, "stroke-dasharray": "1 11", "stroke-linecap": "round" }, g));
+  const orn = [[-70, -70, C.gold], [40, -64, C.pink], [100, -60, C.blue], [-20, -100, C.mint], [-60, -150, C.pink], [30, -140, C.gold],
+    [70, -170, C.cream], [-30, -190, C.blue], [-30, -255, C.gold], [26, -228, C.pink], [-95, -60, C.cream], [0, -285, C.mint]];
+  const balls = orn.map(([ox, oy, c]) => el("circle", { cx: ox, cy: oy, r: 10, fill: c, ...O3 }, g));
+  const top = el("g", {}, g);
+  el("path", { d: star5(34, 16), fill: C.gold, ...OUT }, top);
+  el("circle", { cx: -6, cy: 0, r: 2.6, fill: C.ink }, top);
+  el("circle", { cx: 6, cy: 0, r: 2.6, fill: C.ink }, top);
+  el("path", { d: "M-4 6 q4 4 8 0", stroke: C.ink, "stroke-width": 2.4, fill: "none", "stroke-linecap": "round" }, top);
+  return (p) => {
+    tf(g, `translate(${x} ${y}) scale(${sc}) rotate(${(1.5 * S(1, 0.2, p)).toFixed(2)})`);
+    tf(top, `translate(0 -322) rotate(${f1(8 * S(2, 0, p))}) scale(${(1 + 0.06 * S(4, 0, p)).toFixed(3)})`);
+    const step = Math.floor(p * 12);
+    balls.forEach((b, i) => b.setAttribute("opacity", (i + step) % 4 === 0 ? 0.5 : 1));
+  };
+}
+
+function giftsPile(parent, x, y, sc = 1) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${sc})` }, parent);
+  const box = (bx, by, w, h, col, rib) => {
+    el("rect", { x: bx, y: by, width: w, height: h, rx: 4, fill: col, ...OUT }, g);
+    el("rect", { x: bx + w / 2 - 6, y: by, width: 12, height: h, fill: rib, ...O3 }, g);
+    el("rect", { x: bx - 5, y: by - 14, width: w + 10, height: 16, rx: 4, fill: col, ...OUT }, g);
+    el("rect", { x: bx + w / 2 - 6, y: by - 14, width: 12, height: 16, fill: rib, ...O3 }, g);
+    el("path", { d: `M${bx + w / 2} ${by - 14} C${bx + w / 2 - 18} ${by - 36} ${bx + w / 2 - 34} ${by - 18} ${bx + w / 2 - 16} ${by - 12} Z M${bx + w / 2} ${by - 14} C${bx + w / 2 + 18} ${by - 36} ${bx + w / 2 + 34} ${by - 18} ${bx + w / 2 + 16} ${by - 12} Z`, fill: rib, ...O3 }, g);
+  };
+  box(0, -70, 92, 70, C.teal, C.gold);
+  box(100, -54, 66, 54, C.gold, C.berry);
+  box(18, -126, 58, 42, C.pink, C.cream);
+  return g;
+}
+
+function lantern(parent, x, y, sc = 1) {
+  const lan = el("g", { transform: `translate(${x} ${y}) scale(${sc})` }, parent);
+  const glow = el("circle", { cx: 0, cy: -34, r: 44, fill: "#ffd77a", filter: "url(#glow)" }, lan);
+  el("path", { d: "M-12 -78 a12 12 0 0 1 24 0", stroke: C.ink, "stroke-width": 4, fill: "none" }, lan);
+  el("path", { d: "M-24 -66 L24 -66 L18 -76 L-18 -76 Z", fill: C.teal2, ...O3 }, lan);
+  el("rect", { x: -20, y: -66, width: 40, height: 56, rx: 6, fill: "#ffe7a0", ...OUT, "stroke-width": 3.5 }, lan);
+  el("path", { d: "M-20 -38 H20 M0 -66 V-10", stroke: C.teal2, "stroke-width": 3 }, lan);
+  const fl = el("path", { d: "M0 0 C5 -5 5 -12 0 -18 C-5 -12 -5 -5 0 0 Z", fill: C.gold2 }, lan);
+  el("rect", { x: -26, y: -12, width: 52, height: 12, rx: 4, fill: C.teal2, ...O3 }, lan);
+  return (p) => {
+    glow.setAttribute("opacity", (0.55 + 0.25 * S(11, 0, p) * S(7, 0.2, p)).toFixed(2));
+    tf(fl, `translate(0 -28) scale(1 ${(1 + 0.15 * S(19, 0, p)).toFixed(2)})`);
+  };
+}
+
+function candle(parent, x, y, h, w, sc = 1, ph = 0) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${sc})` }, parent);
+  const glow = el("circle", { cx: 0, cy: -h - 26, r: w * 0.9, fill: "#ffd77a", filter: "url(#glow)" }, g);
+  el("path", { d: `M${-w / 2} 0 V${-h} Q0 ${-h - 10} ${w / 2} ${-h} V0 Z`, fill: C.cream, ...OUT }, g);
+  el("path", { d: `M${-w / 2} ${-h} Q${-w / 4} ${-h + 22} ${-w / 8} ${-h + 4} Q0 ${-h + 30} ${w / 6} ${-h + 2} Q${w / 3} ${-h + 16} ${w / 2} ${-h}`, fill: C.snow, ...O3 }, g);
+  el("path", { d: `M${-w / 4} -14 V${-h + 30}`, stroke: C.snowShade, "stroke-width": 5, "stroke-linecap": "round" }, g);
+  el("path", { d: `M0 ${-h - 6} V${-h - 16}`, stroke: C.ink, "stroke-width": 3 }, g);
+  const fl = el("g", {}, g);
+  el("path", { d: "M0 0 C12 -10 12 -26 0 -42 C-12 -26 -12 -10 0 0 Z", fill: C.gold, ...O3 }, fl);
+  el("path", { d: "M0 -4 C5 -10 5 -18 0 -26 C-5 -18 -5 -10 0 -4 Z", fill: C.goldLight }, fl);
+  return (p) => {
+    const f = 1 + 0.12 * S(9, ph, p) + 0.06 * S(17, ph, p);
+    tf(fl, `translate(0 ${-h - 12}) scale(${(1 / f).toFixed(3)} ${f.toFixed(3)}) rotate(${f1(5 * S(5, ph, p))})`);
+    glow.setAttribute("opacity", (0.55 + 0.25 * S(7, ph, p)).toFixed(2));
+  };
+}
+
+function dog(parent, x, y) {
+  const root = el("g", { transform: `translate(${x} ${y})` }, parent);
+  const tail = el("g", {}, root);
+  el("path", { d: "M0 0 C10 -6 16 -20 12 -30", stroke: C.ink, "stroke-width": 12, fill: "none", "stroke-linecap": "round" }, tail);
+  el("path", { d: "M0 0 C10 -6 16 -20 12 -30", stroke: "#e8b27a", "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, tail);
+  el("path", { d: "M-24 0 C-30 -30 -14 -54 8 -52 C28 -50 34 -24 28 0 Z", fill: "#e8b27a", ...OUT }, root);
+  el("path", { d: "M-16 -4 C-18 -24 -10 -36 0 -36 C6 -28 4 -10 0 -4 Z", fill: C.snow }, root);
+  el("rect", { x: -18, y: -18, width: 10, height: 18, rx: 4, fill: "#e8b27a", ...O3 }, root);
+  el("rect", { x: -4, y: -18, width: 10, height: 18, rx: 4, fill: "#e8b27a", ...O3 }, root);
+  const head = el("g", {}, root);
+  el("ellipse", { cx: -22, cy: -6, rx: 9, ry: 17, fill: C.brown, ...O3 }, head);
+  el("ellipse", { cx: 22, cy: -6, rx: 9, ry: 17, fill: C.brown, ...O3 }, head);
+  el("circle", { cx: 0, cy: 0, r: 24, fill: "#e8b27a", ...OUT }, head);
+  el("ellipse", { cx: -2, cy: 10, rx: 13, ry: 9, fill: C.snow }, head);
+  el("circle", { cx: -9, cy: -4, r: 3.8, fill: C.ink }, head);
+  el("circle", { cx: 7, cy: -4, r: 3.8, fill: C.ink }, head);
+  el("ellipse", { cx: -2, cy: 5, rx: 5, ry: 3.6, fill: C.ink }, head);
+  const tongue = el("path", { d: "M-6 13 Q-2 24 3 13 Z", fill: C.pink, ...OUT, "stroke-width": 2 }, head);
+  el("ellipse", { cx: -16, cy: 6, rx: 4, ry: 3, fill: C.pink, opacity: 0.8 }, head);
+  el("path", { d: "M-22 -30 Q0 -22 22 -30", stroke: C.teal, "stroke-width": 7, fill: "none", "stroke-linecap": "round" }, root);
+  el("circle", { cx: 0, cy: -24, r: 5, fill: C.gold, ...OUT, "stroke-width": 2.5 }, root);
+  return (p) => {
+    tf(tail, `translate(24 -12) rotate(${f1(28 * S(6, 0, p))})`);
+    tf(head, `translate(-4 -62) rotate(${f1(12 * S(1, 0, p))})`);
+    tf(tongue, `translate(0 ${f1(2 * S(10, 0, p))})`);
+  };
+}
+
+/* ============== PROPS (ikon besar utk slide judul) ============== */
+const PROPS = {
+  bible(g) {
+    el("path", { d: "M-120 -10 L0 10 L120 -10 L120 30 L0 50 L-120 30 Z", fill: C.brown2, ...OUT }, g);
+    el("path", { d: "M-112 -70 Q-60 -92 0 -62 L0 30 Q-60 2 -112 22 Z", fill: C.cream, ...OUT }, g);
+    el("path", { d: "M112 -70 Q60 -92 0 -62 L0 30 Q60 2 112 22 Z", fill: C.cream, ...OUT }, g);
+    for (let k = 0; k < 5; k++) {
+      el("path", { d: `M-96 ${-56 + k * 15} Q-56 ${-72 + k * 15} -16 ${-50 + k * 15}`, stroke: C.snowShade, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+      el("path", { d: `M96 ${-56 + k * 15} Q56 ${-72 + k * 15} 16 ${-50 + k * 15}`, stroke: C.snowShade, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+    }
+    el("path", { d: "M10 -60 L10 60 L22 50 L34 64 L34 -50", fill: C.berry, ...O3 }, g);
+    el("path", { d: "M-48 -112 V-80 M-62 -100 H-34", stroke: C.gold, "stroke-width": 8, "stroke-linecap": "round" }, g);
+    [[-96, -110], [70, -118], [104, -84]].forEach(([x, y], k) => el("path", { d: sparkle(10 + k * 3), transform: `translate(${x} ${y})`, fill: C.gold }, g));
+  },
+  bell(g) {
+    el("path", { d: "M-8 -120 C-70 -116 -62 -40 -84 10 Q0 36 84 10 C62 -40 70 -116 8 -120 Z", fill: C.gold, ...OUT }, g);
+    el("path", { d: "M-76 0 Q0 22 76 0", fill: "none", stroke: C.gold2, "stroke-width": 6 }, g);
+    el("path", { d: "M-34 -80 q-10 20 -14 50", fill: "none", stroke: C.goldLight, "stroke-width": 8, "stroke-linecap": "round" }, g);
+    el("circle", { cx: 0, cy: 30, r: 16, fill: C.gold2, ...OUT }, g);
+    el("path", { d: "M0 -122 C-30 -160 -70 -132 -40 -114 Z M0 -122 C30 -160 70 -132 40 -114 Z", fill: C.green, ...OUT }, g);
+    el("circle", { cx: 0, cy: -122, r: 11, fill: C.berry, ...O3 }, g);
+    el("path", { d: "M-100 -60 q-14 14 0 28 M-116 -70 q-22 24 0 48 M100 -60 q14 14 0 28 M116 -70 q22 24 0 48", stroke: C.goldLight, "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, g);
+  },
+  masks(g) {
+    const m = (tx, rot, col, happy) => {
+      const k = el("g", { transform: `translate(${tx} 0) rotate(${rot})` }, g);
+      el("path", { d: "M-56 -70 Q0 -92 56 -70 Q64 10 0 62 Q-64 10 -56 -70 Z", fill: col, ...OUT }, k);
+      el("path", { d: happy ? "M-36 -30 q12 -14 24 0 M12 -30 q12 -14 24 0" : "M-36 -36 q12 14 24 0 M12 -36 q12 14 24 0", stroke: C.ink, "stroke-width": 7, fill: "none", "stroke-linecap": "round" }, k);
+      el("path", { d: happy ? "M-26 6 Q0 34 26 6 Q0 18 -26 6 Z" : "M-24 26 Q0 2 24 26 Q0 16 -24 26 Z", fill: C.ink, stroke: C.ink, "stroke-width": 4, "stroke-linejoin": "round" }, k);
+      el("circle", { cx: -36, cy: -6, r: 7, fill: C.pink, opacity: happy ? 0.9 : 0 }, k);
+      el("circle", { cx: 36, cy: -6, r: 7, fill: C.pink, opacity: happy ? 0.9 : 0 }, k);
+    };
+    m(-52, -14, C.ice, false);
+    m(52, 12, C.gold, true);
+    el("path", { d: "M-20 -96 C-10 -120 10 -120 20 -96", stroke: C.berry, "stroke-width": 8, fill: "none", "stroke-linecap": "round" }, g);
+  },
+  apple(g) {
+    el("path", { d: "M0 -70 C-40 -100 -100 -70 -90 -10 C-80 50 -40 80 0 64 C40 80 80 50 90 -10 C100 -70 40 -100 0 -70 Z", fill: C.berry, ...OUT }, g);
+    el("path", { d: "M60 -48 q16 16 14 40", stroke: "#ff8c95", "stroke-width": 8, fill: "none", "stroke-linecap": "round" }, g);
+    // gigitan
+    el("path", { d: "M84 -14 a16 16 0 0 1 4 30 a14 14 0 0 1 -6 22", fill: "none", stroke: C.ink, "stroke-width": 4 }, g);
+    el("path", { d: "M0 -70 C-4 -90 2 -104 12 -116", stroke: C.brown2, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, g);
+    el("path", { d: "M8 -96 C30 -122 64 -112 70 -92 C46 -82 22 -84 8 -96 Z", fill: C.green, ...OUT }, g);
+    // ular kecil lucu
+    el("path", { d: "M-130 60 C-110 20 -80 60 -60 30 C-44 6 -60 -20 -40 -30", stroke: C.ink, "stroke-width": 22, fill: "none", "stroke-linecap": "round" }, g);
+    el("path", { d: "M-130 60 C-110 20 -80 60 -60 30 C-44 6 -60 -20 -40 -30", stroke: C.mint, "stroke-width": 13, fill: "none", "stroke-linecap": "round" }, g);
+    el("circle", { cx: -40, cy: -32, r: 15, fill: C.mint, ...OUT }, g);
+    el("circle", { cx: -36, cy: -36, r: 3.5, fill: C.ink }, g);
+    el("path", { d: "M-26 -30 l12 2 m-12 -2 l12 -4", stroke: C.berry, "stroke-width": 3, "stroke-linecap": "round" }, g);
+  },
+  guitar(g) {
+    const gt = el("g", { transform: "rotate(-30)" }, g);
+    el("rect", { x: -18, y: -190, width: 36, height: 130, fill: C.brown2, ...OUT }, gt);
+    el("rect", { x: -26, y: -230, width: 52, height: 48, rx: 10, fill: C.brown2, ...OUT }, gt);
+    [-214, -198].forEach((yy) => { el("circle", { cx: -34, cy: yy, r: 6, fill: C.gold, ...O3 }, gt); el("circle", { cx: 34, cy: yy, r: 6, fill: C.gold, ...O3 }, gt); });
+    el("path", { d: "M0 -80 C-60 -84 -76 -30 -50 0 C-80 30 -66 96 0 96 C66 96 80 30 50 0 C76 -30 60 -84 0 -80 Z", fill: "#e39a3f", ...OUT }, gt);
+    el("circle", { cx: 0, cy: -10, r: 22, fill: C.ink }, gt);
+    el("rect", { x: -26, y: 44, width: 52, height: 12, rx: 3, fill: C.brown2, ...O3 }, gt);
+    el("path", { d: "M-6 -226 V50 M6 -226 V50", stroke: C.cream, "stroke-width": 2 }, gt);
+    holly(g, 60, 40, 1.3);
+  },
+  dove(g) {
+    el("path", { d: "M-100 10 C-60 -30 0 -20 30 0 C60 -10 80 -30 100 -24 C90 -10 80 0 70 10 C50 50 -20 60 -60 40 C-80 30 -96 24 -100 10 Z", fill: C.snow, ...OUT }, g);
+    el("path", { d: "M-10 0 C-30 -60 10 -110 40 -120 C40 -80 30 -40 10 -6 Z", fill: C.snow, ...OUT }, g);
+    el("path", { d: "M4 -40 q12 -20 24 -30 M0 -20 q14 -14 26 -20", stroke: C.snowShade, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+    el("circle", { cx: 78, cy: -14, r: 4.5, fill: C.ink }, g);
+    el("path", { d: "M100 -24 l18 4 -16 8 Z", fill: C.gold, ...O3 }, g);
+    el("path", { d: "M110 -10 C130 0 120 24 100 24", stroke: C.green, "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, g);
+    [[118, 6], [106, 22]].forEach(([x, y]) => el("path", { d: "M0 0 C6 -8 16 -8 20 0 C14 6 6 6 0 0 Z", transform: `translate(${x} ${y})`, fill: C.mint, ...OUT, "stroke-width": 2.5 }, g));
+    el("circle", { cx: 66, cy: -4, r: 5, fill: C.pink, opacity: 0.8 }, g);
+  },
+  mic(g) {
+    el("path", { d: "M-60 150 H60", stroke: C.ink, "stroke-width": 16, "stroke-linecap": "round" }, g);
+    el("path", { d: "M-60 150 H60", stroke: C.teal2, "stroke-width": 8, "stroke-linecap": "round" }, g);
+    el("path", { d: "M0 150 V40", stroke: C.ink, "stroke-width": 16, "stroke-linecap": "round" }, g);
+    el("path", { d: "M0 150 V40", stroke: "#8aa0b0", "stroke-width": 8, "stroke-linecap": "round" }, g);
+    el("path", { d: "M-46 -20 Q-46 40 0 40 Q46 40 46 -20", stroke: C.ink, "stroke-width": 14, fill: "none", "stroke-linecap": "round" }, g);
+    el("path", { d: "M-46 -20 Q-46 40 0 40 Q46 40 46 -20", stroke: "#8aa0b0", "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, g);
+    el("rect", { x: -32, y: -120, width: 64, height: 140, rx: 32, fill: C.navy, ...OUT }, g);
+    el("path", { d: "M-32 -60 H32 M-32 -40 H32", stroke: C.gold, "stroke-width": 6 }, g);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) el("circle", { cx: -14 + c * 14, cy: -100 + r * 14, r: 3.5, fill: "#5b7394" }, g);
+    el("path", { d: "M-20 -2 q8 8 16 0", stroke: C.cream, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+    el("circle", { cx: -24, cy: -14, r: 4, fill: C.ink }, g);
+    [[70, -110, 0], [96, -60, 1], [-84, -90, 1]].forEach(([x, y, d]) => { const n = note(g, C.gold, !!d); tf(n, `translate(${x} ${y})`); });
+  },
+  lectern(g) {
+    el("path", { d: "M-80 -40 L80 -40 L60 140 L-60 140 Z", fill: C.brown, ...OUT }, g);
+    el("path", { d: "M-100 -70 L100 -70 L90 -36 L-90 -36 Z", fill: C.brown2, ...OUT }, g);
+    el("path", { d: "M-36 20 H36 M-30 60 H30", stroke: C.brown2, "stroke-width": 5, "stroke-linecap": "round" }, g);
+    el("circle", { cx: 0, cy: 40, r: 22, fill: C.gold, ...OUT }, g);
+    el("path", { d: "M0 26 V54 M-10 36 H10", stroke: C.ink, "stroke-width": 4, "stroke-linecap": "round" }, g);
+    el("path", { d: "M60 -70 C60 -110 40 -130 20 -150", stroke: C.ink, "stroke-width": 7, fill: "none", "stroke-linecap": "round" }, g);
+    el("rect", { x: 0, y: -186, width: 34, height: 52, rx: 17, transform: "rotate(-30 17 -160)", fill: C.navy, ...OUT }, g);
+    holly(g, -84, -70, 1.1);
+  },
+  tv(g) {
+    el("path", { d: "M-40 -130 L0 -96 L40 -140", stroke: C.ink, "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, g);
+    el("circle", { cx: -40, cy: -130, r: 8, fill: C.gold, ...O3 }, g);
+    el("circle", { cx: 40, cy: -140, r: 8, fill: C.gold, ...O3 }, g);
+    el("rect", { x: -150, y: -100, width: 300, height: 200, rx: 34, fill: C.teal, ...OUT }, g);
+    el("rect", { x: -124, y: -76, width: 196, height: 152, rx: 22, fill: C.navy2, ...OUT }, g);
+    el("path", { d: "M-46 -30 L20 0 L-46 30 Z", fill: C.gold, ...OUT }, g);
+    el("path", { d: "M-108 -60 q20 -8 40 -6", stroke: "#fff", "stroke-width": 5, fill: "none", "stroke-linecap": "round", opacity: 0.6 }, g);
+    el("circle", { cx: 112, cy: -40, r: 13, fill: C.gold, ...O3 }, g);
+    el("circle", { cx: 112, cy: 0, r: 13, fill: C.mint, ...O3 }, g);
+    el("path", { d: "M100 40 H124 M100 54 H124", stroke: C.ink, "stroke-width": 4, "stroke-linecap": "round" }, g);
+    el("path", { d: "M-110 100 l-14 30 M110 100 l14 30", stroke: C.ink, "stroke-width": 10, "stroke-linecap": "round" }, g);
+  },
+  trophy(g) {
+    el("path", { d: "M-80 -110 C-140 -110 -130 -20 -60 -20 M80 -110 C140 -110 130 -20 60 -20", stroke: C.ink, "stroke-width": 18, fill: "none", "stroke-linecap": "round" }, g);
+    el("path", { d: "M-80 -110 C-140 -110 -130 -20 -60 -20 M80 -110 C140 -110 130 -20 60 -20", stroke: C.gold2, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, g);
+    el("path", { d: "M-90 -130 H90 C90 -20 50 20 0 24 C-50 20 -90 -20 -90 -130 Z", fill: C.gold, ...OUT }, g);
+    el("path", { d: "M-20 24 H20 L26 80 H-26 Z", fill: C.gold2, ...OUT }, g);
+    el("rect", { x: -70, y: 80, width: 140, height: 40, rx: 8, fill: C.brown2, ...OUT }, g);
+    el("rect", { x: -34, y: 90, width: 68, height: 20, rx: 4, fill: C.gold, ...O3 }, g);
+    el("path", { d: star5(34, 16), transform: "translate(0 -66)", fill: C.goldLight, ...O3 }, g);
+    el("path", { d: "M-56 -110 q-6 40 10 80", stroke: C.goldLight, "stroke-width": 8, fill: "none", "stroke-linecap": "round" }, g);
+  },
+  wallet(g) {
+    el("rect", { x: -120, y: -70, width: 240, height: 150, rx: 26, fill: C.teal, ...OUT }, g);
+    el("path", { d: "M-120 -30 H120", stroke: C.teal2, "stroke-width": 6 }, g);
+    el("path", { d: "M40 -6 H130 V46 H40 Q20 46 20 20 Q20 -6 40 -6 Z", fill: C.teal2, ...OUT }, g);
+    el("circle", { cx: 50, cy: 20, r: 10, fill: C.gold, ...O3 }, g);
+    el("path", { d: "M-80 -10 q10 -10 20 0 M-40 -10 q10 -10 20 0", stroke: C.ink, "stroke-width": 5, fill: "none", "stroke-linecap": "round" }, g);
+    el("path", { d: "M-70 30 q20 -14 40 0", stroke: C.ink, "stroke-width": 5, fill: "none", "stroke-linecap": "round" }, g);
+    el("path", { d: "M-20 -2 C-30 16 -10 22 -18 34", stroke: C.blue, "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, g);
+    // ngengat lucu (dompet tipis)
+    const mo = el("g", { transform: "translate(60 -120)" }, g);
+    el("ellipse", { cx: -16, cy: 0, rx: 18, ry: 12, fill: C.ice, ...O3 }, mo);
+    el("ellipse", { cx: 16, cy: 0, rx: 18, ry: 12, fill: C.ice, ...O3 }, mo);
+    el("ellipse", { cx: 0, cy: 2, rx: 6, ry: 14, fill: C.snowShade, ...O3 }, mo);
+    el("path", { d: "M-4 -12 l-6 -10 M4 -12 l6 -10", stroke: C.ink, "stroke-width": 3, "stroke-linecap": "round" }, mo);
+    el("path", { d: "M-60 -100 q20 -14 30 0 q20 14 40 -6", stroke: C.snowShade, "stroke-width": 3, fill: "none", "stroke-dasharray": "4 7", "stroke-linecap": "round" }, g);
+  },
+  phone(g) {
+    el("rect", { x: -80, y: -150, width: 160, height: 290, rx: 30, fill: C.navy2, ...OUT }, g);
+    el("rect", { x: -64, y: -120, width: 128, height: 226, rx: 12, fill: C.ice, ...O3 }, g);
+    el("rect", { x: -20, y: -140, width: 40, height: 8, rx: 4, fill: "#3b4d66" }, g);
+    [[-50, -100, 80, C.snow], [-20, -54, 74, C.mint], [-50, -8, 90, C.snow], [-14, 38, 68, C.mint]].forEach(([x, y, w, c]) => el("rect", { x, y, width: w, height: 32, rx: 12, fill: c, ...O3 }, g));
+    el("circle", { cx: 78, cy: -140, r: 36, fill: C.berry, ...OUT }, g);
+    el("text", { x: 78, y: -127, "text-anchor": "middle", "font-family": "Playpen Sans", "font-weight": 700, "font-size": 36, fill: "#fff" }, g).textContent = "99+";
+  },
+  camera(g) {
+    el("rect", { x: -140, y: -70, width: 280, height: 180, rx: 30, fill: C.teal, ...OUT }, g);
+    el("path", { d: "M-60 -70 L-40 -110 H40 L60 -70 Z", fill: C.teal2, ...OUT }, g);
+    el("circle", { cx: 0, cy: 20, r: 70, fill: C.navy2, ...OUT }, g);
+    el("circle", { cx: 0, cy: 20, r: 46, fill: "#3b5a80", ...O3 }, g);
+    el("circle", { cx: -14, cy: 4, r: 12, fill: "#fff", opacity: 0.8 }, g);
+    el("rect", { x: 90, y: -50, width: 32, height: 20, rx: 5, fill: C.gold, ...O3 }, g);
+    el("rect", { x: -120, y: -48, width: 40, height: 14, rx: 5, fill: C.cream, ...O3 }, g);
+    [[-170, -110, 22], [170, -120, 18], [190, 40, 14]].forEach(([x, y, r]) => el("path", { d: sparkle(r), transform: `translate(${x} ${y})`, fill: C.gold }, g));
+  },
+  cash(g) {
+    for (let k = 2; k >= 0; k--) {
+      const b = el("g", { transform: `translate(${k * 14 - 20} ${-k * 26}) rotate(${-6 + k * 6})` }, g);
+      el("rect", { x: -120, y: -56, width: 240, height: 112, rx: 12, fill: k ? "#7fc9a0" : C.mint, ...OUT }, b);
+      el("rect", { x: -100, y: -38, width: 200, height: 76, rx: 30, fill: "none", stroke: C.green2, "stroke-width": 4 }, b);
+      el("circle", { cx: 0, cy: 0, r: 26, fill: C.green, ...O3 }, b);
+      el("text", { x: 0, y: 11, "text-anchor": "middle", "font-family": "Caprasimo", "font-size": 32, fill: C.cream }, b).textContent = "Rp";
+    }
+    [[110, 70], [150, 40], [130, 90]].forEach(([x, y]) => { el("circle", { cx: x, cy: y, r: 24, fill: C.gold, ...OUT }, g); el("circle", { cx: x, cy: y, r: 14, fill: "none", stroke: C.gold2, "stroke-width": 4 }, g); });
+  },
+  quiz(g) {
+    const cols = [C.berry, C.blue, C.gold, C.green];
+    const shapes = ["M0 -26 L26 20 L-26 20 Z", "M0 -26 L26 0 L0 26 L-26 0 Z", "M-22 -22 H22 V22 H-22 Z", null];
+    [[-80, -60], [80, -60], [-80, 60], [80, 60]].forEach(([x, y], k) => {
+      el("rect", { x: x - 70, y: y - 50, width: 140, height: 100, rx: 20, fill: cols[k], ...OUT }, g);
+      if (shapes[k]) el("path", { d: shapes[k], transform: `translate(${x} ${y})`, fill: "#fff", ...O3 }, g);
+      else el("circle", { cx: x, cy: y, r: 24, fill: "#fff", ...O3 }, g);
+    });
+    el("circle", { cx: 0, cy: -150, r: 50, fill: C.cream, ...OUT }, g);
+    el("text", { x: 0, y: -126, "text-anchor": "middle", "font-family": "Caprasimo", "font-size": 72, fill: C.navy }, g).textContent = "?";
+  },
+  gift(g) {
+    el("rect", { x: -110, y: -60, width: 220, height: 160, rx: 10, fill: C.teal, ...OUT }, g);
+    el("rect", { x: -20, y: -60, width: 40, height: 160, fill: C.gold, ...O3 }, g);
+    el("rect", { x: -126, y: -100, width: 252, height: 46, rx: 10, fill: C.teal, ...OUT }, g);
+    el("rect", { x: -20, y: -100, width: 40, height: 46, fill: C.gold, ...O3 }, g);
+    el("path", { d: "M0 -100 C-40 -170 -110 -130 -40 -96 Z M0 -100 C40 -170 110 -130 40 -96 Z", fill: C.gold, ...OUT }, g);
+    el("circle", { cx: 0, cy: -100, r: 14, fill: C.gold2, ...O3 }, g);
+    [[-70, 0], [60, 40], [-60, 60], [70, -20]].forEach(([x, y]) => el("path", { d: star5(10, 5), transform: `translate(${x} ${y})`, fill: C.cream }, g));
+  },
+  envelope(g) {
+    el("rect", { x: -140, y: -90, width: 280, height: 180, rx: 14, fill: C.cream, ...OUT }, g);
+    el("path", { d: "M-140 -80 L0 20 L140 -80", stroke: C.ink, "stroke-width": 4, fill: "none", "stroke-linejoin": "round" }, g);
+    el("path", { d: "M-140 90 L-40 -6 M140 90 L40 -6", stroke: C.snowShade, "stroke-width": 4 }, g);
+    el("path", { d: "M0 48 C-20 30 -40 14 -24 0 C-14 -8 -4 -2 0 8 C4 -2 14 -8 24 0 C40 14 20 30 0 48 Z", fill: C.berry, ...O3 }, g);
+    el("path", { d: "M70 -150 C150 -150 160 -60 120 -40", stroke: C.gold, "stroke-width": 5, "stroke-dasharray": "6 10", fill: "none", "stroke-linecap": "round" }, g);
+    // topi santa kecil
+    el("path", { d: "M60 -110 C70 -170 130 -180 150 -140 L136 -130 C126 -144 110 -146 114 -110 Z", fill: C.berry, ...OUT }, g);
+    el("rect", { x: 52, y: -118, width: 72, height: 20, rx: 10, fill: C.snow, ...O3 }, g);
+    el("circle", { cx: 150, cy: -136, r: 12, fill: C.snow, ...O3 }, g);
+  },
+  bowl(g) {
+    // nasi & doa makan
+    el("path", { d: "M-130 0 H130 C130 80 70 120 0 120 C-70 120 -130 80 -130 0 Z", fill: C.teal, ...OUT }, g);
+    el("path", { d: "M-110 40 Q0 70 110 40", stroke: C.teal2, "stroke-width": 6, fill: "none" }, g);
+    el("path", { d: "M-120 2 C-110 -60 -40 -80 0 -76 C40 -80 110 -60 120 2 Z", fill: C.snow, ...OUT }, g);
+    [[-60, -30], [-20, -50], [30, -40], [70, -20], [0, -20], [-90, -10]].forEach(([x, y]) => el("path", { d: `M${x} ${y} q6 -4 12 0`, stroke: C.snowShade, "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, g));
+    el("path", { d: "M-40 -100 q-12 -20 0 -40 q12 -20 0 -40 M0 -110 q-12 -20 0 -40 q12 -20 0 -40 M40 -100 q-12 -20 0 -40 q12 -20 0 -40", stroke: C.ice, "stroke-width": 6, fill: "none", "stroke-linecap": "round", opacity: 0.8 }, g);
+    el("path", { d: "M-80 20 q8 -6 16 0 M60 22 q8 -6 16 0", stroke: C.ink, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+    el("path", { d: "M-14 40 q14 10 28 0", stroke: C.ink, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+  },
+  santahat(g) {
+    el("path", { d: "M-110 60 C-100 -60 0 -140 120 -100 L100 -70 C40 -90 20 -40 90 60 Z", fill: C.berry, ...OUT }, g);
+    el("path", { d: "M-60 0 q30 -60 90 -80", stroke: "#f07a82", "stroke-width": 8, fill: "none", "stroke-linecap": "round" }, g);
+    el("rect", { x: -130, y: 40, width: 250, height: 54, rx: 27, fill: C.snow, ...OUT }, g);
+    el("circle", { cx: 122, cy: -92, r: 30, fill: C.snow, ...OUT }, g);
+    [[-90, 60], [-30, 70], [40, 62], [90, 70]].forEach(([x, y]) => el("path", { d: `M${x} ${y} q8 -6 16 0`, stroke: C.snowShade, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g));
+  },
+  stage(g) {
+    // panggung dengan tirai
+    el("path", { d: "M-170 -150 H170 V120 H-170 Z", fill: C.navy2, ...OUT }, g);
+    el("path", { d: "M-170 -150 C-150 -40 -120 40 -60 120 H-170 Z", fill: C.berry, ...OUT }, g);
+    el("path", { d: "M170 -150 C150 -40 120 40 60 120 H170 Z", fill: C.berry, ...OUT }, g);
+    el("path", { d: "M-180 -160 H180 V-120 Q150 -100 120 -120 Q90 -100 60 -120 Q30 -100 0 -120 Q-30 -100 -60 -120 Q-90 -100 -120 -120 Q-150 -100 -180 -120 Z", fill: C.gold, ...OUT }, g);
+    el("path", { d: "M-200 120 H200 V150 H-200 Z", fill: C.brown2, ...OUT }, g);
+    el("path", { d: star5(52, 24), transform: "translate(0 10)", fill: C.gold, ...OUT }, g);
+    el("circle", { cx: -12, cy: 10, r: 5, fill: C.ink }, g);
+    el("circle", { cx: 12, cy: 10, r: 5, fill: C.ink }, g);
+    el("path", { d: "M-10 24 q10 10 20 0", stroke: C.ink, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+    el("circle", { cx: -24, cy: 22, r: 6, fill: C.pink }, g);
+    el("circle", { cx: 24, cy: 22, r: 6, fill: C.pink }, g);
+  },
+  drum(g) {
+    el("path", { d: "M-110 -40 V60 C-110 100 110 100 110 60 V-40", fill: C.teal, ...OUT }, g);
+    for (let k = 0; k < 6; k++) el("path", { d: `M${-110 + k * 44} ${-30 + (k % 2) * 0} L${-88 + k * 44} ${80}`, stroke: C.gold, "stroke-width": 5 }, g);
+    el("ellipse", { cx: 0, cy: -40, rx: 110, ry: 34, fill: C.cream, ...OUT }, g);
+    el("path", { d: "M-60 -150 L-10 -50 M70 -160 L14 -48", stroke: C.ink, "stroke-width": 14, "stroke-linecap": "round" }, g);
+    el("path", { d: "M-60 -150 L-10 -50 M70 -160 L14 -48", stroke: C.brown, "stroke-width": 7, "stroke-linecap": "round" }, g);
+    el("circle", { cx: -60, cy: -150, r: 12, fill: C.cream, ...O3 }, g);
+    el("circle", { cx: 70, cy: -160, r: 12, fill: C.cream, ...O3 }, g);
+  },
+  candles3(g) { /* dibuat lewat GIF */ },
+};
+
+/* ============== HURUF (judul) ============== */
+function glyphTop(ch, size) {
+  const W = Math.ceil(size * 1.6), H = Math.ceil(size * 1.6);
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const cx = cv.getContext("2d");
+  cx.font = `${size}px "Caprasimo"`; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillStyle = "#000";
+  const base = Math.round(H * 0.8);
+  cx.fillText(ch, W / 2, base);
+  const d = cx.getImageData(0, 0, W, H).data;
+  let top = -1;
+  for (let y = 0; y < H && top < 0; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 100) { top = y; break; }
+  if (top < 0) return null;
+  let minX = W, maxX = 0;
+  const band = Math.round(size * 0.05);
+  for (let y = top; y < top + band; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 100) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); }
+  return { top: top - base, cx: (minX + maxX) / 2 - W / 2, w: maxX - minX };
+}
+function snowCap(lg, ch, size) {
+  const gt = glyphTop(ch, size);
+  if (!gt) return;
+  const k = size / 270;
+  const w = Math.max(48 * k, Math.min(gt.w + 26 * k, 110 * k)), cx = gt.cx, y = gt.top + 2 * k;
+  el("path", {
+    d: `M${cx - w / 2} ${y + 4 * k} C${cx - w / 2} ${y - 18 * k} ${cx + w / 2} ${y - 18 * k} ${cx + w / 2} ${y + 4 * k} Q${cx + w * 0.36} ${y + 11 * k} ${cx + w * 0.26} ${y + 6 * k} Q${cx + w * 0.2} ${y + 26 * k} ${cx + w * 0.1} ${y + 8 * k} Q${cx - w * 0.08} ${y + 13 * k} ${cx - w * 0.18} ${y + 6 * k} Q${cx - w * 0.26} ${y + 18 * k} ${cx - w * 0.34} ${y + 7 * k} Q${cx - w * 0.44} ${y + 10 * k} ${cx - w / 2} ${y + 4 * k} Z`,
+    fill: C.snow, ...OUT, "stroke-width": Math.max(2.5, 4 * k),
+  }, lg);
+}
+// judul tulisan tangan: tiap huruf sedikit miring/naik-turun, salju di beberapa huruf
+function lettering(parent, lines, o = {}) {
+  const size = o.size || 150, lh = o.lineH || size * 1.08;
+  const fill = o.fill || C.cream, shadow = o.shadow || C.gold2;
+  const g = el("g", {}, parent);
+  let sd = o.seed || 7;
+  const r = () => ((sd = (sd * 1103515245 + 12345) >>> 0) / 4294967296);
+  lines.forEach((line, li) => {
+    const sz = Array.isArray(o.sizes) ? o.sizes[li] : size;
+    const y = li * lh;
+    const t = el("text", { x: 0, y, "text-anchor": "middle", "font-family": "Caprasimo", "font-size": sz }, g);
+    t.textContent = line;
+    const n = line.length, pos = [];
+    for (let i = 0; i < n; i++) pos.push(t.getStartPositionOfChar(i).x);
+    const endX = n ? t.getEndPositionOfChar(n - 1).x : 0;
+    t.remove();
+    let capCount = 0;
+    for (let i = 0; i < n; i++) {
+      const ch = line[i];
+      if (ch === " ") continue;
+      const w = (i < n - 1 ? pos[i + 1] : endX) - pos[i];
+      const rot = (r() - 0.5) * 7, dy = (r() - 0.5) * sz * 0.05;
+      const lg = el("g", { transform: `translate(${f1(pos[i] + w / 2)} ${f1(y + dy)}) rotate(${rot.toFixed(1)})` }, g);
+      const attrs = { x: 0, y: 0, "font-family": "Caprasimo", "font-size": sz, "text-anchor": "middle" };
+      el("text", { ...attrs, x: sz * 0.035, y: sz * 0.045, fill: shadow }, lg).textContent = ch;
+      el("text", { ...attrs, fill, stroke: C.ink, "stroke-width": Math.max(4, sz * 0.034), "paint-order": "stroke", "stroke-linejoin": "round" }, lg).textContent = ch;
+      const capIt = o.caps !== false && /[A-Za-z0-9]/.test(ch) && (o.capAll || (i + li) % 2 === 0);
+      if (capIt) { snowCap(lg, ch, sz); capCount++; }
+    }
+  });
+  return g;
+}
+
+/* ============== EKSPOR ============== */
+const stage = $("stage"), root = $("root");
+let current = null;
+function clear() { root.innerHTML = ""; current = null; }
+function setView(x, y, w, h, scale = 1) {
+  stage.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+  stage.setAttribute("width", Math.round(w * scale));
+  stage.setAttribute("height", Math.round(h * scale));
+}
+function boil(g, f) { g.setAttribute("filter", `url(#${f})`); }
+
+const ASSETS = {};
+function A(name, view, build, opt = {}) { ASSETS[name] = { view, build, ...opt }; }
+
+// ---- GIF karakter (loop 4 detik) ----
+A("carolers", [-230, -265, 470, 280], (g) => {
+  const fs = [
+    kid(g, -125, 0, { coat: C.teal, hat: "beanie", hatColor: C.gold, item: "book", bookColor: C.berry, ph: 0, scarf: C.gold }),
+    kid(g, 0, 0, { coat: C.gold, hat: "braids", hair: C.hair, item: "candle", ph: 0.2, ulos: true, skin: "#e9b48c" }),
+    kid(g, 125, 0, { coat: C.mint, hat: "earmuff", hatColor: C.berry, hair: "#2a1a12", item: "guitar", ph: 0.45, scarf: C.teal }),
+  ];
+  const notes = [0, 1, 2, 3].map((k) => note(g, k % 2 ? C.gold : C.cream, k === 2));
+  return (p) => {
+    fs.forEach((f) => f(p));
+    notes.forEach((n, k) => {
+      const q = (p + k / 4) % 1;
+      tf(n, `translate(${f1(-150 + k * 95 + 18 * Math.sin(TAU * q * 2 + k))} ${f1(-170 - q * 80)}) rotate(${f1(12 * Math.sin(TAU * q))}) scale(${(0.6 + 0.4 * Math.sin(q * Math.PI)).toFixed(2)})`);
+      n.setAttribute("opacity", Math.sin(q * Math.PI).toFixed(2));
+    });
+  };
+}, { gif: true, scale: 1 });
+A("kidsWave", [-180, -200, 360, 215], (g) => {
+  const fs = [
+    kid(g, -70, 0, { coat: C.berry, hat: "santa", item: "wave", ph: 0.1, scarf: C.gold }),
+    kid(g, 70, 0, { coat: C.teal, hat: "beanie", hatColor: C.mint, item: "gift", giftColor: C.gold, ph: 0.6, ulos: true, skin: "#e2a982" }),
+  ];
+  return (p) => fs.forEach((f) => f(p));
+}, { gif: true });
+A("shepherd", [-80, -200, 170, 215], (g) => kid(g, 0, 0, { robe: true, hat: "cloth", item: "staff", ph: 0.3, sing: false, lookUp: true }), { gif: true });
+A("snowman", [-95, -245, 190, 255], (g) => snowman(g, 0, 0), { gif: true });
+A("sheep", [-62, -112, 140, 118], (g) => sheep(g, 0, 0, 1, false, 0), { gif: true });
+A("angelTrumpet", [-100, -105, 250, 190], (g) => angel(g, 0, 0, 1, "trumpet", 0), { gif: true });
+A("angelStar", [-100, -100, 200, 185], (g) => angel(g, 0, 0, 1, "star", 0.3), { gif: true });
+A("star", [-92, -92, 184, 206], (g) => bethlehemStar(g, 0, 0), { gif: true });
+A("stable", [-175, -255, 350, 262], (g) => stable(g, 0, 0), { gif: true });
+A("church", [-80, -285, 160, 292], (g) => church(g, 0, 0), { gif: true });
+A("lantern", [-50, -100, 100, 106], (g) => lantern(g, 0, 0), { gif: true });
+A("candles", [-110, -230, 220, 236], (g) => {
+  const fs = [candle(g, -52, 0, 110, 56, 1, 0), candle(g, 52, 0, 80, 50, 1, 0.4), candle(g, 0, 0, 150, 62, 1, 0.2)];
+  holly(g, -70, -4, 1); holly(g, 74, -2, 0.9);
+  return (p) => fs.forEach((f) => f(p));
+}, { gif: true });
+A("tree", [-140, -365, 280, 372], (g) => tree(g, 0, 0), { gif: true });
+A("dog", [-45, -95, 100, 100], (g) => dog(g, 0, 0), { gif: true });
+A("caravan", [-60, -150, 420, 200], (g) => {
+  const cars = [0, 150, 300].map((off) => ({ ...camel(g), off }));
+  return (p) => cars.forEach(({ g: cg, legs, off }, i) => {
+    const step = TAU * 8 * p + i;
+    tf(cg, `translate(${off} ${f1(-2 * Math.abs(Math.sin(step)))})`);
+    legs.forEach(({ l, lx }, k) => tf(l, `translate(${lx} -42) rotate(${f1(16 * Math.sin(step + (k % 2 ? Math.PI : 0)))})`));
+  });
+}, { gif: true });
+
+// untaian lampu di atas (selebar slide)
+A("garland", [0, -10, 1920, 250], (g) => {
+  const ANCH = [-40, 640, 1280, 1960], TOPY = 18, SAG = 70;
+  const cordY = (x) => { for (let i = 0; i < 3; i++) if (x >= ANCH[i] && x <= ANCH[i + 1]) return TOPY + SAG * Math.sin(Math.PI * (x - ANCH[i]) / (ANCH[i + 1] - ANCH[i])); return TOPY; };
+  const slope = (x) => (cordY(x + 1) - cordY(x - 1)) / 2;
+  let d = ""; for (let x = ANCH[0]; x <= ANCH[3]; x += 8) d += (d ? "L" : "M") + x + " " + f1(cordY(x));
+  // daun pinus di sepanjang tali
+  for (let x = ANCH[0]; x <= ANCH[3]; x += 16) {
+    const y = cordY(x);
+    [-1, 1].forEach((s) => {
+      const dd = `M${x} ${f1(y)} l${s * 14} ${f1(-10 + (x % 32 ? 22 : 10))}`;
+      el("path", { d: dd, stroke: C.ink, "stroke-width": 8, "stroke-linecap": "round" }, g);
+      el("path", { d: dd, stroke: (x / 16) % 3 ? C.green : C.green2, "stroke-width": 4, "stroke-linecap": "round" }, g);
+    });
+  }
+  el("path", { d, fill: "none", stroke: C.green2, "stroke-width": 6, "stroke-linecap": "round" }, g);
+  const cols = [C.gold, C.mint, C.pink, C.blue, C.cream];
+  const bulbs = [];
+  let i = 0;
+  for (let s = 0; s < 3; s++) for (let k = 1; k < 9; k++) {
+    const x = ANCH[s] + ((ANCH[s + 1] - ANCH[s]) * k) / 9;
+    const col = cols[i % cols.length];
+    const b = el("g", { transform: `translate(${f1(x)} ${f1(cordY(x))}) rotate(${f1(Math.atan(slope(x)) * 57.3 + (k % 2 ? 8 : -8))})` }, g);
+    const glow = el("circle", { cx: 0, cy: 26, r: 22, fill: col, filter: "url(#glow)" }, b);
+    el("rect", { x: -6, y: 0, width: 12, height: 11, rx: 2, fill: C.green2, ...OUT, "stroke-width": 2.5 }, b);
+    const body = el("path", { d: "M0 10 C12 14 13 28 0 40 C-13 28 -12 14 0 10 Z", fill: col, ...O3 }, b);
+    el("path", { d: "M-4 18 q-3 5 -2 11", stroke: "#fff", "stroke-width": 3, "stroke-linecap": "round", fill: "none", opacity: 0.85 }, b);
+    bulbs.push({ glow, body, idx: i++ });
+  }
+  return (p) => bulbs.forEach(({ glow, body, idx }) => {
+    const wave = 0.5 + 0.5 * Math.sin(TAU * (2 * p - idx / 8));
+    const step = Math.floor(p * 16);
+    const v = (idx * 5 + step) % 7 === 0 ? 0.15 : wave;
+    glow.setAttribute("opacity", (0.8 * v).toFixed(2));
+    glow.setAttribute("r", f1(14 + 12 * v));
+    body.setAttribute("opacity", (0.55 + 0.45 * v).toFixed(2));
+  });
+}, { gif: true, scale: 0.75, frames: 24 });
+
+// bendera ulos utk slide acara
+A("bunting", [0, -10, 1920, 190], (g) => {
+  const ANCH = [-40, 640, 1280, 1960], TOPY = 14, SAG = 60;
+  const cordY = (x) => { for (let i = 0; i < 3; i++) if (x >= ANCH[i] && x <= ANCH[i + 1]) return TOPY + SAG * Math.sin(Math.PI * (x - ANCH[i]) / (ANCH[i + 1] - ANCH[i])); return TOPY; };
+  let d = ""; for (let x = ANCH[0]; x <= ANCH[3]; x += 8) d += (d ? "L" : "M") + x + " " + f1(cordY(x));
+  el("path", { d, fill: "none", stroke: C.ink, "stroke-width": 4 }, g);
+  const flags = [];
+  const cols = [C.gold, C.teal, C.cream, C.mint, C.berry, C.blue];
+  let i = 0;
+  for (let s = 0; s < 3; s++) for (let k = 0; k < 10; k++) {
+    const x = ANCH[s] + ((ANCH[s + 1] - ANCH[s]) * (k + 0.5)) / 10;
+    const f = el("g", {}, g);
+    const c = cols[i % cols.length];
+    el("path", { d: "M-24 0 L24 0 L0 56 Z", fill: c, ...O3 }, f);
+    if (i % 3 === 0) el("path", { d: "M-16 10 L-8 22 L0 10 L8 22 L16 10", stroke: c === C.berry ? C.cream : C.ink, "stroke-width": 3, fill: "none" }, f);
+    else if (i % 3 === 1) el("circle", { cx: 0, cy: 18, r: 6, fill: C.cream, ...OUT, "stroke-width": 2 }, f);
+    else el("path", { d: star5(9, 4.5), transform: "translate(0 18)", fill: C.gold, ...OUT, "stroke-width": 2 }, f);
+    flags.push({ f, x, idx: i++ });
+  }
+  return (p) => flags.forEach(({ f, x, idx }) => tf(f, `translate(${f1(x)} ${f1(cordY(x))}) rotate(${f1(7 * S(2, idx * 0.09, p))})`));
+}, { gif: true, scale: 0.75, frames: 24 });
+
+// ---- PNG statis ----
+A("corner", [-60, -20, 520, 330], (g) => {
+  const bez = (p0, p1, p2, p3, t) => { const m = 1 - t; return [0, 1].map((i) => m * m * m * p0[i] + 3 * m * m * t * p1[i] + 3 * m * t * t * p2[i] + t * t * t * p3[i]); };
+  const stems = [[[-40, 30], [80, 50], [210, 100], [340, 150]], [[30, 40], [60, 100], [100, 150], [150, 190]], [[140, 70], [170, 40], [210, 20], [260, 0]]];
+  const cols = [C.green, C.green2, "#3d9466"];
+  stems.forEach((st, si) => {
+    const N = si === 0 ? 34 : 18;
+    for (let k = 0; k <= N; k++) {
+      const s = k / N, p = bez(...st, s), p2 = bez(...st, Math.min(1, s + 0.01));
+      const a = Math.atan2(p2[1] - p[1], p2[0] - p[0]);
+      const len = (si === 0 ? 40 : 30) * (1 - 0.45 * s);
+      [-1, 1].forEach((side) => {
+        const aa = a + side * 0.95;
+        const d = `M${f1(p[0])} ${f1(p[1])} l${f1(len * Math.cos(aa))} ${f1(len * Math.sin(aa))}`;
+        el("path", { d, stroke: C.ink, "stroke-width": 9, "stroke-linecap": "round" }, g);
+        el("path", { d, stroke: cols[(k + (side > 0 ? 1 : 0)) % 3], "stroke-width": 5, "stroke-linecap": "round" }, g);
+      });
+    }
+    el("path", { d: `M${st[0]} C${st[1]} ${st[2]} ${st[3]}`, stroke: C.brown2, "stroke-width": si === 0 ? 9 : 6, fill: "none", "stroke-linecap": "round" }, g);
+  });
+  [0.15, 0.35, 0.55, 0.75].forEach((s, k) => { const p = bez(...stems[0], s); el("ellipse", { cx: p[0], cy: p[1] - 14, rx: 26 - k * 3, ry: 11, fill: C.snow, ...O3 }, g); });
+  const cone = bez(...stems[1], 0.85);
+  el("ellipse", { cx: cone[0], cy: cone[1] + 18, rx: 13, ry: 20, fill: C.brown, ...O3 }, g);
+  el("path", { d: `M${cone[0] - 10} ${cone[1] + 10} h20 M${cone[0] - 12} ${cone[1] + 20} h24 M${cone[0] - 10} ${cone[1] + 30} h20`, stroke: C.brown2, "stroke-width": 3 }, g);
+  const bow = bez(...stems[0], 0.05);
+  el("path", { d: `M${bow[0] + 40} ${bow[1] + 18} c-20 -26 -40 -10 -22 4 Z M${bow[0] + 40} ${bow[1] + 18} c20 -26 40 -10 22 4 Z M${bow[0] + 40} ${bow[1] + 18} l-14 34 l8 -2 l4 8 M${bow[0] + 40} ${bow[1] + 18} l12 34`, fill: C.gold, ...O3 }, g);
+  holly(g, 250, 150, 1.1);
+});
+A("bush", [-60, -150, 360, 165], (g) => {
+  el("path", { d: "M-40 10 C-40 -70 30 -110 100 -92 C140 -118 210 -96 220 -54 C260 -56 290 -20 280 10 Z", fill: C.snow, ...OUT }, g);
+  el("path", { d: "M40 -40 q20 -10 40 0 M150 -30 q16 -8 32 0", stroke: C.snowShade, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+  holly(g, 120, -96, 1.2);
+});
+A("gifts", [-20, -165, 210, 172], (g) => giftsPile(g, 0, 0));
+A("moon", [-110, -110, 220, 220], (g) => {
+  el("circle", { r: 90, fill: "#fff6d6", opacity: 0.35, filter: "url(#glow)" }, g);
+  el("path", { d: "M30 -76 A80 80 0 1 0 64 52 A64 64 0 1 1 30 -76 Z", fill: C.goldLight, ...OUT }, g);
+  el("path", { d: "M-40 30 q6 6 14 2", stroke: C.ink, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+  el("path", { d: "M-52 4 q6 -6 12 0", stroke: C.ink, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+  el("circle", { cx: -56, cy: 22, r: 6, fill: C.pink, opacity: 0.8 }, g);
+});
+A("shootingStar", [-260, -60, 330, 120], (g) => {
+  el("path", { d: "M-250 40 Q-120 10 0 0", stroke: C.goldLight, "stroke-width": 10, fill: "none", "stroke-linecap": "round", opacity: 0.5 }, g);
+  el("path", { d: "M-170 34 Q-90 14 0 0", stroke: C.gold, "stroke-width": 6, fill: "none", "stroke-linecap": "round", "stroke-dasharray": "2 14" }, g);
+  el("path", { d: star5(30, 14, -80), fill: C.gold, ...OUT }, g);
+});
+A("sparkle", [-30, -30, 60, 60], (g) => el("path", { d: sparkle(26), fill: C.goldLight, ...O3 }, g));
+A("sparkleW", [-30, -30, 60, 60], (g) => el("path", { d: sparkle(26), fill: "#ffffff" }, g));
+A("noteA", [-24, -52, 60, 66], (g) => note(g, C.gold, false));
+A("noteB", [-24, -58, 74, 72], (g) => note(g, C.cream, true));
+A("noteC", [-24, -52, 60, 66], (g) => note(g, C.mint, false));
+A("hollyBig", [-60, -40, 120, 70], (g) => holly(g, 0, 0, 1.3));
+// ornamen gantung: titik gantung tepat di tengah gambar (supaya bisa diayun di PowerPoint)
+const hang = (name, len, fn) => A(name, [-60, -(len + 120), 120, 2 * (len + 120)], (g) => fn(g, len));
+hang("hBaubleGold", 150, (g, l) => bauble(g, l, C.gold, C.navy));
+hang("hBaubleTeal", 90, (g, l) => bauble(g, l, C.teal, C.cream));
+hang("hBaubleBlue", 210, (g, l) => bauble(g, l, C.blue, C.cream));
+hang("hBaubleBerry", 120, (g, l) => bauble(g, l, C.berry, C.cream));
+hang("hBell", 110, (g, l) => bellOrn(g, l));
+hang("hStar", 170, (g, l) => hangStar(g, l, C.gold));
+hang("hStarCream", 80, (g, l) => hangStar(g, l, C.cream));
+hang("hCandy", 60, (g, l) => candyOrn(g, l));
+hang("hFlake", 130, (g, l) => snowflakeOrn(g, l));
+for (const k in PROPS) if (k !== "candles3") A("prop_" + k, [-240, -240, 480, 480], (g) => PROPS[k](g), { trim: true });
+
+// latar penuh 1920x1080
+function sky(g) {
+  el("rect", { x: 0, y: 0, width: 1920, height: 1080, fill: "url(#sky)" }, g);
+  // coretan doodle di langit
+  const dd = el("g", { opacity: 0.55 }, g);
+  for (let k = 0; k < 70; k++) {
+    const x = rnd() * 1920, y = rnd() * 760, t = rnd();
+    if (t < 0.45) el("circle", { cx: x, cy: y, r: 1.5 + rnd() * 2.5, fill: rnd() < 0.5 ? C.goldLight : "#dfeaf3" }, dd);
+    else if (t < 0.75) el("path", { d: sparkle(5 + rnd() * 7), transform: `translate(${f1(x)} ${f1(y)})`, fill: rnd() < 0.5 ? C.gold : "#e9f2f8", opacity: 0.8 }, dd);
+    else if (t < 0.88) el("path", { d: `M${f1(x)} ${f1(y)} q10 -10 20 0 t20 0`, stroke: "#6f88a6", "stroke-width": 3, fill: "none", "stroke-linecap": "round", opacity: 0.6 }, dd);
+    else el("path", { d: `M${f1(x - 6)} ${f1(y)} h12 M${f1(x)} ${f1(y - 6)} v12`, stroke: "#8fa7c2", "stroke-width": 2.5, "stroke-linecap": "round" }, dd);
+  }
+}
+function hills(g, h, village) {
+  const farY = (x) => 1080 - h - 40 + 18 * Math.sin(x / 230) + 10 * Math.sin(x / 90 + 1);
+  let d = "M-20 1100 L-20 " + f1(farY(-20));
+  for (let x = -20; x <= 1940; x += 10) d += ` L${x} ${f1(farY(x))}`;
+  el("path", { d: d + " L1940 1100 Z", fill: C.hill, stroke: "#0e2129", "stroke-width": 3.5, "stroke-linejoin": "round" }, g);
+  const pine = (x, hh) => {
+    const y = farY(x) + 4;
+    el("path", { d: `M${x} ${y - hh} L${x + hh * 0.3} ${y - hh * 0.5} L${x + hh * 0.18} ${y - hh * 0.5} L${x + hh * 0.4} ${y} L${x - hh * 0.4} ${y} L${x - hh * 0.18} ${y - hh * 0.5} L${x - hh * 0.3} ${y - hh * 0.5} Z`, fill: C.sil }, g);
+    el("path", { d: `M${x - hh * 0.08} ${y - hh * 0.92} L${x} ${y - hh} L${x + hh * 0.08} ${y - hh * 0.92}`, stroke: "#cfe0ea", "stroke-width": 3, fill: "none", opacity: 0.7 }, g);
+  };
+  if (village) {
+    [60, 95, 330, 370, 700, 960, 1000, 1290, 1330, 1560, 1600, 1870].forEach((x, i) => pine(x, 40 + (i % 3) * 12));
+    [[200, 0.36], [520, 0.3], [1140, 0.34], [1760, 0.38]].forEach(([x, s]) => rumahBolon(g, x, farY(x) + 6, s, false));
+    // gereja kecil siluet
+    const cg = el("g", { transform: `translate(840 ${f1(farY(840) + 4)}) scale(0.42)` }, g);
+    el("rect", { x: -60, y: -80, width: 120, height: 80, fill: C.sil }, cg);
+    el("path", { d: "M-72 -76 L0 -126 L72 -76 Z", fill: C.sil }, cg);
+    el("rect", { x: -20, y: -190, width: 40, height: 80, fill: C.sil }, cg);
+    el("path", { d: "M-28 -188 L0 -238 L28 -188 Z", fill: C.sil }, cg);
+    el("path", { d: "M0 -240 V-276 M-12 -264 H12", stroke: C.gold, "stroke-width": 7, "stroke-linecap": "round" }, cg);
+    [-40, 22].forEach((wx) => el("rect", { x: wx, y: -60, width: 18, height: 24, rx: 8, fill: C.gold, opacity: 0.9 }, cg));
+  } else {
+    [80, 260, 520, 1400, 1660, 1850].forEach((x, i) => pine(x, 34 + (i % 3) * 10));
+  }
+  // bukit salju depan
+  const nearY = (x) => 1080 - h + 14 * Math.sin(x / 300 + 2) + 8 * Math.sin(x / 120);
+  let d2 = "M-20 1100 L-20 " + f1(nearY(-20));
+  for (let x = -20; x <= 1940; x += 10) d2 += ` L${x} ${f1(nearY(x))}`;
+  el("path", { d: d2 + " L1940 1100 Z", fill: C.ice, ...OUT }, g);
+  for (let k = 0; k < 18; k++) {
+    const sx = 40 + rnd() * 1840, sy = nearY(sx) + 18 + rnd() * Math.max(10, h - 40);
+    if (sy < 1072) el("path", { d: `M${f1(sx)} ${f1(sy)} q8 -5 16 0`, stroke: "#a9c3d6", "stroke-width": 3.5, fill: "none", "stroke-linecap": "round" }, g);
+  }
+}
+function finish(g) {
+  el("rect", { x: 0, y: 0, width: 1920, height: 1080, fill: "url(#vig)" }, g);
+  el("rect", { x: 0, y: 0, width: 1920, height: 1080, filter: "url(#paper)" }, g);
+}
+A("bg_lyric", [0, 0, 1920, 1080], (g) => { sky(g); hills(g, 70, false); finish(g); }, { jpg: true });
+A("bg_section", [0, 0, 1920, 1080], (g) => { sky(g); hills(g, 120, true); finish(g); }, { jpg: true });
+A("bg_cover", [0, 0, 1920, 1080], (g) => {
+  sky(g);
+  const lg = el("circle", { cx: 960, cy: 300, r: 420, fill: "#6f8fb3", opacity: 0.25, filter: "url(#bigGlow)" }, g);
+  hills(g, 150, true); finish(g);
+}, { jpg: true });
+A("bg_event", [0, 0, 1920, 1080], (g) => {
+  sky(g);
+  // sorot lampu panggung
+  [[420, -15], [1500, 15]].forEach(([x, r]) => el("path", { d: `M${x} -40 L${x - 260} 1080 L${x + 260} 1080 Z`, transform: `rotate(${r} ${x} -40)`, fill: "#bcd3ea", opacity: 0.07 }, g));
+  hills(g, 90, false); finish(g);
+}, { jpg: true });
+
+window.__assets = Object.keys(ASSETS);
+window.__draw = (name, frame, frames) => {
+  const a = ASSETS[name];
+  if (!current || current.name !== name) {
+    clear(); seed = 2026;
+    const g = el("g", {}, root);
+    const upd = a.build(g);
+    current = { name, g, upd };
+  }
+  const [x, y, w, h] = a.view;
+  setView(x, y, w, h, a.scale || 1);
+  const p = frames ? frame / frames : 0;
+  if (typeof current.upd === "function") current.upd(p);
+  if (!a.jpg) boil(current.g, "wob" + (frames ? Math.floor(frame / 4) % 3 : 0));
+  return { w: Math.round(w * (a.scale || 1)), h: Math.round(h * (a.scale || 1)), gif: !!a.gif, jpg: !!a.jpg, frames: a.frames || 48, trim: !!a.trim };
+};
+window.__letter = (lines, o) => {
+  clear();
+  const g = lettering(root, lines, o);
+  boil(g, "tw0");
+  const b = g.getBBox();
+  const pad = 30;
+  setView(b.x - pad, b.y - pad, b.width + 2 * pad, b.height + 2 * pad, 1);
+  return { w: Math.round(b.width + 2 * pad), h: Math.round(b.height + 2 * pad) };
+};
+document.fonts.load('100px "Caprasimo"').then(() => document.fonts.load('700 30px "Playpen Sans"')).then(() => { window.__ready = true; });
+</script>
+</body>
+</html>
