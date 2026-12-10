@@ -95,6 +95,12 @@ class Timing:
         return (f'<p:animRot by="{int(by * 60000)}"><p:cBhvr><p:cTn id="{self.nid()}" dur="{int(dur)}" fill="hold"{e}>{dl}</p:cTn>'
                 f'{tg}<p:attrNameLst><p:attrName>r</p:attrName></p:attrNameLst></p:cBhvr></p:animRot>')
 
+    def set_hidden(self, tg, dur, delay=0):
+        dl = f'<p:stCondLst><p:cond delay="{int(delay)}"/></p:stCondLst>' if delay else '<p:stCondLst><p:cond delay="0"/></p:stCondLst>'
+        return (f'<p:set><p:cBhvr><p:cTn id="{self.nid()}" dur="{max(1, int(dur))}" fill="remove">{dl}</p:cTn>'
+                f'{tg}<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr>'
+                f'<p:to><p:strVal val="hidden"/></p:to></p:set>')
+
     def hold(self, tg, dur):
         """penjaga panjang siklus (tidak mengubah apa pun)"""
         return self.set_vis(tg, max(1, int(dur)))
@@ -219,6 +225,10 @@ class Timing:
         elif typ == "pulse":  # redup-terang (lampu berkelip)
             p = float(L["p"])
             self.effect("emph", 9, 0, st, self.efade(tg, p / 2, mode="out"), loop=True, rev=True)
+        elif typ == "blink":  # tersembunyi hampir sepanjang siklus, tampil sekejap (kelopak mata)
+            p, b = float(L["p"]), float(L.get("b", 150))
+            body = self.set_hidden(tg, p - b) + self.anim(tg, "ppt_x", p, [(0, "#ppt_x"), (100000, "#ppt_x")])
+            self.effect("emph", 6, 0, st, body, loop=True)
         elif typ == "drift":  # gerak lurus terus-menerus lalu ulang (salju, awan) — tanpa easing
             attr = {"x": "ppt_x", "y": "ppt_y"}[L["attr"]]
             v = float(L["by"])

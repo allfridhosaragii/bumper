@@ -73,8 +73,17 @@ function partLoops(rig, part, mode, P, flip) {
   const sg = flip ? -1 : 1;
   const ph = (p) => (P * 373) % p;
   const kid = /^kid/.test(rig);
+  const headSwing = () => {
+    if (rig === "shepherd") return swing(5, 2600, ph(2600));
+    return swing(mode === "walk" ? 5 : 7, mode === "walk" ? 1300 : 2200, ph(2200));
+  };
+  if (part === "lids") { // diam: tipis 2% (tak terlihat); kedip: membesar sekejap ke ukuran penuh
+    const bp = 3400 + (P * 977) % 2600, a = 0.5, b = a + 70 / bp, c = b + 90 / bp;
+    return [headSwing(), kf("h", [[0, 1], [a, 1], [b, 50], [c, 1], [1, 1]], bp, (P * 541) % bp, false)];
+  }
+  if (part === "mouth") return [headSwing(), breathe(1.0, mode === "walk" ? 520 : 460 + (P * 61) % 200, ph(460), 0.55)];
   if (kid) {
-    if (part === "head") return [swing(mode === "walk" ? 5 : 7, mode === "walk" ? 1300 : 2200, ph(2200))];
+    if (part === "head") return [headSwing()];
     if (part === "arm") {
       if (rig === "kidGuitar") return [swing(12 * sg, 440, ph(440))];
       if (rig === "kidSanta") return [swing(24 * sg, 1000, ph(1000))];
@@ -165,7 +174,8 @@ function rig(name, o) {
     const pin = (o.partIn && o.partIn[p.name]) || o.enter;
     if (pin) spec.in = pin;
     if (o.ls != null) spec.ls = o.ls;
-    pic(p.file, x, y, w, h, spec, { flipH: o.flip, alt: "" });
+    if (p.name === "lids") pic(p.file, x, y + h * 0.49, w, h * 0.02, spec, { flipH: o.flip, alt: "" });
+    else pic(p.file, x, y, w, h, spec, { flipH: o.flip, alt: "" });
   }
   return { w: bw * k, h: bh * k };
 }
@@ -230,6 +240,11 @@ function sparkles(pts, seed = 1, d0 = 300) {
     const f = (i + seed) % 3 === 0 ? "sparkleW.png" : "sparkle.png";
     pic(f, x - sz / 2, y - sz / 2, sz, sz, { in: { k: "zoom", s0: 0.3, d: d0 + i * 140, t: 500 }, loops: [pulse(900 + ((i * 337 + seed * 91) % 900))] });
   });
+}
+// kilau kecil di sudut judul (muncul setelah judul mendarat, lalu berkelip)
+function glints(r, seed = 0) {
+  const pts = [[r.x + r.w - 0.1, r.y + 0.12, 0.34], [r.x + 0.15, r.y + r.h - 0.12, 0.26]];
+  pts.forEach(([x, y, sz], i) => pic("sparkleW.png", x - sz / 2, y - sz / 2, sz, sz, { in: { k: "zoom", s0: 0.2, d: 1400 + i * 300, t: 500 }, loops: [pulse(1300 + ((seed * 131 + i * 377) % 900)), spin(9000 + i * 2000, i === 0)] }));
 }
 function shootingStar(y, wait = 2200, p = 7600) {
   const [pw, ph] = dims("shootingStar.png");
@@ -353,6 +368,7 @@ const SCENES = {
     const cam = CAM[step], sh = (f) => -cam * f;
     bgImg("bgA.jpg", sh(0.3));
     twinkles("AB");
+    shootingStar(0.75, 3500 + step * 700, 11000);
     rig("church", { cx: 12.3 + sh(0.45), bottom: 6.75, h: 2.35, id: "church" });
     fgImg("fgSnow.png", H - 1.55, sh(0.6));
     const lead = 2.7 + step * 1.5;
@@ -382,6 +398,7 @@ const SCENES = {
     const cam = CAM[step], sh = (f) => -cam * f;
     bgImg("bgC.jpg", sh(0.3));
     twinkles("BC");
+    shootingStar(0.8, 4200 + step * 500, 12000);
     fgImg("fgSnowHigh.png", H - 2.0, sh(0.6));
     rig("tree", { cx: 12.35 + sh(0.6), bottom: 7.3, h: 2.3, id: "tree" });
     const crew = [
@@ -465,6 +482,7 @@ const SCENES = {
     const cam = CAM[step % CAM.length], sh = (f) => -cam * f;
     bgImg("bgH.jpg", sh(0.3));
     twinkles("AC");
+    shootingStar(0.7, 3800 + (step % 4) * 900, 12500);
     fgImg("fgSnow.png", H - 1.55, sh(0.6));
     rig("tree", { cx: 1.15 + sh(0.6), bottom: 7.3, h: 2.2, id: "tree" });
     rig("kidGuitar", { cx: 2.7 + sh(0.6), bottom: 7.3, h: 1.45, id: "kg" });
@@ -492,6 +510,7 @@ function songSlide(sp, step, songIdx) {
   shape("roundRect", { x: (W - lw) / 2, y: 1.3, w: lw, h: 0.66, rectRadius: 0.33, fill: { color: COL.gold }, line: { color: COL.ink, width: 2.5 } }, { in: { k: "unfold", d: 200, t: 700 } });
   text(sp.label, { x: (W - lw) / 2, y: 1.3, w: lw, h: 0.66, fontSize: 24, color: COL.navy, charSpacing: 1.5 }, { in: { k: "fade", d: 550, t: 500 } });
   const r = fitPic(TITLES["song:" + sp.title.join("|")], 2.0, 2.1, W - 4.0, sp.note ? 2.45 : 2.85, { in: { ...ent, d: 500 }, loops: [breathe(1.025, 3000)] });
+  glints(r, songIdx);
   if (sp.note) text(sp.note, { x: 2.0, y: r.y + r.h + 0.04, w: W - 4.0, h: 0.5, fontSize: 22, color: COL.cream, italic: true }, { in: { k: "rise", d: 1200, t: 700, dy: 0.02 } });
 }
 function lyricSlide(sp, step) {
@@ -580,6 +599,7 @@ function sectionSlide(sp) {
   const hasSub = !!sp.sub;
   const tFx = [{ k: "drop", t: 1000 }, { k: "settle", t: 1000 }, { k: "slideL", t: 900, dy: 0.04 }, { k: "zoom", s0: 0.85, t: 1000 }][(i + 1) % 4];
   const tr = fitPic(TITLES["section:" + sp.title.join("|")], tx, hasSub ? 1.75 : 2.0, tw, hasSub ? 2.6 : 3.1, { in: { ...tFx, d: 500 }, loops: [breathe(1.025, 3000)] });
+  glints(tr, i);
   if (hasSub) {
     const cap = /yesaya|YOHANES/.test(sp.sub);
     text(sp.sub, { x: tx, y: tr.y + tr.h + 0.05, w: tw, h: 0.95, fontSize: cap ? 34 : 30, color: COL.gold }, { in: { k: "rise", d: 1200, t: 800, dy: 0.02 } });
@@ -713,6 +733,7 @@ function eventSlide(sp) {
   const tKey = "event:" + sp.title.join("|");
   const tFx = [{ k: "drop", t: 1000 }, { k: "settle", t: 1000 }, { k: "zoom", s0: 0.85, t: 1000 }][i % 3];
   const tr = fitPic(TITLES[tKey], tx, hasName ? 1.7 : 2.15, tw, hasName ? 2.15 : 3.0, { in: { ...tFx, d: 450 }, loops: [breathe(1.025, 2800)] });
+  glints(tr, i + 3);
   if (hasName) {
     const nm = sp.name;
     const fsz = nm.length > 18 ? 34 : 44;

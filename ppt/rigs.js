@@ -128,7 +128,18 @@ function kidRig(P, o) {
   el("ellipse", { cx: -18, cy: -104, rx: 6, ry: 4, fill: C.pink }, head);
   el("ellipse", { cx: 18, cy: -104, rx: 6, ry: 4, fill: C.pink }, head);
   if (o.sing === false) el("path", { d: "M-5 -101 q5 4 10 0", stroke: C.ink, "stroke-width": 2.5, fill: "none", "stroke-linecap": "round" }, head);
-  else el("ellipse", { cx: 0, cy: -100, rx: 5, ry: 6, fill: "#7a1420", ...OUT, "stroke-width": 2.5 }, head);
+  // kelopak mata (berkedip) & mulut bernyanyi: bagian terpisah supaya bisa dianimasikan
+  if (!o.sleepy) {
+    const lids = P("lids", { pivot: [0, -114 + lu] });
+    [-11, 11].forEach((ex) => {
+      el("circle", { cx: ex, cy: -114 + lu, r: 5.6, fill: skin }, lids);
+      el("path", { d: `M${ex - 5} ${-113 + lu} q5 3.5 10 0`, stroke: C.ink, "stroke-width": 2.6, fill: "none", "stroke-linecap": "round" }, lids);
+    });
+  }
+  if (o.sing !== false) {
+    const m = P("mouth", { pivot: [0, -100] });
+    el("ellipse", { cx: 0, cy: -100, rx: 5, ry: 6, fill: "#7a1420", ...OUT, "stroke-width": 2.5 }, m);
+  }
   // bagian bergerak di depan
   if (o.item === "wave") {
     const wa = P("arm", { pivot: [24, -78] });

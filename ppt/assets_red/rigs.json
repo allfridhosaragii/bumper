@@ -26,6 +26,26 @@
      102,
      184
     ]
+   },
+   {
+    "name": "lids",
+    "file": "r_kidBook_lids.png",
+    "vb": [
+     -30.6,
+     -133.6,
+     61.2,
+     39.2
+    ]
+   },
+   {
+    "name": "mouth",
+    "file": "r_kidBook_mouth.png",
+    "vb": [
+     -19,
+     -120,
+     38,
+     40
+    ]
    }
   ]
  },
@@ -65,6 +85,26 @@
      -162,
      108,
      144
+    ]
+   },
+   {
+    "name": "lids",
+    "file": "r_kidCandle_lids.png",
+    "vb": [
+     -30.6,
+     -133.6,
+     61.2,
+     39.2
+    ]
+   },
+   {
+    "name": "mouth",
+    "file": "r_kidCandle_mouth.png",
+    "vb": [
+     -19,
+     -120,
+     38,
+     40
     ]
    },
    {
@@ -108,6 +148,26 @@
     ]
    },
    {
+    "name": "lids",
+    "file": "r_kidGuitar_lids.png",
+    "vb": [
+     -30.6,
+     -133.6,
+     61.2,
+     39.2
+    ]
+   },
+   {
+    "name": "mouth",
+    "file": "r_kidGuitar_mouth.png",
+    "vb": [
+     -19,
+     -120,
+     38,
+     40
+    ]
+   },
+   {
     "name": "arm",
     "file": "r_kidGuitar_arm.png",
     "vb": [
@@ -145,6 +205,26 @@
      -179.23,
      134,
      178.46
+    ]
+   },
+   {
+    "name": "lids",
+    "file": "r_kidSanta_lids.png",
+    "vb": [
+     -30.6,
+     -133.6,
+     61.2,
+     39.2
+    ]
+   },
+   {
+    "name": "mouth",
+    "file": "r_kidSanta_mouth.png",
+    "vb": [
+     -19,
+     -120,
+     38,
+     40
     ]
    },
    {
@@ -186,6 +266,26 @@
      102,
      184
     ]
+   },
+   {
+    "name": "lids",
+    "file": "r_kidGift_lids.png",
+    "vb": [
+     -30.6,
+     -133.6,
+     61.2,
+     39.2
+    ]
+   },
+   {
+    "name": "mouth",
+    "file": "r_kidGift_mouth.png",
+    "vb": [
+     -19,
+     -120,
+     38,
+     40
+    ]
    }
   ]
  },
@@ -215,6 +315,26 @@
      -182,
      102,
      184
+    ]
+   },
+   {
+    "name": "lids",
+    "file": "r_kidLantern_lids.png",
+    "vb": [
+     -30.6,
+     -133.6,
+     61.2,
+     39.2
+    ]
+   },
+   {
+    "name": "mouth",
+    "file": "r_kidLantern_mouth.png",
+    "vb": [
+     -19,
+     -120,
+     38,
+     40
     ]
    },
    {
@@ -255,6 +375,16 @@
      -162,
      108,
      144
+    ]
+   },
+   {
+    "name": "lids",
+    "file": "r_shepherd_lids.png",
+    "vb": [
+     -30.6,
+     -137.6,
+     61.2,
+     39.2
     ]
    }
   ]
