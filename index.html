@@ -5,399 +5,570 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bumper Natal Naposo &amp; Remaja HKBP Manyar</title>
 <style>
-  @font-face { font-family: "Cinzel Decorative"; font-weight: 700; src: url(fonts/cinzel-decorative-latin-700-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Cinzel Decorative"; font-weight: 900; src: url(fonts/cinzel-decorative-latin-900-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Cinzel"; font-weight: 500; src: url(fonts/cinzel-latin-500-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Cinzel"; font-weight: 600; src: url(fonts/cinzel-latin-600-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Cinzel"; font-weight: 700; src: url(fonts/cinzel-latin-700-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Great Vibes"; font-weight: 400; src: url(fonts/great-vibes-latin-400-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; src: url(fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2"); }
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  @font-face { font-family: "Caprasimo"; src: url(fonts/caprasimo-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Playpen Sans"; font-weight: 500; src: url(fonts/playpen-sans-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Playpen Sans"; font-weight: 700; src: url(fonts/playpen-sans-latin-700-normal.woff2) format("woff2"); }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
   svg { display: block; width: 100vw; height: 100vh; }
-  body { cursor: none; }
 </style>
 </head>
 <body>
 <svg id="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="48%" r="75%">
-      <stop offset="0" stop-color="#a51d2d"/>
-      <stop offset="0.45" stop-color="#7c1020"/>
-      <stop offset="0.8" stop-color="#4a0712"/>
-      <stop offset="1" stop-color="#2a030a"/>
+    <!-- garis "bergetar" seperti animasi gambar tangan (line boil) -->
+    <filter id="wob0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="wob1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="wob2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="27"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="tw0" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="tw1" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="17"/><feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="tw2" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="41"/><feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="bulbGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="9" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.05  0 0 0 0 0.05  0 0 0 0.08 0"/>
+    </filter>
+    <radialGradient id="vig" cx="50%" cy="45%" r="75%">
+      <stop offset="0.55" stop-color="#3a0509" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3a0509" stop-opacity="0.45"/>
     </radialGradient>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#ffcf8a" stop-opacity="0.35"/>
-      <stop offset="0.5" stop-color="#ff7a6a" stop-opacity="0.10"/>
-      <stop offset="1" stop-color="#ff7a6a" stop-opacity="0"/>
+    <radialGradient id="stableGlow" cx="50%" cy="80%" r="70%">
+      <stop offset="0" stop-color="#ffd77a"/>
+      <stop offset="0.55" stop-color="#e9913a"/>
+      <stop offset="1" stop-color="#5a1a12"/>
     </radialGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff4d6"/>
-      <stop offset="0.45" stop-color="#f3d28e"/>
-      <stop offset="0.55" stop-color="#d9a956"/>
-      <stop offset="1" stop-color="#f7dfa6"/>
-    </linearGradient>
-    <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#c8913f"/>
-      <stop offset="0.5" stop-color="#fbe3a8"/>
-      <stop offset="1" stop-color="#c8913f"/>
-    </linearGradient>
-    <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#fff" stop-opacity="0.95"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="blur30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
-    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
-    <filter id="halo" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
-    <filter id="glowF" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="textShadow" x="-20%" y="-40%" width="140%" height="180%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#2a0208" flood-opacity="0.75"/>
-    </filter>
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0"/>
-    </filter>
-
-    <!-- Motif ulos / gorga Batak (merah - putih - hitam + emas) -->
-    <pattern id="ulos" width="96" height="64" patternUnits="userSpaceOnUse">
-      <rect width="96" height="64" fill="#160406"/>
-      <rect y="4" width="96" height="3" fill="#d9a956"/>
-      <rect y="57" width="96" height="3" fill="#d9a956"/>
-      <path d="M0 50 L24 16 L48 50 Z" fill="#b3121f"/>
-      <path d="M48 50 L72 16 L96 50 Z" fill="#b3121f"/>
-      <path d="M8 50 L24 27 L40 50" fill="none" stroke="#f6ead2" stroke-width="3"/>
-      <path d="M56 50 L72 27 L88 50" fill="none" stroke="#f6ead2" stroke-width="3"/>
-      <path d="M24 16 L48 50 L72 16" fill="none" stroke="#d9a956" stroke-width="2"/>
-      <path d="M48 12 l6 6 -6 6 -6 -6 Z" fill="#f6ead2"/>
-      <path d="M0 12 l6 6 -6 6 -6 -6 Z M96 12 l6 6 -6 6 -6 -6 Z" fill="#f6ead2"/>
-      <circle cx="24" cy="42" r="3" fill="#d9a956"/>
-      <circle cx="72" cy="42" r="3" fill="#d9a956"/>
-    </pattern>
-    <pattern id="fringe" width="10" height="22" patternUnits="userSpaceOnUse">
-      <path d="M5 0 V16" stroke="#d9a956" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="5" cy="18" r="2.4" fill="#f6ead2"/>
-    </pattern>
   </defs>
 
-  <rect width="1920" height="1080" fill="url(#bg)"/>
-  <g id="rays" opacity="1"></g>
-  <g id="bokeh" filter="url(#blur30)"></g>
-  <g id="flakesBig"></g>
-  <ellipse cx="960" cy="545" rx="700" ry="380" fill="url(#glow)" id="centerGlow"/>
+  <rect width="1920" height="1080" fill="#a8232b"/>
+  <g id="doodles"></g>
+  <g id="sky"></g>
+  <g id="scene"></g>
+  <g id="textG"></g>
+  <g id="garland"></g>
   <g id="snow"></g>
-  <g id="stars"></g>
-
-  <!-- Bingkai tengah -->
-  <g id="frame" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
-
-  <!-- Teks -->
-  <g id="texts" text-anchor="middle">
-    <text id="tScript" x="960" y="372" font-family="Great Vibes" font-size="72" fill="url(#gold)" filter="url(#textShadow)"></text>
-    <g filter="url(#textShadow)">
-      <text id="tMain" x="960" y="538" font-family="Cinzel Decorative" font-weight="900" font-size="196" letter-spacing="10" fill="url(#gold)"></text>
-    </g>
-    <text id="tMainShine" x="960" y="538" font-family="Cinzel Decorative" font-weight="900" font-size="196" letter-spacing="10" fill="url(#shine)"></text>
-    <text id="tSub" x="960" y="622" font-family="Cinzel" font-weight="700" font-size="60" letter-spacing="12" fill="#fbf1dc" filter="url(#textShadow)"></text>
-    <g id="divider"></g>
-    <text id="tChurch" x="960" y="722" font-family="Cinzel" font-weight="700" font-size="42" letter-spacing="16" fill="url(#gold)" filter="url(#textShadow)"></text>
-  </g>
-
-  <!-- Pita ulos atas & bawah -->
-  <g id="bandTop">
-    <rect x="0" y="0" width="1920" height="64" fill="url(#ulos)" id="bandTopFill"/>
-    <rect x="0" y="64" width="1920" height="22" fill="url(#fringe)"/>
-  </g>
-  <g id="bandBot">
-    <rect x="0" y="994" width="1920" height="22" fill="url(#fringe)" transform="translate(0 2010) scale(1 -1)"/>
-    <rect x="0" y="1016" width="1920" height="64" fill="url(#ulos)" id="bandBotFill"/>
-  </g>
-  <rect width="1920" height="1080" filter="url(#grain)" opacity="1" pointer-events="none"/>
+  <rect width="1920" height="1080" fill="url(#vig)" pointer-events="none"/>
+  <rect width="1920" height="1080" filter="url(#paper)" pointer-events="none"/>
 </svg>
 
 <script>
 /* ======== UBAH TEKS DI SINI ======== */
 const CONFIG = {
-  script: "Perayaan",
-  main: "NATAL",
-  sub: "NAPOSO & REMAJA",
-  church: "HKBP MANYAR",
-  year: "2026",
+  main: "Natal",
+  sub: "Naposo & Remaja",
+  church: "HKBP Manyar",
 };
 /* ==================================== */
 
-const L = 12;            // panjang loop (detik) — loop mulus
+const L = 12; // panjang loop (detik), loop mulus
 const NS = "http://www.w3.org/2000/svg";
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, parent) => {
   const e = document.createElementNS(NS, tag);
-  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  for (const k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
   if (parent) parent.appendChild(e);
   return e;
 };
-let seed = 20261225;
+let seed = 1225;
 const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
 const TAU = Math.PI * 2;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const ease = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const S = (n, ph = 0, u) => Math.sin(TAU * (n * u + ph));
 
-$("tScript").textContent = CONFIG.script;
-$("tMain").textContent = CONFIG.main;
-$("tMainShine").textContent = CONFIG.main;
-$("tSub").textContent = CONFIG.sub;
-$("tChurch").textContent = CONFIG.church;
-
-/* ---------- Sinar cahaya berputar ---------- */
-const rays = $("rays");
-const RAYN = 18;
-for (let i = 0; i < RAYN; i++) {
-  const a0 = (i / RAYN) * TAU, a1 = a0 + TAU / RAYN / 2.2, R = 1400;
-  el("path", {
-    d: `M0 0 L${R * Math.cos(a0)} ${R * Math.sin(a0)} L${R * Math.cos(a1)} ${R * Math.sin(a1)} Z`,
-    fill: "#ffd9a0", opacity: 0.035,
-  }, rays);
-}
-
-/* ---------- Bokeh ---------- */
-const bokeh = $("bokeh"), bokehs = [];
-for (let i = 0; i < 12; i++) {
-  const c = el("circle", { r: 30 + rnd() * 70, fill: rnd() < 0.5 ? "#ffb36b" : "#ff6f86", opacity: 0.10 + rnd() * 0.12 }, bokeh);
-  bokehs.push({ c, x: rnd() * 1920, y: rnd() * 1300, ph: rnd(), amp: 20 + rnd() * 40 });
-}
-
-/* ---------- Kepingan salju besar (mirip referensi) ---------- */
-function snowflake(R, parent, stroke, sw) {
-  const g = el("g", { fill: "none", stroke, "stroke-width": sw, "stroke-linecap": "round" }, parent);
-  for (let k = 0; k < 6; k++) {
-    const arm = el("g", { transform: `rotate(${k * 60})` }, g);
-    el("path", { d: `M0 0 V${-R}` }, arm);
-    [[0.32, 0.22], [0.55, 0.26], [0.78, 0.17]].forEach(([p, s]) => {
-      el("path", { d: `M${-R * s} ${-R * (p + s * 0.9)} L0 ${-R * p} L${R * s} ${-R * (p + s * 0.9)}` }, arm);
-    });
-    el("path", { d: `M0 ${-R * 0.9} l${R * 0.06} ${R * 0.06} l${-R * 0.06} ${R * 0.06} l${-R * 0.06} ${-R * 0.06} Z` }, arm);
-    el("circle", { cx: 0, cy: -R * 0.45, r: R * 0.025 }, arm);
+// palet
+const C = {
+  bg: "#a8232b", doodle: "#c23b41", ink: "#45090f", cream: "#fbefd9", snow: "#fff8ee", snowShade: "#f1cfc0",
+  gold: "#f6b73c", gold2: "#d98d22", pink: "#f7a6b0", mint: "#86d0ab", blue: "#8cc7ea", green: "#2f7d57",
+  green2: "#22603f", brown: "#8a4a2b", brown2: "#5e2d1a", skin: "#f6c9a4", berry: "#e8344a", hair: "#6b2e1c",
+};
+const OUT = { stroke: C.ink, "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" };
+const star5 = (r, ri = r * 0.48, rot = -90) => {
+  let d = "";
+  for (let i = 0; i < 10; i++) {
+    const rr = i % 2 ? ri : r, a = ((rot + i * 36) * Math.PI) / 180;
+    d += (i ? "L" : "M") + (rr * Math.cos(a)).toFixed(1) + " " + (rr * Math.sin(a)).toFixed(1);
   }
-  el("circle", { r: R * 0.12 }, g);
-  el("path", { d: `M0 ${-R * 0.2} L${R * 0.17} ${-R * 0.1} L${R * 0.17} ${R * 0.1} L0 ${R * 0.2} L${-R * 0.17} ${R * 0.1} L${-R * 0.17} ${-R * 0.1} Z` }, g);
-  return g;
-}
-const flakesBig = $("flakesBig");
-const bigFlakes = [
-  { x: 1690, y: 250, R: 250, dir: 1, op: 0.22 },
-  { x: 200, y: 640, R: 230, dir: -1, op: 0.18 },
-  { x: 380, y: 170, R: 95, dir: 1, op: 0.16 },
-  { x: 1560, y: 860, R: 130, dir: -1, op: 0.16 },
-].map((f) => ({ ...f, g: (() => { const w = el("g", { opacity: f.op }, flakesBig); snowflake(f.R, w, "#ff7d95", Math.max(2, f.R / 55)); return w; })() }));
+  return d + "Z";
+};
+const sparkle = (r) => `M0 ${-r} C${r * 0.12} ${-r * 0.12} ${r * 0.12} ${-r * 0.12} ${r} 0 C${r * 0.12} ${r * 0.12} ${r * 0.12} ${r * 0.12} 0 ${r} C${-r * 0.12} ${r * 0.12} ${-r * 0.12} ${r * 0.12} ${-r} 0 C${-r * 0.12} ${-r * 0.12} ${-r * 0.12} ${-r * 0.12} 0 ${-r} Z`;
 
-/* ---------- Salju turun ---------- */
-const snow = $("snow"), flakes = [];
-for (let i = 0; i < 90; i++) {
-  const r = 1.4 + rnd() * 3.4;
-  flakes.push({
-    c: el("circle", { r, fill: "#fff6ec", opacity: 0.25 + rnd() * 0.55, filter: r > 3.6 ? "url(#soft)" : null }, snow),
-    x: rnd() * 1920, y: rnd() * 1200, k: r > 3 ? 1 : 2, amp: 8 + rnd() * 26, ph: rnd(),
+const anim = []; // fungsi (t,u) dipanggil tiap frame
+
+/* ================= LATAR: coretan doodle ================= */
+function buildDoodles() {
+  const g = $("doodles");
+  g.setAttribute("fill", "none");
+  g.setAttribute("stroke", C.doodle);
+  g.setAttribute("stroke-width", 3);
+  g.setAttribute("stroke-linecap", "round");
+  g.setAttribute("stroke-linejoin", "round");
+  let n = 0;
+  while (n < 70) {
+    const x = rnd() * 1920, y = 150 + rnd() * 700;
+    const dx = (x - 960) / 620, dy = (y - 480) / 230;
+    if (dx * dx + dy * dy < 1) continue;
+    const k = rnd(), r = 6 + rnd() * 8;
+    const tr = `translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(rnd() * 60 - 30).toFixed(0)})`;
+    if (k < 0.35) el("path", { d: star5(r), transform: tr }, g);
+    else if (k < 0.6) el("circle", { cx: x, cy: y, r: 2.5, fill: C.doodle, stroke: "none" }, g);
+    else if (k < 0.8) el("path", { d: `M${-r} 0 H${r} M0 ${-r} V${r}`, transform: tr }, g);
+    else el("path", { d: `M0 0 c4 -6 10 -2 8 4 c-2 7 -12 6 -13 -2 c-1 -9 10 -14 17 -9`, transform: tr }, g);
+    n++;
+  }
+}
+
+/* ================= LAMPU & HIASAN GANTUNG ================= */
+const ANCH = [-40, 620, 1300, 1960], TOPY = 18, SAG = 92;
+function cordY(x) {
+  for (let i = 0; i < 3; i++) if (x >= ANCH[i] && x <= ANCH[i + 1]) {
+    const s = (x - ANCH[i]) / (ANCH[i + 1] - ANCH[i]);
+    return TOPY + SAG * Math.sin(Math.PI * s);
+  }
+  return TOPY;
+}
+function cordSlope(x) { return (cordY(x + 1) - cordY(x - 1)) / 2; }
+
+function bauble(g, len, color) {
+  el("path", { d: `M0 0 V${len}`, stroke: C.ink, "stroke-width": 2.5 }, g);
+  const r = 27, cy = len + 12 + r;
+  el("circle", { cx: 0, cy, r, fill: color, ...OUT }, g);
+  el("path", { d: `M${-r + 2} ${cy - 4} l9 -8 9 8 9 -8 9 8 9 -8 9 8 ${r * 2 - 58} -8`, fill: "none", stroke: C.cream, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  el("circle", { cx: -9, cy: cy + 11, r: 3.2, fill: C.cream }, g);
+  el("circle", { cx: 6, cy: cy + 14, r: 3.2, fill: C.cream }, g);
+  el("circle", { cx: 16, cy: cy + 6, r: 3.2, fill: C.cream }, g);
+  el("path", { d: `M${-r * 0.55} ${cy - r * 0.45} q6 -9 16 -10`, stroke: "#fff", "stroke-width": 4, fill: "none", "stroke-linecap": "round", opacity: 0.8 }, g);
+  el("rect", { x: -9, y: len, width: 18, height: 14, rx: 3, fill: C.gold, ...OUT, "stroke-width": 3 }, g);
+}
+function bell(g, len) {
+  el("path", { d: `M0 0 V${len}`, stroke: C.ink, "stroke-width": 2.5 }, g);
+  const y = len + 8;
+  el("circle", { cx: 0, cy: y + 54, r: 8, fill: C.gold2, ...OUT, "stroke-width": 3 }, g);
+  el("path", { d: `M-6 ${y + 4} C-26 ${y + 6} -24 ${y + 32} -32 ${y + 50} Q0 ${y + 60} 32 ${y + 50} C24 ${y + 32} 26 ${y + 6} 6 ${y + 4} Z`, fill: C.gold, ...OUT }, g);
+  el("path", { d: `M-28 ${y + 44} Q0 ${y + 52} 28 ${y + 44}`, fill: "none", stroke: C.gold2, "stroke-width": 4 }, g);
+  el("path", { d: `M-10 ${y + 16} q-4 8 -6 18`, fill: "none", stroke: "#fff3c6", "stroke-width": 4, "stroke-linecap": "round" }, g);
+  el("path", { d: `M0 ${y} C-14 ${y - 16} -28 ${y - 4} -16 ${y + 6} Z M0 ${y} C14 ${y - 16} 28 ${y - 4} 16 ${y + 6} Z`, fill: C.green, ...OUT, "stroke-width": 3 }, g);
+  el("circle", { cx: 0, cy: y, r: 5, fill: C.berry, ...OUT, "stroke-width": 2.5 }, g);
+}
+function hangStar(g, len, color) {
+  el("path", { d: `M0 0 V${len}`, stroke: C.ink, "stroke-width": 2.5 }, g);
+  const cy = len + 30;
+  el("path", { d: star5(36, 18), transform: `translate(0 ${cy})`, fill: color, ...OUT }, g);
+  el("circle", { cx: -7, cy: cy, r: 3.2, fill: C.ink }, g);
+  el("circle", { cx: 7, cy: cy, r: 3.2, fill: C.ink }, g);
+  el("path", { d: `M-5 ${cy + 7} q5 5 10 0`, fill: "none", stroke: C.ink, "stroke-width": 2.5, "stroke-linecap": "round" }, g);
+  el("circle", { cx: -13, cy: cy + 6, r: 3.5, fill: C.pink, opacity: 0.9 }, g);
+  el("circle", { cx: 13, cy: cy + 6, r: 3.5, fill: C.pink, opacity: 0.9 }, g);
+}
+function candy(g, len) {
+  el("path", { d: `M0 0 V${len}`, stroke: C.ink, "stroke-width": 2.5 }, g);
+  const d = `M-22 ${len + 22} C-22 ${len - 2} 0 ${len - 4} 0 ${len + 16} L0 ${len + 110}`;
+  el("path", { d, fill: "none", stroke: C.ink, "stroke-width": 24, "stroke-linecap": "round" }, g);
+  el("path", { d, fill: "none", stroke: C.snow, "stroke-width": 16, "stroke-linecap": "round" }, g);
+  el("path", { d, fill: "none", stroke: C.berry, "stroke-width": 16, "stroke-dasharray": "9 11" }, g);
+  el("path", { d: `M-8 ${len + 26} C10 ${len + 30} 14 ${len + 40} 8 ${len + 52} Z M8 ${len + 26} C-10 ${len + 30} -14 ${len + 40} -8 ${len + 52} Z`, fill: C.green, ...OUT, "stroke-width": 3 }, g);
+}
+
+function buildGarland() {
+  const g = $("garland");
+  // kabel
+  let d = "";
+  for (let x = ANCH[0]; x <= ANCH[3]; x += 8) d += (d ? "L" : "M") + x + " " + cordY(x).toFixed(1);
+  el("path", { d, fill: "none", stroke: C.green2, "stroke-width": 5, "stroke-linecap": "round" }, g);
+  el("path", { d, fill: "none", stroke: C.ink, "stroke-width": 2, "stroke-dasharray": "14 10", opacity: 0.6 }, g);
+
+  // hiasan gantung (di belakang lampu)
+  const hangs = [
+    [150, 64, "bauble", C.mint], [330, 118, "star", C.gold], [505, 54, "bell"], [620, 52, "candy"],
+    [1300, 128, "bauble", C.pink], [1455, 54, "bell"], [1620, 112, "bauble", C.blue], [1800, 64, "star", C.cream],
+  ];
+  hangs.forEach(([x, len, type, color], i) => {
+    const y = cordY(x);
+    const h = el("g", {}, g);
+    if (type === "bauble") bauble(h, len, color);
+    else if (type === "bell") bell(h, len);
+    else if (type === "star") hangStar(h, len, color);
+    else candy(h, len);
+    const amp = 5 + (i % 3) * 2.5, n = 1 + (i % 2), ph = rnd();
+    anim.push((t, u) => h.setAttribute("transform", `translate(${x} ${y}) rotate(${(amp * S(n, ph, u)).toFixed(2)})`));
+  });
+
+  // lampu natal
+  const cols = [C.gold, C.mint, C.pink, C.blue, C.cream];
+  let i = 0;
+  for (let s = 0; s < 3; s++) {
+    const N = 10;
+    for (let k = 1; k < N; k++) {
+      const x = ANCH[s] + ((ANCH[s + 1] - ANCH[s]) * k) / N + (k % 2 ? 6 : -6);
+      const y = cordY(x), ang = (Math.atan(cordSlope(x)) * 180) / Math.PI;
+      const col = cols[i % cols.length];
+      const b = el("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(ang + (k % 2 ? 8 : -8)).toFixed(1)})` }, g);
+      const glow = el("circle", { cx: 0, cy: 26, r: 22, fill: col, filter: "url(#bulbGlow)" }, b);
+      el("rect", { x: -6, y: 0, width: 12, height: 11, rx: 2, fill: C.green2, ...OUT, "stroke-width": 2.5 }, b);
+      const body = el("path", { d: "M0 10 C12 14 13 28 0 40 C-13 28 -12 14 0 10 Z", fill: col, ...OUT, "stroke-width": 3 }, b);
+      el("path", { d: "M-4 18 q-3 5 -2 11", stroke: "#fff", "stroke-width": 3, "stroke-linecap": "round", fill: "none", opacity: 0.85 }, b);
+      const idx = i;
+      anim.push((t) => {
+        const step = Math.floor(t * 2);
+        const on = (idx + step) % 3 !== 0;
+        glow.setAttribute("opacity", on ? 0.55 : 0);
+        body.setAttribute("opacity", on ? 1 : 0.55);
+      });
+      i++;
+    }
+  }
+}
+
+/* ================= KARAKTER ================= */
+function angel(parent, x, y, sc, holding, ph) {
+  const root = el("g", {}, parent);
+  const g = el("g", {}, root);
+  const wing = "M0 0 C-14 -34 -60 -48 -80 -22 C-90 -8 -76 12 -60 10 C-66 26 -44 36 -30 24 C-28 36 -8 30 0 0 Z";
+  const wl = el("g", {}, g), wr = el("g", {}, g);
+  el("path", { d: wing, fill: C.snow, ...OUT }, wl);
+  el("path", { d: "M-22 2 q-14 -6 -26 -2 M-20 12 q-10 0 -18 4", fill: "none", stroke: C.snowShade, "stroke-width": 3, "stroke-linecap": "round" }, wl);
+  el("path", { d: wing, fill: C.snow, ...OUT, transform: "scale(-1 1)" }, wr);
+  el("path", { d: "M-22 2 q-14 -6 -26 -2 M-20 12 q-10 0 -18 4", fill: "none", stroke: C.snowShade, "stroke-width": 3, "stroke-linecap": "round", transform: "scale(-1 1)" }, wr);
+  // jubah
+  el("path", { d: "M-18 -20 C-24 8 -40 38 -46 62 Q-34 72 -23 63 Q-12 74 0 63 Q12 74 23 63 Q34 72 46 62 C40 38 24 8 18 -20 Z", fill: C.snow, ...OUT }, g);
+  el("path", { d: "M-44 56 Q-34 66 -23 57 Q-12 68 0 57 Q12 68 23 57 Q34 66 44 56", fill: "none", stroke: C.gold, "stroke-width": 4, "stroke-linecap": "round" }, g);
+  el("path", { d: "M-15 -16 Q0 -4 15 -16", fill: "none", stroke: C.gold, "stroke-width": 5, "stroke-linecap": "round" }, g);
+  // lengan
+  el("path", { d: "M-16 -10 C-26 4 -20 18 -8 18", fill: C.snow, ...OUT }, g);
+  el("path", { d: "M16 -10 C26 4 20 18 8 18", fill: C.snow, ...OUT }, g);
+  // kepala
+  el("circle", { cx: 0, cy: -42, r: 25, fill: C.skin, ...OUT }, g);
+  el("path", { d: "M-26 -44 C-28 -68 -6 -76 4 -68 C16 -74 32 -62 26 -44 C20 -56 10 -58 2 -52 C-6 -58 -18 -56 -26 -44 Z", fill: C.hair, ...OUT, "stroke-width": 3 }, g);
+  el("circle", { cx: -24, cy: -48, r: 7, fill: C.hair, ...OUT, "stroke-width": 3 }, g);
+  el("circle", { cx: 24, cy: -48, r: 7, fill: C.hair, ...OUT, "stroke-width": 3 }, g);
+  el("path", { d: "M-13 -38 q4 -5 8 0 M5 -38 q4 -5 8 0", fill: "none", stroke: C.ink, "stroke-width": 3, "stroke-linecap": "round" }, g);
+  el("circle", { cx: -15, cy: -30, r: 5, fill: C.pink }, g);
+  el("circle", { cx: 15, cy: -30, r: 5, fill: C.pink }, g);
+  el("path", { d: "M-5 -28 q5 5 10 0", fill: "none", stroke: C.ink, "stroke-width": 2.5, "stroke-linecap": "round" }, g);
+  const halo = el("ellipse", { cx: 0, cy: -80, rx: 21, ry: 6, fill: "none", stroke: C.gold, "stroke-width": 5 }, g);
+  // yang dipegang
+  const hold = el("g", {}, g);
+  let notes = [];
+  if (holding === "star") {
+    el("path", { d: star5(18, 9), transform: "translate(0 22)", fill: C.gold, ...OUT, "stroke-width": 3 }, hold);
+  } else {
+    el("path", { d: "M2 12 L44 -4 M40 -16 C52 -14 58 -4 56 10 C50 6 44 2 40 -16 Z", fill: C.gold, ...OUT, "stroke-width": 3 }, hold);
+    el("path", { d: "M2 12 L44 -4", stroke: C.gold, "stroke-width": 5, "stroke-linecap": "round" }, hold);
+    for (let k = 0; k < 3; k++) {
+      const n = el("g", {}, g);
+      el("ellipse", { cx: 0, cy: 0, rx: 7, ry: 5.5, transform: "rotate(-20)", fill: C.cream }, n);
+      el("path", { d: k % 2 ? "M6 -2 V-24 L18 -20" : "M6 -2 V-24", stroke: C.cream, "stroke-width": 3.5, fill: "none", "stroke-linecap": "round" }, n);
+      notes.push({ n, k });
+    }
+  }
+  el("circle", { cx: -8, cy: 18, r: 6, fill: C.skin, ...OUT, "stroke-width": 3 }, g);
+  el("circle", { cx: 8, cy: 18, r: 6, fill: C.skin, ...OUT, "stroke-width": 3 }, g);
+
+  anim.push((t, u) => {
+    const by = 14 * S(1, ph, u), rot = 4 * S(1, ph + 0.25, u);
+    root.setAttribute("transform", `translate(${x} ${(y + by).toFixed(1)}) scale(${sc}) rotate(${rot.toFixed(2)})`);
+    const f = 16 * S(8, ph, u);
+    wl.setAttribute("transform", `translate(-10 -6) rotate(${f.toFixed(1)})`);
+    wr.setAttribute("transform", `translate(10 -6) rotate(${(-f).toFixed(1)})`);
+    halo.setAttribute("transform", `translate(0 ${(3 * S(2, ph, u)).toFixed(1)})`);
+    notes.forEach(({ n, k }) => {
+      const p = (u * 3 + k / 3) % 1;
+      n.setAttribute("transform", `translate(${62 + p * 70 + 10 * Math.sin(p * 9)} ${-10 - p * 120}) rotate(${10 * Math.sin(p * 7)})`);
+      n.setAttribute("opacity", Math.sin(p * Math.PI).toFixed(2));
+    });
   });
 }
 
-/* ---------- Bintang berkelip ---------- */
-const starPath = (r) => `M0 ${-r} Q0 0 ${r} 0 Q0 0 0 ${r} Q0 0 ${-r} 0 Q0 0 0 ${-r} Z`;
-const starsG = $("stars"), stars = [];
-const starPos = [
-  [150, 170, 26], [1780, 500, 30], [1790, 150, 18], [120, 930, 30], [1800, 930, 24], [520, 120, 14],
-  [1420, 130, 16], [330, 390, 15], [1600, 690, 15], [290, 820, 18], [1660, 420, 12], [560, 940, 14],
-  [1370, 960, 16], [80, 540, 12], [1860, 700, 12], [700, 175, 10], [1230, 170, 10],
-];
-starPos.forEach(([x, y, r], i) => {
-  const g = el("g", { transform: `translate(${x} ${y})` }, starsG);
-  const halo = el("circle", { r: r * 0.9, fill: "#ffd7e2", opacity: 0.25, filter: "url(#halo)" }, g);
-  const s = el("path", { d: starPath(r), fill: i % 3 === 0 ? "#fff3d6" : "#ffe1ea" }, g);
-  stars.push({ g, s, halo, x, y, r, ph: rnd(), n: 1 + (i % 3) });
-});
-
-/* ---------- Bingkai & ornamen (digambar dengan efek garis) ---------- */
-const frame = $("frame");
-const drawables = []; // {e, t0, dur}
-const fillables = []; // {e, t0}
-function addDraw(e, t0, dur) { e.setAttribute("pathLength", "1"); e.setAttribute("stroke-dasharray", "1 1"); drawables.push({ e, t0, dur }); return e; }
-
-const CX = 960, CY = 548, RX = 600, RY = 330;
-// elips ganda
-addDraw(el("ellipse", { cx: CX, cy: CY, rx: RX, ry: RY, stroke: "#f2c98a", "stroke-width": 3 }, frame), 0.2, 1.8);
-addDraw(el("ellipse", { cx: CX, cy: CY, rx: RX - 18, ry: RY - 16, stroke: "#ff8fa3", "stroke-width": 1.6, opacity: 0.8 }, frame), 0.5, 1.8);
-
-// titik-titik manik di sepanjang elips
-const beads = el("g", {}, frame), beadList = [];
-for (let i = 0; i < 64; i++) {
-  const a = (i / 64) * TAU;
-  if (Math.abs(Math.sin(a)) > 0.93) continue; // kosongkan area ornamen atas/bawah
-  const c = el("circle", { cx: CX + (RX + 14) * Math.cos(a), cy: CY + (RY + 12) * Math.sin(a), r: i % 2 ? 2.2 : 3.6, fill: i % 2 ? "#ff8fa3" : "#f2c98a", stroke: "none" }, beads);
-  beadList.push({ c, a });
+function sheep(parent, x, y, sc, flip, ph) {
+  const root = el("g", {}, parent), g = el("g", {}, root);
+  [-24, -10, 8, 22].forEach((lx) => el("rect", { x: lx - 4, y: -20, width: 9, height: 22, rx: 4, fill: "#3a1c1c" }, g));
+  const wool = [[-30, -42, 20], [-12, -55, 22], [12, -57, 22], [30, -44, 20], [0, -38, 26], [-26, -28, 18], [24, -28, 18], [-38, -32, 14], [36, -30, 14]];
+  wool.forEach(([cx, cy, r]) => el("circle", { cx, cy, r: r + 2, fill: C.ink }, g));
+  wool.forEach(([cx, cy, r]) => el("circle", { cx, cy, r: r - 2, fill: C.snow }, g));
+  el("path", { d: "M-20 -50 q6 -6 12 0 M8 -48 q6 -6 12 0 M-6 -34 q6 -6 12 0", fill: "none", stroke: C.snowShade, "stroke-width": 3, "stroke-linecap": "round" }, g);
+  const head = el("g", {}, g);
+  el("ellipse", { cx: -14, cy: -4, rx: 12, ry: 6, transform: "rotate(-25 -14 -4)", fill: "#3a1c1c", ...OUT, "stroke-width": 3 }, head);
+  el("ellipse", { cx: 14, cy: -4, rx: 12, ry: 6, transform: "rotate(25 14 -4)", fill: "#3a1c1c", ...OUT, "stroke-width": 3 }, head);
+  el("ellipse", { cx: 0, cy: 2, rx: 15, ry: 19, fill: "#3a1c1c", ...OUT, "stroke-width": 3 }, head);
+  [[-7, -14, 8], [3, -17, 8], [11, -12, 6]].forEach(([cx, cy, r]) => { el("circle", { cx, cy, r: r + 2, fill: C.ink }, head); });
+  [[-7, -14, 8], [3, -17, 8], [11, -12, 6]].forEach(([cx, cy, r]) => { el("circle", { cx, cy, r: r - 1, fill: C.snow }, head); });
+  const eyes = el("g", {}, head);
+  el("circle", { cx: -6, cy: 0, r: 4.5, fill: "#fff" }, eyes); el("circle", { cx: -5, cy: 1, r: 2.4, fill: C.ink }, eyes);
+  el("circle", { cx: 7, cy: 0, r: 4.5, fill: "#fff" }, eyes); el("circle", { cx: 8, cy: 1, r: 2.4, fill: C.ink }, eyes);
+  el("circle", { cx: -9, cy: 10, r: 3.4, fill: C.pink, opacity: 0.9 }, head);
+  el("circle", { cx: 10, cy: 10, r: 3.4, fill: C.pink, opacity: 0.9 }, head);
+  anim.push((t, u) => {
+    const hop = Math.abs(S(2, ph, u)) * 7;
+    root.setAttribute("transform", `translate(${x} ${(y - hop).toFixed(1)}) scale(${flip ? -sc : sc} ${sc})`);
+    head.setAttribute("transform", `translate(40 -48) rotate(${(8 * S(1, ph + 0.3, u)).toFixed(1)})`);
+    const bl = ((u + ph) * 4) % 1;
+    eyes.setAttribute("transform", bl < 0.04 ? "translate(0 1) scale(1 0.12)" : "");
+  });
 }
 
-// spiral gorga (simeol-eol)
-function spiral(cx, cy, r0, turns, dir, startAng) {
-  let d = "";
-  const N = 70;
-  for (let i = 0; i <= N; i++) {
-    const p = i / N, a = startAng + dir * p * turns * TAU, r = r0 * (1 - p * 0.92);
-    const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
-    d += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+/* ================= PEMANDANGAN BAWAH ================= */
+function church(parent, x, y, sc) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${sc})` }, parent);
+  el("rect", { x: -60, y: -80, width: 120, height: 80, fill: C.cream, ...OUT }, g);
+  el("path", { d: "M-72 -76 L0 -126 L72 -76 Z", fill: "#7d1820", ...OUT }, g);
+  el("path", { d: "M-60 -82 Q-40 -98 -24 -104 Q-10 -96 0 -118 Q10 -96 28 -102 Q46 -94 60 -82 L0 -124 Z", fill: C.snow, ...OUT, "stroke-width": 3 }, g);
+  el("rect", { x: -20, y: -190, width: 40, height: 80, fill: C.cream, ...OUT }, g);
+  el("path", { d: "M-28 -188 L0 -238 L28 -188 Z", fill: "#7d1820", ...OUT }, g);
+  el("path", { d: "M0 -240 V-276 M-12 -264 H12", stroke: C.gold, "stroke-width": 6, "stroke-linecap": "round" }, g);
+  const w1 = el("path", { d: "M-8 -148 a8 8 0 0 1 16 0 v18 h-16 Z", fill: C.gold, ...OUT, "stroke-width": 3 }, g);
+  el("path", { d: "M-12 0 v-28 a12 12 0 0 1 24 0 v28", fill: C.brown, ...OUT, "stroke-width": 3 }, g);
+  const w2 = el("rect", { x: -46, y: -60, width: 18, height: 24, rx: 8, fill: C.gold, ...OUT, "stroke-width": 3 }, g);
+  const w3 = el("rect", { x: 28, y: -60, width: 18, height: 24, rx: 8, fill: C.gold, ...OUT, "stroke-width": 3 }, g);
+  anim.push((t, u) => { [w1, w2, w3].forEach((w, i) => w.setAttribute("fill", S(3, i * 0.33, u) > 0.6 ? "#ffe39a" : C.gold)); });
+}
+
+function tree(parent, x, y) {
+  const g = el("g", { transform: `translate(${x} ${y})` }, parent);
+  el("rect", { x: -18, y: -50, width: 36, height: 52, rx: 5, fill: C.brown, ...OUT }, g);
+  const tier = (w, yt, yb) => {
+    let d = `M0 ${yt} Q${w * 0.2} ${(yt + yb) / 2} ${w / 2} ${yb}`;
+    const n = 5;
+    for (let k = 0; k < n; k++) {
+      const x0 = w / 2 - (w * k) / n, x1 = w / 2 - (w * (k + 1)) / n;
+      d += ` Q${(x0 + x1) / 2} ${yb + 16} ${x1} ${yb}`;
+    }
+    return d + ` Q${-w * 0.2} ${(yt + yb) / 2} 0 ${yt} Z`;
+  };
+  el("path", { d: tier(260, -170, -44), fill: C.green, ...OUT }, g);
+  el("path", { d: tier(210, -240, -128), fill: C.green, ...OUT }, g);
+  el("path", { d: tier(150, -310, -206), fill: C.green, ...OUT }, g);
+  // salju di ujung
+  el("path", { d: "M-10 -300 q10 -8 20 0", stroke: C.snow, "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, g);
+  // untaian
+  ["M-110 -82 Q0 -40 116 -96", "M-88 -158 Q0 -126 92 -170", "M-56 -230 Q0 -208 58 -238"].forEach((d) =>
+    el("path", { d, fill: "none", stroke: C.cream, "stroke-width": 5, "stroke-dasharray": "1 11", "stroke-linecap": "round" }, g));
+  const orn = [[-70, -70, C.gold], [40, -64, C.pink], [100, -60, C.blue], [-20, -100, C.mint], [-60, -150, C.pink], [30, -140, C.gold],
+    [70, -170, C.cream], [-30, -190, C.blue], [-30, -255, C.gold], [26, -228, C.pink], [-95, -60, C.cream], [0, -285, C.mint]];
+  const balls = orn.map(([ox, oy, c]) => el("circle", { cx: ox, cy: oy, r: 10, fill: c, ...OUT, "stroke-width": 3 }, g));
+  const top = el("g", {}, g);
+  el("path", { d: star5(34, 16), fill: C.gold, ...OUT }, top);
+  el("circle", { cx: -6, cy: 0, r: 2.6, fill: C.ink }, top);
+  el("circle", { cx: 6, cy: 0, r: 2.6, fill: C.ink }, top);
+  el("path", { d: "M-4 6 q4 4 8 0", stroke: C.ink, "stroke-width": 2.4, fill: "none", "stroke-linecap": "round" }, top);
+  anim.push((t, u) => {
+    top.setAttribute("transform", `translate(0 -322) rotate(${(8 * S(2, 0, u)).toFixed(1)}) scale(${(1 + 0.06 * S(4, 0, u)).toFixed(3)})`);
+    const step = Math.floor(t * 3);
+    balls.forEach((b, i) => b.setAttribute("opacity", (i + step) % 4 === 0 ? 0.55 : 1));
+  });
+}
+
+function gifts(parent, x, y) {
+  const g = el("g", { transform: `translate(${x} ${y})` }, parent);
+  const box = (bx, by, w, h, col, rib, lidG) => {
+    el("rect", { x: bx, y: by, width: w, height: h, rx: 4, fill: col, ...OUT }, g);
+    el("rect", { x: bx + w / 2 - 6, y: by, width: 12, height: h, fill: rib, ...OUT, "stroke-width": 3 }, g);
+    const lg = lidG || g;
+    el("rect", { x: bx - 5, y: by - 14, width: w + 10, height: 16, rx: 4, fill: col, ...OUT }, lg);
+    el("rect", { x: bx + w / 2 - 6, y: by - 14, width: 12, height: 16, fill: rib, ...OUT, "stroke-width": 3 }, lg);
+    el("path", { d: `M${bx + w / 2} ${by - 14} C${bx + w / 2 - 18} ${by - 36} ${bx + w / 2 - 34} ${by - 18} ${bx + w / 2 - 16} ${by - 12} Z M${bx + w / 2} ${by - 14} C${bx + w / 2 + 18} ${by - 36} ${bx + w / 2 + 34} ${by - 18} ${bx + w / 2 + 16} ${by - 12} Z`, fill: rib, ...OUT, "stroke-width": 3 }, lg);
+  };
+  box(0, -70, 92, 70, C.pink, C.mint);
+  box(100, -54, 66, 54, C.gold, C.berry);
+  const lid = el("g", {}, g);
+  const pops = el("g", {}, g);
+  for (let k = 0; k < 4; k++) el("path", { d: sparkle(9), transform: `translate(${50 + (k - 1.5) * 22} ${-158 - (k % 2) * 16})`, fill: C.gold }, pops);
+  box(18, -126, 58, 42, C.mint, C.cream, lid);
+  anim.push((t) => {
+    const w = [2.4, 8.4].map((s) => clamp((t - s) / 0.7)).find((p) => p > 0 && p < 1);
+    const p = w === undefined ? 0 : Math.sin(w * Math.PI);
+    lid.setAttribute("transform", `translate(${47} ${-140}) rotate(${-14 * p}) translate(${-47} ${140 - 26 * p})`);
+    pops.setAttribute("opacity", p.toFixed(2));
+  });
+}
+
+function stable(parent, x, y) {
+  const g = el("g", { transform: `translate(${x} ${y})` }, parent);
+  el("rect", { x: -125, y: -160, width: 250, height: 162, fill: C.brown, ...OUT }, g);
+  [-80, -40, 0, 40, 80].forEach((px) => el("path", { d: `M${px} -150 V-4`, stroke: C.brown2, "stroke-width": 3 }, g));
+  const inner = el("path", { d: "M-92 0 V-112 Q0 -150 92 -112 V0 Z", fill: "url(#stableGlow)", ...OUT }, g);
+  el("rect", { x: -138, y: -10, width: 24, height: 12, fill: C.brown2 }, g);
+  // atap
+  el("path", { d: "M-160 -146 L0 -244 L160 -146 L146 -132 L0 -222 L-146 -132 Z", fill: C.brown2, ...OUT }, g);
+  el("path", { d: "M-152 -150 L0 -244 L152 -150 Q138 -136 124 -150 Q110 -134 94 -152 Q80 -138 64 -156 L0 -216 L-64 -156 Q-80 -138 -94 -152 Q-110 -134 -124 -150 Q-138 -136 -152 -150 Z", fill: C.snow, ...OUT, "stroke-width": 3 }, g);
+  // palungan + bayi Yesus
+  const halo = el("circle", { cx: 18, cy: -66, r: 22, fill: "#fff3c2", opacity: 0.6, filter: "url(#bulbGlow)" }, g);
+  el("path", { d: "M-46 -50 L46 -50 L34 -20 L-34 -20 Z", fill: C.brown, ...OUT }, g);
+  el("path", { d: "M-30 -20 L-44 0 M30 -20 L44 0 M-40 -20 L-26 0 M40 -20 L26 0", stroke: C.ink, "stroke-width": 5, "stroke-linecap": "round" }, g);
+  el("path", { d: "M-44 -50 l6 -10 4 9 6 -12 5 12 6 -9 5 9 M20 -50 l6 -10 5 9 6 -9 7 10", stroke: C.gold, "stroke-width": 4, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  el("ellipse", { cx: -4, cy: -60, rx: 30, ry: 14, fill: C.snow, ...OUT, "stroke-width": 3 }, g);
+  el("path", { d: "M-24 -60 q10 6 20 -2 M-14 -54 q10 4 18 -2", stroke: C.snowShade, "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, g);
+  el("circle", { cx: 22, cy: -66, r: 12, fill: C.skin, ...OUT, "stroke-width": 3 }, g);
+  el("path", { d: "M17 -66 q2 -2 4 0 M24 -66 q2 -2 4 0", stroke: C.ink, "stroke-width": 2, fill: "none", "stroke-linecap": "round" }, g);
+  el("circle", { cx: 19, cy: -61, r: 2.6, fill: C.pink }, g);
+  const ring = el("ellipse", { cx: 22, cy: -82, rx: 12, ry: 3.5, fill: "none", stroke: C.gold, "stroke-width": 3.5 }, g);
+  anim.push((t, u) => {
+    const p = 0.5 + 0.5 * S(2, 0, u);
+    halo.setAttribute("r", (20 + 8 * p).toFixed(1));
+    halo.setAttribute("opacity", (0.45 + 0.35 * p).toFixed(2));
+    ring.setAttribute("transform", `translate(0 ${(-2 * p).toFixed(1)})`);
+  });
+}
+
+function bethlehemStar(parent, x, y) {
+  const g = el("g", {}, parent);
+  const glow = el("circle", { r: 40, fill: "#ffe7a0", opacity: 0.5, filter: "url(#bulbGlow)" }, g);
+  const rays = el("path", { d: "M0 -58 V-80 M0 58 V104 M-58 0 H-80 M58 0 H80 M-40 -40 L-54 -54 M40 -40 L54 -54 M-40 40 L-54 54 M40 40 L54 54", stroke: C.gold, "stroke-width": 5, "stroke-linecap": "round", "stroke-dasharray": "8 10" }, g);
+  el("path", { d: "M0 -50 C6 -12 12 -6 46 0 C12 6 6 12 0 92 C-6 12 -12 6 -46 0 C-12 -6 -6 -12 0 -50 Z", fill: C.gold, ...OUT }, g);
+  el("path", { d: "M0 -26 C3 -6 6 -3 22 0 C6 3 3 6 0 26 C-3 6 -6 3 -22 0 C-6 -3 -3 -6 0 -26 Z", fill: "#fff3c6" }, g);
+  anim.push((t, u) => {
+    const p = 0.5 + 0.5 * S(3, 0, u);
+    g.setAttribute("transform", `translate(${x} ${y}) rotate(${(4 * S(1, 0, u)).toFixed(1)}) scale(${(0.95 + 0.08 * p).toFixed(3)})`);
+    rays.setAttribute("stroke-dashoffset", (-u * 18 * 6).toFixed(1));
+    glow.setAttribute("opacity", (0.3 + 0.4 * p).toFixed(2));
+  });
+}
+
+function buildScene() {
+  const sky = $("sky"), scene = $("scene");
+  angel(sky, 255, 430, 1.25, "star", 0);
+  angel(sky, 1665, 410, 1.15, "trumpet", 0.5);
+  bethlehemStar(sky, 1490, 612);
+
+  // bukit belakang
+  el("path", { d: "M-20 905 C250 850 560 935 900 895 C1200 860 1560 850 1940 905 L1940 1100 L-20 1100 Z", fill: C.snowShade, ...OUT }, scene);
+  church(scene, 830, 902, 0.82);
+  sheep(scene, 1790, 935, 0.7, true, 0.6);
+  // bukit depan
+  el("path", { d: "M-20 985 C330 935 700 1020 1060 980 C1400 945 1660 950 1940 990 L1940 1100 L-20 1100 Z", fill: C.snow, ...OUT }, scene);
+  for (let k = 0; k < 26; k++) {
+    const sx = 40 + rnd() * 1840, sy = 1010 + rnd() * 55;
+    el("path", { d: `M${sx} ${sy} q8 -5 16 0`, stroke: C.snowShade, "stroke-width": 3.5, fill: "none", "stroke-linecap": "round" }, scene);
   }
-  return d;
-}
-function leaf(x, y, ang, len, parent, t0) {
-  const w = len * 0.38;
-  const p = el("path", {
-    d: `M0 0 Q${len * 0.5} ${-w} ${len} 0 Q${len * 0.5} ${w} 0 0 Z M0 0 L${len * 0.8} 0`,
-    transform: `translate(${x} ${y}) rotate(${ang})`, stroke: "#8fd3a6", "stroke-width": 2, fill: "#2f7a4f", "fill-opacity": 0,
-  }, parent);
-  addDraw(p, t0, 0.8); fillables.push({ e: p, t0: t0 + 0.6, attr: "fill-opacity", to: 0.9 });
-}
-function berry(x, y, parent, t0) {
-  const c = el("circle", { cx: x, cy: y, r: 6, fill: "#ff3b55", stroke: "#ffd0d8", "stroke-width": 1.5, "fill-opacity": 0 }, parent);
-  addDraw(c, t0, 0.5); fillables.push({ e: c, t0: t0 + 0.3, attr: "fill-opacity", to: 1 });
+  tree(scene, 250, 985);
+  gifts(scene, 380, 990);
+  stable(scene, 1490, 990);
+  sheep(scene, 700, 1000, 1, false, 0);
+  sheep(scene, 1235, 992, 0.95, true, 0.35);
 }
 
-// ornamen atas
-const topO = el("g", {}, frame);
-const TY = CY - RY; // 218
-[-1, 1].forEach((s) => {
-  addDraw(el("path", { d: `M${CX + s * 60} ${TY} C${CX + s * 140} ${TY - 10} ${CX + s * 190} ${TY + 30} ${CX + s * 250} ${TY + 4}`, stroke: "#f2c98a", "stroke-width": 3 }, topO), 0.9, 1.0);
-  addDraw(el("path", { d: spiral(CX + s * 272, TY - 8, 26, 1.6, s, s > 0 ? Math.PI * 0.85 : Math.PI * 0.15), stroke: "#f2c98a", "stroke-width": 3 }, topO), 1.6, 0.9);
-  addDraw(el("path", { d: spiral(CX + s * 130, TY + 22, 16, 1.4, -s, -Math.PI / 2), stroke: "#ff8fa3", "stroke-width": 2.4 }, topO), 1.4, 0.8);
-  leaf(CX + s * 95, TY - 2, s > 0 ? -30 : -150, 44, topO, 1.3);
-  leaf(CX + s * 175, TY + 10, s > 0 ? 25 : 155, 40, topO, 1.5);
-  leaf(CX + s * 215, TY - 2, s > 0 ? -40 : -140, 34, topO, 1.7);
-  berry(CX + s * 150, TY - 14, topO, 1.6);
-  berry(CX + s * 162, TY - 4, topO, 1.7);
-});
-// Bintang Betlehem
-const bStar = el("g", { transform: `translate(${CX} ${TY})` }, topO);
-const bethHalo = el("circle", { r: 70, fill: "#ffe2a8", opacity: 0.35, filter: "url(#blur30)" }, bStar);
-const bethPath = "M0 -78 L9 -12 L58 0 L9 12 L0 88 L-9 12 L-58 0 L-9 -12 Z";
-const bethDiag = "M0 -30 L26 -26 L30 0 L26 26 L0 30 L-26 26 L-30 0 L-26 -26 Z";
-const bethD = el("path", { d: "M-30 -30 L30 30 M30 -30 L-30 30", stroke: "#f6dfa6", "stroke-width": 3, "stroke-linecap": "round" }, bStar);
-const bethB = el("path", { d: bethPath, fill: "url(#gold)", stroke: "#fff6dd", "stroke-width": 2, "fill-opacity": 0 }, bStar);
-addDraw(bethD, 0.6, 0.8); addDraw(bethB, 0.4, 1.2);
-fillables.push({ e: bethB, t0: 1.3, attr: "fill-opacity", to: 1 });
-const bethDot = el("circle", { r: 7, fill: "#fff" }, bStar);
+/* ================= TEKS ================= */
+async function buildText() {
+  const g = $("textG");
+  // Judul utama: tiap huruf bergoyang sendiri
+  const base = el("text", { x: 960, y: 468, "text-anchor": "middle", "font-family": "Caprasimo", "font-size": 270, fill: "none" }, g);
+  base.textContent = CONFIG.main;
+  const letters = [];
+  const n = CONFIG.main.length;
+  const pos = [];
+  for (let i = 0; i < n; i++) pos.push(base.getStartPositionOfChar(i).x);
+  const endX = base.getEndPositionOfChar(n - 1).x;
+  base.remove();
+  for (let i = 0; i < n; i++) {
+    const w = (i < n - 1 ? pos[i + 1] : endX) - pos[i];
+    const lg = el("g", {}, g);
+    const attrs = { x: 0, y: 0, "font-family": "Caprasimo", "font-size": 270, "text-anchor": "middle" };
+    el("text", { ...attrs, x: 9, y: 11, fill: "#5e0e16" }, lg).textContent = CONFIG.main[i];
+    el("text", { ...attrs, fill: C.cream, stroke: C.ink, "stroke-width": 9, "paint-order": "stroke", "stroke-linejoin": "round" }, lg).textContent = CONFIG.main[i];
+    letters.push({ lg, cx: pos[i] + w / 2, w, i });
+  }
+  const first = letters[0], last = letters[n - 1];
+  // ranting holly di huruf pertama
+  const holly = el("g", {}, g);
+  const leaf = "M0 0 C8 -10 20 -8 24 -18 C28 -10 36 -12 40 -4 C34 0 36 8 30 10 C22 6 14 12 8 6 C6 2 2 2 0 0 Z";
+  el("path", { d: leaf, transform: "rotate(-30)", fill: C.green, ...OUT, "stroke-width": 3.5 }, holly);
+  el("path", { d: leaf, transform: "scale(-1 1) rotate(-30)", fill: C.green, ...OUT, "stroke-width": 3.5 }, holly);
+  [[-7, -2], [7, -2], [0, -12]].forEach(([bx, by]) => {
+    el("circle", { cx: bx, cy: by, r: 8, fill: C.berry, ...OUT, "stroke-width": 3 }, holly);
+    el("circle", { cx: bx - 2.5, cy: by - 2.5, r: 2.2, fill: "#fff", opacity: 0.85 }, holly);
+  });
+  // bintang kecil di huruf terakhir
+  const lstar = el("g", {}, g);
+  el("path", { d: star5(26, 12), fill: C.gold, ...OUT, "stroke-width": 3.5 }, lstar);
+  // percikan
+  const spk = [[first.cx - first.w / 2 - 40, 300, 16], [last.cx + last.w / 2 + 40, 420, 20], [first.cx - first.w / 2 - 20, 440, 12], [last.cx + last.w / 2 + 10, 300, 12], [960, 220, 10]];
+  const sparks = spk.map(([sx, sy, r], i) => ({ e: el("path", { d: sparkle(r), fill: i % 2 ? C.gold : C.cream }, g), sx, sy, i }));
 
-// ornamen bawah: pita + lonceng kecil + motif gorga
-const botO = el("g", {}, frame);
-const BY = CY + RY; // 878
-[-1, 1].forEach((s) => {
-  addDraw(el("path", { d: `M${CX + s * 40} ${BY} C${CX + s * 120} ${BY + 8} ${CX + s * 170} ${BY - 26} ${CX + s * 230} ${BY - 6}`, stroke: "#f2c98a", "stroke-width": 3 }, botO), 1.0, 0.9);
-  addDraw(el("path", { d: spiral(CX + s * 248, BY + 4, 22, 1.5, -s, s > 0 ? -Math.PI * 0.85 : -Math.PI * 0.15), stroke: "#f2c98a", "stroke-width": 3 }, botO), 1.6, 0.8);
-  leaf(CX + s * 110, BY + 4, s > 0 ? 30 : 150, 38, botO, 1.4);
-  leaf(CX + s * 160, BY - 16, s > 0 ? -35 : -145, 34, botO, 1.6);
-  // pita (loop)
-  const bow = el("path", {
-    d: `M${CX} ${BY} C${CX + s * 30} ${BY - 50} ${CX + s * 78} ${BY - 36} ${CX + s * 66} ${BY - 4} C${CX + s * 58} ${BY + 18} ${CX + s * 26} ${BY + 10} ${CX} ${BY} Z`,
-    fill: "#c4182f", stroke: "#ffd3db", "stroke-width": 2.4, "fill-opacity": 0,
-  }, botO);
-  addDraw(bow, 0.8, 0.9); fillables.push({ e: bow, t0: 1.5, attr: "fill-opacity", to: 1 });
-  // ekor pita dengan ujung motif ulos
-  const tail = el("path", {
-    d: `M${CX} ${BY + 4} C${CX + s * 14} ${BY + 40} ${CX + s * 26} ${BY + 64} ${CX + s * 40} ${BY + 92} L${CX + s * 26} ${BY + 86} L${CX + s * 22} ${BY + 100} C${CX + s * 12} ${BY + 70} ${CX + s * 4} ${BY + 40} ${CX} ${BY + 4} Z`,
-    fill: "#a5132a", stroke: "#ffd3db", "stroke-width": 2, "fill-opacity": 0,
-  }, botO);
-  addDraw(tail, 1.1, 0.8); fillables.push({ e: tail, t0: 1.7, attr: "fill-opacity", to: 1 });
-});
-const knot = el("circle", { cx: CX, cy: BY, r: 11, fill: "#e0233f", stroke: "#ffe1a8", "stroke-width": 2.4, "fill-opacity": 0 }, botO);
-addDraw(knot, 1.2, 0.5); fillables.push({ e: knot, t0: 1.6, attr: "fill-opacity", to: 1 });
+  // Subjudul
+  const sub = el("text", { x: 960, y: 578, "text-anchor": "middle", "font-family": "Playpen Sans", "font-weight": 700, "font-size": 74, fill: C.gold, stroke: C.ink, "stroke-width": 8, "paint-order": "stroke", "stroke-linejoin": "round" }, g);
+  sub.textContent = CONFIG.sub;
+  const ch = el("text", { x: 960, y: 650, "text-anchor": "middle", "font-family": "Playpen Sans", "font-weight": 500, "font-size": 46, "letter-spacing": 4, fill: C.cream }, g);
+  ch.textContent = CONFIG.church;
+  const chW = ch.getComputedTextLength();
+  [-1, 1].forEach((s) => {
+    el("path", { d: `M${960 + s * (chW / 2 + 22)} 634 q${s * 14} -8 ${s * 28} 0 t${s * 28} 0`, stroke: C.pink, "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, g);
+  });
 
-// pembatas antara teks
-const divider = $("divider");
-const DY = 664;
-[-1, 1].forEach((s) => {
-  addDraw(el("path", { d: `M${CX + s * 50} ${DY} L${CX + s * 250} ${DY}`, stroke: "#f2c98a", "stroke-width": 2.4, fill: "none" }, divider), 1.0, 0.9);
-  const d = el("path", { d: `M${CX + s * 262} ${DY} l8 -8 8 8 -8 8 Z`, fill: "#f2c98a" }, divider);
-  fillables.push({ e: d, t0: 1.8, attr: "opacity", to: 1, from: 0 });
-});
-const yearT = el("text", { x: CX, y: DY + 11, "font-family": "Cormorant Garamond", "font-style": "italic", "font-weight": 600, "font-size": 34, fill: "#ffd7df", "letter-spacing": 4 }, divider);
-yearT.textContent = CONFIG.year;
+  anim.push((t, u) => {
+    letters.forEach(({ lg, cx, i }) => {
+      const y = 468 + 9 * S(2, -i * 0.11, u);
+      const r = 3.2 * S(2, -i * 0.11 + 0.2, u);
+      lg.setAttribute("transform", `translate(${cx.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(2)})`);
+    });
+    const fy = 468 + 9 * S(2, 0, u);
+    holly.setAttribute("transform", `translate(${(first.cx - first.w * 0.32).toFixed(1)} ${(fy - 178).toFixed(1)}) rotate(${(-18 + 6 * S(2, 0.3, u)).toFixed(1)})`);
+    const ly = 468 + 9 * S(2, -(n - 1) * 0.11, u);
+    lstar.setAttribute("transform", `translate(${(last.cx + last.w * 0.18).toFixed(1)} ${(ly - 222).toFixed(1)}) rotate(${(u * 72 * 2).toFixed(1)})`);
+    sparks.forEach(({ e, sx, sy, i }) => {
+      const v = Math.max(0, S(2, i * 0.23, u));
+      e.setAttribute("transform", `translate(${sx} ${sy}) scale(${(0.2 + v).toFixed(2)})`);
+      e.setAttribute("opacity", v.toFixed(2));
+    });
+    sub.setAttribute("transform", `rotate(${(-1.5 + 0.8 * S(1, 0.1, u)).toFixed(2)} 960 560)`);
+  });
+}
 
-/* ---------- Render per waktu (deterministik) ---------- */
-const DRAW_OUT = L - 1.4; // mulai menghapus garis
+/* ================= SALJU & BINTANG JATUH ================= */
+function buildSnow() {
+  const g = $("snow"), flakes = [];
+  for (let i = 0; i < 75; i++) {
+    const big = rnd() < 0.3, r = big ? 7 + rnd() * 5 : 2.5 + rnd() * 3;
+    const e = big
+      ? el("path", { d: `M${-r} 0 H${r} M${-r / 2} ${-r * 0.86} L${r / 2} ${r * 0.86} M${r / 2} ${-r * 0.86} L${-r / 2} ${r * 0.86}`, stroke: C.snow, "stroke-width": 2.6, "stroke-linecap": "round", opacity: 0.85 }, g)
+      : el("circle", { r, fill: C.snow, opacity: 0.55 + rnd() * 0.4 }, g);
+    flakes.push({ e, x: rnd() * 1920, y: rnd() * 1180, k: big ? 1 : 2, amp: 10 + rnd() * 25, ph: rnd(), big });
+  }
+  const shoot = el("g", {}, g);
+  const trail = el("path", { d: "M0 0 L-260 -70", stroke: C.cream, "stroke-width": 5, "stroke-linecap": "round", "stroke-dasharray": "2 16", fill: "none" }, shoot);
+  el("path", { d: star5(16, 7), fill: C.gold, ...OUT, "stroke-width": 3 }, shoot);
+  anim.push((t, u) => {
+    flakes.forEach((f) => {
+      const y = ((f.y + u * 1180 * f.k) % 1180) - 50;
+      const x = f.x + f.amp * Math.sin(TAU * (2 * u + f.ph));
+      f.e.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})` + (f.big ? ` rotate(${(u * 120 + f.ph * 60).toFixed(1)})` : ""));
+    });
+    const p = clamp((t - 5.2) / 1.3);
+    if (p > 0 && p < 1) {
+      const x = 1150 + p * 640, y = 175 + p * 150 + -40 * Math.sin(p * Math.PI);
+      shoot.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(p * 200).toFixed(0)} 0 0)`);
+      trail.setAttribute("transform", `rotate(${(-p * 200).toFixed(0)})`);
+      shoot.setAttribute("opacity", Math.sin(p * Math.PI).toFixed(2));
+    } else shoot.setAttribute("opacity", 0);
+  });
+}
+
+/* ================= RENDER ================= */
+const boilGroups = [["doodles", "wob"], ["sky", "wob"], ["scene", "wob"], ["garland", "wob"], ["textG", "tw"]];
 function render(t) {
   t = ((t % L) + L) % L;
   const u = t / L;
-
-  rays.setAttribute("transform", `translate(${CX} ${CY}) rotate(${u * (360 / RAYN)})`);
-  rays.setAttribute("opacity", 0.75 + 0.25 * Math.sin(u * TAU * 2));
-
-  bokehs.forEach((b) => {
-    const y = ((b.y - u * 1300) % 1300 + 1300) % 1300 - 110;
-    b.c.setAttribute("cx", b.x + b.amp * Math.sin(TAU * (u + b.ph)));
-    b.c.setAttribute("cy", y);
-  });
-
-  bigFlakes.forEach((f) => f.g.setAttribute("transform", `translate(${f.x} ${f.y}) rotate(${f.dir * u * 60})`));
-
-  flakes.forEach((f) => {
-    const H = 1200;
-    const y = ((f.y + u * H * f.k) % H) - 60;
-    f.c.setAttribute("cx", f.x + f.amp * Math.sin(TAU * (2 * u + f.ph)));
-    f.c.setAttribute("cy", y);
-  });
-
-  stars.forEach((s) => {
-    const v = 0.5 + 0.5 * Math.sin(TAU * (s.n * u + s.ph));
-    const k = 0.45 + 0.75 * Math.pow(v, 3);
-    s.g.setAttribute("transform", `translate(${s.x} ${s.y}) scale(${k}) rotate(${v * 20})`);
-    s.s.setAttribute("opacity", 0.35 + 0.65 * v);
-    s.halo.setAttribute("opacity", 0.45 * v);
-  });
-
-  // gambar garis masuk & hapus di akhir loop (seperti referensi)
-  const out = ease((t - DRAW_OUT) / 1.2);
-  drawables.forEach(({ e, t0, dur }) => {
-    const p = ease((t - t0) / dur);
-    e.setAttribute("stroke-dashoffset", t >= DRAW_OUT ? -out : 1 - p);
-  });
-  fillables.forEach(({ e, t0, attr, to, from = 0 }) => {
-    const p = ease((t - t0) / 0.6) * (1 - out);
-    e.setAttribute(attr, from + (to - from) * p);
-  });
-  beadList.forEach(({ c, a }) => {
-    const appear = clamp((t - 0.6 - ((a / TAU + 0.25) % 1) * 1.4) / 0.25);
-    const tw = 0.6 + 0.4 * Math.sin(TAU * (3 * u + a / TAU * 4));
-    c.setAttribute("opacity", appear * tw * (1 - out));
-  });
-
-  // bintang Betlehem berdenyut
-  const pulse = 0.5 + 0.5 * Math.sin(TAU * 2 * u);
-  bethHalo.setAttribute("opacity", (0.25 + 0.35 * pulse) * (1 - out) * ease(t / 1.5));
-  bethDot.setAttribute("opacity", ease((t - 0.3) / 0.6) * (1 - out));
-  bStar.setAttribute("transform", `translate(${CX} ${TY}) scale(${0.96 + 0.06 * pulse})`);
-
-  // kilau yang menyapu tulisan utama (2x per loop)
-  const sh = [2.6, 7.6].map((s0) => clamp((t - s0) / 1.6)).find((p) => p > 0 && p < 1);
-  const sx = sh === undefined ? -2000 : 520 + sh * 880;
-  $("tMainShine").setAttribute("opacity", sh === undefined ? 0 : 0.85);
-  document.querySelector("#shine").setAttribute("gradientTransform", `translate(${sx - 160} 0) skewX(-20)`);
-
-  // napas cahaya tengah
-  $("centerGlow").setAttribute("opacity", 0.8 + 0.2 * Math.sin(TAU * u));
-
-  // pita ulos bergeser pelan (kiri / kanan)
-  document.querySelector("#ulos").setAttribute("patternTransform", `translate(${-u * 96 * 2} 0)`);
+  const b = Math.floor(t * 8) % 3; // garis "bergetar" 8x per detik (8*12=96, habis dibagi 3 -> loop mulus)
+  boilGroups.forEach(([id, f]) => $(id).setAttribute("filter", `url(#${f}${b})`));
+  anim.forEach((fn) => fn(t, u));
 }
 
-window.__render = render;
-window.__LOOP = L;
-
-if (!new URLSearchParams(location.search).has("render")) {
-  const start = performance.now();
-  const tick = (now) => { render((now - start) / 1000); requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-  document.addEventListener("dblclick", () => document.documentElement.requestFullscreen?.());
-} else {
-  render(0);
-}
+(async () => {
+  await Promise.all([
+    document.fonts.load('270px "Caprasimo"'),
+    document.fonts.load('700 74px "Playpen Sans"'),
+    document.fonts.load('500 46px "Playpen Sans"'),
+  ]);
+  buildDoodles();
+  buildScene();
+  await buildText();
+  buildGarland();
+  buildSnow();
+  window.__render = render;
+  window.__LOOP = L;
+  window.__ready = true;
+  if (!new URLSearchParams(location.search).has("render")) {
+    const start = performance.now();
+    const tick = (now) => { render((now - start) / 1000); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    document.addEventListener("dblclick", () => document.documentElement.requestFullscreen?.());
+  } else render(0);
+})();
 </script>
 </body>
 </html>

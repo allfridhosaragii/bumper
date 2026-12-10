@@ -1,28 +1,21 @@
 # bumper
 
-Bumper **Natal Naposo & Remaja HKBP Manyar 2026**, untuk ditayangkan di layar gereja.
+Bumper **Natal Naposo & Remaja HKBP Manyar**, untuk ditayangkan di layar gereja.
 
-Terinspirasi dari bumper "Natal Nabasa" (yang dikirim koor):
-- ada bingkai elips yang tergambar lalu terhapus,
-- ada bintang yang berkelip,
-- kepingan salju besar berputar pelan.
+Gayanya *whimsical*: lucu, seperti ilustrasi buku cerita, dengan garis yang sedikit "bergetar" seperti animasi gambar tangan. Warna dasarnya merah.
 
-Dibuat dalam versi baru dengan warna dasar merah.
-
-## Isi / perintilan
-- **Warna dasar merah** (merah tua ke marun), dengan aksen emas.
-- **Pita motif ulos/gorga Batak** (merah–putih–hitam–emas) di atas dan bawah, lengkap dengan rambu (rumbai) ulos. Polanya bergeser pelan.
-- **Bintang Betlehem** emas di puncak bingkai, berdenyut dan bercahaya.
-- **Bingkai elips ganda** dengan manik-manik berkelip. Bingkai ini tergambar seperti dilukis di awal loop dan terhapus di akhir.
-- **Ornamen spiral gorga** (simeol-eol), daun holly, dan buah beri.
-- **Pita merah** di bawah bingkai.
-- **Teks:**
-  - "Perayaan" dalam huruf sambung.
-  - **NATAL** dalam huruf emas besar, dengan kilau yang menyapu 2× per loop.
-  - "NAPOSO & REMAJA".
-  - Tahun "2026".
-  - "HKBP MANYAR".
-- **Kepingan salju besar** yang berputar, salju turun, bintang berkelip, bokeh, dan sinar cahaya berputar di belakang.
+## Elemen
+- **Lampu natal warna-warni** yang berkedip bergantian.
+- **Hiasan gantung yang berayun**: bola natal, lonceng, permen tongkat, dan bintang berwajah senyum.
+- **Dua malaikat kecil** yang terbang naik-turun sambil mengepakkan sayap:
+  - satu memegang bintang,
+  - satu meniup terompet sampai keluar not lagu.
+- **Kandang Betlehem** dengan bayi Yesus di palungan yang bercahaya, plus bintang Betlehem di atasnya.
+- **Domba-domba lucu** yang melompat kecil dan berkedip.
+- **Gereja kecil** di atas bukit salju, jendelanya berkelip.
+- **Pohon natal** dengan bintang berwajah. Di sebelahnya ada tumpukan kado yang tutupnya terbuka sendiri.
+- **Salju turun** dan **bintang jatuh** yang lewat sekali per loop.
+- **Teks**: "Natal" (tiap huruf bergoyang, dengan daun holly), "Naposo & Remaja", dan "HKBP Manyar".
 
 ## File
 | File | Fungsi |
@@ -36,11 +29,9 @@ Ubah bagian `CONFIG` di `index.html`:
 
 ```js
 const CONFIG = {
-  script: "Perayaan",
-  main: "NATAL",
-  sub: "NAPOSO & REMAJA",
-  church: "HKBP MANYAR",
-  year: "2026",
+  main: "Natal",
+  sub: "Naposo & Remaja",
+  church: "HKBP Manyar",
 };
 ```
 
@@ -56,4 +47,4 @@ Cek cepat beberapa frame tanpa merender video:
 node render.js --stills 1,4,8
 ```
 
-Font: Cinzel, Cinzel Decorative, Great Vibes, Cormorant Garamond (SIL Open Font License).
+Font: Caprasimo dan Playpen Sans (SIL Open Font License).
