@@ -343,7 +343,7 @@ function sheep(parent, x, y, sc, flip, ph, opt = {}) {
     if (bubble) {
       const p = clamp((t - opt.sayAt) / 1.8);
       const sc2 = p > 0 && p < 1 ? Math.min(1, Math.sin(p * Math.PI) * 2.2) : 0;
-      bubble.setAttribute("transform", `translate(${(px + (flip ? -30 : 30)).toFixed(1)} ${y - 70 * sc}) scale(${(sc2 * 1.35).toFixed(3)}) rotate(${(4 * Math.sin(p * TAU * 3)).toFixed(1)})`);
+      bubble.setAttribute("transform", `translate(${(px + (opt.bubbleDx ?? (flip ? -30 : 30))).toFixed(1)} ${y - 70 * sc}) scale(${(sc2 * 1.35).toFixed(3)}) rotate(${(4 * Math.sin(p * TAU * 3)).toFixed(1)})`);
       bubble.setAttribute("opacity", sc2 > 0 ? 1 : 0);
     }
     head.setAttribute("transform", `translate(40 -48) rotate(${(8 * S(1, ph + 0.3, u)).toFixed(1)})`);
@@ -534,7 +534,7 @@ function buildScene() {
   tree(scene, 205, 985);
   gifts(scene, 318, 992);
   stable(scene, 1490, 990);
-    sheep(scene, 1205, 994, 0.95, true, 0.35, { say: "Mbeee~", sayAt: 3.6 });
+    sheep(scene, 1205, 994, 0.95, true, 0.35, { say: "Mbeee~", sayAt: 3.6, bubbleDx: 70 });
 }
 
 /* ================= TEKS ================= */
