@@ -82,9 +82,10 @@ S.push(ev(87, ["Video Opening"], "tv"));
 S.push(ev(88, ["Opening MC"], "mic"));
 S.push(ev(89, ["Sambutan"], "lectern", "ketua Natal"));
 S.push(ev(90, ["Sambutan"], "lectern", "ketua Naposo"));
-S.push(ev(91, ["Sambutan"], "lectern", "Perwakilan Orang Tua"));
+// slide 91 "Sambutan Perwakilan Orang Tua" dihapus (revisi acara)
 S.push(ev(92, ["Sambutan"], "lectern", "Dewan Koinonia"));
-S.push(ev(93, ["Kata Sambutan", "Pendeta"], "bowl", "+ Doa Makan"));
+S.push(ev(93, ["Kata Sambutan", "Pendeta"], "lectern"));
+S.push(ev(93.5, ["Doa Makan"], "bowl")); // slide baru: doa makan (dibawakan orang lain)
 S.push(ev(94, ["Video Teaser"], "tv"));
 S.push(ev(95, ["Penampilan"], "stage", "IKAMABA"));
 S.push(ev(96, ["Challenge:"], "wallet", "Saldo Tersedikit"));
@@ -100,7 +101,7 @@ S.push(ev(105, ["Doorprize +", "Santa Letter"], "envelope"));
 S.push(ev(106, ["Closing MC"], "mic"));
 S.push(ev(107, ["Tukar kado"], "gift"));
 
-if (S.filter((s) => Number.isInteger(s.n)).some((s, i) => s.n !== i + 1)) throw new Error("urutan slide tidak cocok");
+if (S.some((s, i) => i > 0 && s.n <= S[i - 1].n)) throw new Error("urutan slide tidak cocok");
 
 // semua judul yang dirender jadi huruf gambar
 const titles = [];
