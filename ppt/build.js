@@ -810,6 +810,7 @@ function airFor(sp) {
     else if (prev === key) { tr = "morph"; dur = sp.song === "E" ? 1800 : 1400; }
     else if (key === "stage") { tr = "black"; dur = 1600; }
     else if (sp.type === "song") dur = 1500;
+    if (RED) tr = "none"; // versi merah: pindah slide langsung tanpa animasi transisi
     ANIM[keys.length] = { tr, dur, objs: cur.objs };
   });
   fs.writeFileSync(path.join(__dirname, "out", "anim.json"), JSON.stringify(ANIM));

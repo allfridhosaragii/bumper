@@ -27,7 +27,9 @@ P159 = "http://schemas.microsoft.com/office/powerpoint/2015/09/main"
 
 
 def transition(kind, dur):
-    """Transisi kalem: morph (dalam satu lagu), fade halus, atau fade lewat hitam."""
+    """Transisi kalem: morph (dalam satu lagu), fade halus, atau fade lewat hitam. "none" = langsung ganti."""
+    if kind == "none":
+        return ""
     if kind == "morph":
         return (f'<mc:AlternateContent xmlns:mc="{MC}"><mc:Choice xmlns:p14="{P14}" xmlns:p159="{P159}" Requires="p159">'
                 f'<p:transition spd="slow" p14:dur="{dur}"><p159:morph option="byObject"/></p:transition></mc:Choice>'
