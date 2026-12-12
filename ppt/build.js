@@ -811,6 +811,8 @@ function airFor(sp) {
     else if (key === "stage") { tr = "black"; dur = 1600; }
     else if (sp.type === "song") dur = 1500;
     if (RED) tr = "none"; // versi merah: pindah slide langsung tanpa animasi transisi
+    // versi merah: semua isi langsung tampil saat slide dibuka (tanpa animasi masuk); gerak latar tetap jalan
+    if (RED) for (const o of Object.values(cur.objs)) { delete o.in; delete o.text; delete o.ls; }
     ANIM[keys.length] = { tr, dur, objs: cur.objs };
   });
   fs.writeFileSync(path.join(__dirname, "out", "anim.json"), JSON.stringify(ANIM));
